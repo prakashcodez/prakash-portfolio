@@ -100,3 +100,5 @@ Initialized local Git and added AGENTS.md and this context. Added package and Ty
 - **Verification**:
   - `npm run build` (`tsc --noEmit && vite build`) passed in 1.94s.
   - Verified in headless Chrome across 8 viewports (`1672×941`, `1440×900`, `1920×1080`, `1024×768`, `768×1024`, `430×932`, `390×844`, `360×800`) with zero console/page errors, zero broken images, zero horizontal overflow, working Escape-dismissible dialog, working mobile menu drawer, confirmed pointer parallax matrix transforms, ~1.9 MB asset transfer, and LCP 148–588 ms.
+  - Local hero rework checkpoint: `31ae572`.
+
