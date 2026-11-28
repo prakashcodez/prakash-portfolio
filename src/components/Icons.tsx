@@ -1,0 +1,285 @@
+import React from 'react'
+
+/** Custom 3D-inspired pearlescent "P" monogram matching heroref.png */
+export function BrandP({ className }: { className?: string }) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 44 48"
+      fill="none"
+      aria-hidden="true"
+    >
+      <defs>
+        <linearGradient id="brand-p-bow" x1="8" y1="4" x2="36" y2="30" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#ffffff" />
+          <stop offset="55%" stopColor="#f4f8ff" />
+          <stop offset="100%" stopColor="#dcd9ff" />
+        </linearGradient>
+        <linearGradient id="brand-p-stem" x1="6" y1="26" x2="22" y2="46" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#94ebff" />
+          <stop offset="52%" stopColor="#a7c4ff" />
+          <stop offset="100%" stopColor="#b5a3ff" />
+        </linearGradient>
+        <linearGradient id="brand-p-dot" x1="6" y1="16" x2="18" y2="23" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#ffd7df" />
+          <stop offset="100%" stopColor="#eba8d4" />
+        </linearGradient>
+        <filter id="brand-p-glow" x="-20%" y="-20%" width="140%" height="140%">
+          <feDropShadow dx="0" dy="2" stdDeviation="2.2" floodColor="#5b7cff" floodOpacity="0.35" />
+        </filter>
+      </defs>
+      <g filter="url(#brand-p-glow)">
+        {/* Lower cyan-lavender rounded stem */}
+        <path
+          d="M11.5 26.5C15.1 26.5 18 29.4 18 33V39.5C18 42.5 15.6 44.8 12.6 44.8C9.6 44.8 7.2 42.5 7.2 39.5V30.8C7.2 28.4 9.1 26.5 11.5 26.5Z"
+          fill="url(#brand-p-stem)"
+        />
+        {/* Middle pink-peach pill dot */}
+        <rect x="7.2" y="16.2" width="11.2" height="7.4" rx="3.7" fill="url(#brand-p-dot)" />
+        {/* Upper sweeping white pearlescent P loop */}
+        <path
+          d="M11.5 5.2H22.8C31.2 5.2 37.6 10.7 37.6 18.8C37.6 26.9 31.2 32.4 22.8 32.4H13.5C10.2 32.4 7.5 30.2 7.2 27.2C10.4 26.2 13.8 26.2 16.5 26.2H22.4C26.9 26.2 29.8 23.3 29.8 18.8C29.8 14.3 26.9 11.5 22.4 11.5H11.5C9.4 11.5 7.7 9.9 7.7 8.3C7.7 6.6 9.4 5.2 11.5 5.2Z"
+          fill="url(#brand-p-bow)"
+        />
+      </g>
+    </svg>
+  )
+}
+
+/** Smooth rounded play triangle */
+export function PlayTriangle({ className }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M7.6 4.8C6.3 4.05 4.7 4.98 4.7 6.48V17.52C4.7 19.02 6.3 19.95 7.6 19.2L17.4 13.68C18.72 12.93 18.72 11.07 17.4 10.32L7.6 4.8Z" />
+    </svg>
+  )
+}
+
+/** Clean outline envelope icon matching Contact CTA in heroref.png */
+export function MailOutline({ className }: { className?: string }) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 24 20"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.1"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <rect x="1.5" y="1.5" width="21" height="17" rx="3.4" />
+      <path d="M2.5 3.6L10.7 10.2C11.45 10.8 12.55 10.8 13.3 10.2L21.5 3.6" />
+    </svg>
+  )
+}
+
+/** Three lavender-pink burst dashes beside Video Editor capsule */
+export function SparkleBurst({ className }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 36 46" fill="none" aria-hidden="true">
+      <line x1="6" y1="15" x2="21" y2="5" stroke="#b9adff" strokeWidth="4.4" strokeLinecap="round" />
+      <line x1="8" y1="23.5" x2="29" y2="23.5" stroke="#ffcee8" strokeWidth="4.4" strokeLinecap="round" />
+      <line x1="6" y1="32" x2="21" y2="42" stroke="#9784ff" strokeWidth="4.4" strokeLinecap="round" />
+    </svg>
+  )
+}
+
+/** 3D beveled lavender-indigo clapperboard matching heroref.png */
+export function ClapperboardIcon({ className }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 124 118" fill="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="clap-body" x1="16" y1="42" x2="108" y2="108" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#6c8dff" />
+          <stop offset="52%" stopColor="#8978ff" />
+          <stop offset="100%" stopColor="#ae8fff" />
+        </linearGradient>
+        <linearGradient id="clap-top-rim" x1="16" y1="42" x2="108" y2="60" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#dce5ff" stopOpacity="0.65" />
+          <stop offset="100%" stopColor="#ffffff" stopOpacity="0.25" />
+        </linearGradient>
+        <linearGradient id="clap-hinge" x1="10" y1="34" x2="36" y2="56" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#6560ac" />
+          <stop offset="100%" stopColor="#4f4a92" />
+        </linearGradient>
+        <clipPath id="clap-stick-top">
+          <rect x="14" y="19" width="88" height="17" rx="5.5" />
+        </clipPath>
+        <clipPath id="clap-stick-bottom">
+          <rect x="18" y="38" width="88" height="15" rx="4" />
+        </clipPath>
+        <filter id="clap-shadow" x="-16%" y="-14%" width="136%" height="142%">
+          <feDropShadow dx="0" dy="8" stdDeviation="6" floodColor="#4b43a8" floodOpacity="0.32" />
+        </filter>
+      </defs>
+
+      <g filter="url(#clap-shadow)">
+        {/* Lower rounded 3D clapperboard body */}
+        <g transform="rotate(-14 62 76)">
+          <rect x="16" y="40" width="90" height="63" rx="13" fill="url(#clap-body)" />
+          <rect
+            x="17.5"
+            y="41.5"
+            width="87"
+            height="60"
+            rx="11.5"
+            stroke="url(#clap-top-rim)"
+            strokeWidth="2.5"
+          />
+          {/* Striped base bar */}
+          <g clipPath="url(#clap-stick-bottom)">
+            <rect x="16" y="36" width="94" height="18" fill="#ffffff" />
+            <path d="M18 54L30 36H42L30 54H18Z" fill="#7c75ea" />
+            <path d="M42 54L54 36H66L54 54H42Z" fill="#7c75ea" />
+            <path d="M66 54L78 36H90L78 54H66Z" fill="#8b7ef4" />
+            <path d="M90 54L102 36H114L102 54H90Z" fill="#a28cf8" />
+          </g>
+          {/* Rounded white play symbol */}
+          <path
+            d="M52.5 64.5C50.6 63.4 48.2 64.8 48.2 67V85.5C48.2 87.7 50.6 89.1 52.5 88L68.8 78.7C70.7 77.6 70.7 74.9 68.8 73.8L52.5 64.5Z"
+            fill="#ffffff"
+          />
+        </g>
+
+        {/* Open hinged top clapper arm */}
+        <g transform="rotate(-29 22 42)">
+          <g clipPath="url(#clap-stick-top)">
+            <rect x="12" y="18" width="92" height="20" fill="#f9f8ff" />
+            <path d="M18 38L30 18H42L30 38H18Z" fill="#8879ee" />
+            <path d="M42 38L54 18H66L54 38H42Z" fill="#8f7cf1" />
+            <path d="M66 38L78 18H90L78 38H66Z" fill="#a088f6" />
+            <path d="M90 38L102 18H114L102 38H90Z" fill="#b796fc" />
+          </g>
+          <rect x="14.5" y="19.5" width="87" height="16" rx="5" stroke="#ffffff" strokeOpacity="0.55" strokeWidth="1.4" />
+        </g>
+
+        {/* Hinge corner plate with 3 white rivets */}
+        <g transform="rotate(-14 62 76)">
+          <path
+            d="M15 41.5C15 39.2 16.9 37.3 19.2 37.3H32L37 53H19.2C16.9 53 15 51.1 15 48.8V41.5Z"
+            fill="url(#clap-hinge)"
+          />
+          <circle cx="21.5" cy="42.4" r="2.2" fill="#ffffff" />
+          <circle cx="29" cy="43.5" r="2.1" fill="#ffffff" />
+          <circle cx="22.8" cy="48.8" r="2.1" fill="#ffffff" />
+        </g>
+      </g>
+    </svg>
+  )
+}
+
+/** Inner violet film strip inside the translucent glass tile matching heroref.png */
+export function FilmStripInner({ className }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 80 80" fill="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="film-frame-grad" x1="10" y1="10" x2="70" y2="70" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#6e77f7" />
+          <stop offset="55%" stopColor="#9280fa" />
+          <stop offset="100%" stopColor="#b898ff" />
+        </linearGradient>
+        <linearGradient id="film-center-grad" x1="22" y1="22" x2="58" y2="58" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#7784fa" stopOpacity="0.72" />
+          <stop offset="100%" stopColor="#ba9eff" stopOpacity="0.55" />
+        </linearGradient>
+      </defs>
+      <rect x="6" y="6" width="68" height="68" rx="11" fill="url(#film-frame-grad)" />
+      {/* Top & bottom header bands */}
+      <rect x="20" y="17" width="40" height="46" rx="5" fill="url(#film-center-grad)" />
+      {/* Corner dots on top and bottom rails */}
+      <circle cx="13" cy="12.5" r="2.1" fill="#ffffff" fillOpacity="0.95" />
+      <circle cx="67" cy="12.5" r="2.1" fill="#ffffff" fillOpacity="0.95" />
+      <circle cx="13" cy="67.5" r="2.1" fill="#ffffff" fillOpacity="0.95" />
+      <circle cx="67" cy="67.5" r="2.1" fill="#ffffff" fillOpacity="0.95" />
+      {/* Left sprocket holes */}
+      <rect x="10.2" y="21" width="5.6" height="6.8" rx="1.6" fill="#eef4ff" />
+      <rect x="10.2" y="31.5" width="5.6" height="6.8" rx="1.6" fill="#eef4ff" />
+      <rect x="10.2" y="42" width="5.6" height="6.8" rx="1.6" fill="#eef4ff" />
+      <rect x="10.2" y="52.5" width="5.6" height="6.8" rx="1.6" fill="#eef4ff" />
+      {/* Right sprocket holes */}
+      <rect x="64.2" y="21" width="5.6" height="6.8" rx="1.6" fill="#eef4ff" />
+      <rect x="64.2" y="31.5" width="5.6" height="6.8" rx="1.6" fill="#eef4ff" />
+      <rect x="64.2" y="42" width="5.6" height="6.8" rx="1.6" fill="#eef4ff" />
+      <rect x="64.2" y="52.5" width="5.6" height="6.8" rx="1.6" fill="#eef4ff" />
+      {/* Center rounded play triangle */}
+      <path
+        d="M35.2 29.8C33.4 28.7 31 30 31 32.1V47.9C31 50 33.4 51.3 35.2 50.2L49.4 42.3C51.3 41.2 51.3 38.8 49.4 37.7L35.2 29.8Z"
+        fill="#ffffff"
+      />
+    </svg>
+  )
+}
+
+/** Luminous pink-peach orbital ellipse behind the astronaut matching heroref.png */
+export function OrbitTrail({ className }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 1100 380" fill="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="orbit-stroke" x1="60" y1="220" x2="1040" y2="140" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#ffc9f4" stopOpacity="0.92" />
+          <stop offset="28%" stopColor="#fff3fc" stopOpacity="1" />
+          <stop offset="68%" stopColor="#ffcaf2" stopOpacity="0.82" />
+          <stop offset="92%" stopColor="#ffdbf7" stopOpacity="0.28" />
+          <stop offset="100%" stopColor="#ffdbf7" stopOpacity="0" />
+        </linearGradient>
+        <filter id="orbit-bloom" x="-10%" y="-25%" width="120%" height="150%">
+          <feGaussianBlur stdDeviation="5.5" result="blur" />
+          <feMerge>
+            <feMergeNode in="blur" />
+            <feMergeNode in="SourceGraphic" />
+          </feMerge>
+        </filter>
+        <radialGradient id="orbit-flare" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stopColor="#ffffff" stopOpacity="1" />
+          <stop offset="35%" stopColor="#ffd4f4" stopOpacity="0.72" />
+          <stop offset="100%" stopColor="#ff9ce6" stopOpacity="0" />
+        </radialGradient>
+      </defs>
+      <g transform="rotate(-5.5 550 190)">
+        {/* Soft wide atmospheric pink bloom */}
+        <ellipse
+          cx="550"
+          cy="190"
+          rx="472"
+          ry="118"
+          stroke="#fface9"
+          strokeWidth="10"
+          strokeOpacity="0.34"
+          filter="url(#orbit-bloom)"
+        />
+        {/* Crisp luminous filament */}
+        <ellipse
+          cx="550"
+          cy="190"
+          rx="472"
+          ry="118"
+          stroke="url(#orbit-stroke)"
+          strokeWidth="2.6"
+        />
+        {/* Luminous light nodes matching heroref.png */}
+        <circle cx="145" cy="260" r="24" fill="url(#orbit-flare)" />
+        <circle cx="842" cy="96" r="22" fill="url(#orbit-flare)" opacity="0.78" />
+      </g>
+    </svg>
+  )
+}
+
+export function MenuIcon({ className }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
+      <line x1="4" y1="7" x2="20" y2="7" />
+      <line x1="4" y1="12" x2="20" y2="12" />
+      <line x1="4" y1="17" x2="20" y2="17" />
+    </svg>
+  )
+}
+
+export function CloseIcon({ className }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
+      <line x1="6" y1="6" x2="18" y2="18" />
+      <line x1="18" y1="6" x2="6" y2="18" />
+    </svg>
+  )
+}

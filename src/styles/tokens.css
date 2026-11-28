@@ -1,0 +1,100 @@
+:root {
+  /* Typography */
+  --font-ui: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+
+  /* Core sky & cosmic palette (tuned to heroref.png) */
+  --sky-base: #369ee9;
+  --sky-cerulean: #57b9f8;
+  --sky-mist: #cceaff;
+  --sun-warm: #fff3d6;
+  --sun-peach: #ffd2b4;
+
+  /* Ink & brand accents */
+  --ink-primary: #3b3989;
+  --ink-nav-active: #1d5fb8;
+  --ink-on-glass: #ffffff;
+  --accent-cyan: #18cbff;
+  --accent-blue: #467df5;
+  --accent-violet: #7c56ec;
+  --accent-lavender: #a896ff;
+  --orbit-pink: #ffafe9;
+  --orbit-core: #fff2fc;
+
+  /* Glassmorphism & pearlescent surfaces */
+  --glass-nav-bg: linear-gradient(
+    102deg,
+    rgba(165, 224, 255, 0.38) 0%,
+    rgba(210, 238, 255, 0.24) 54%,
+    rgba(224, 208, 255, 0.36) 100%
+  );
+  --glass-nav-border: rgba(255, 255, 255, 0.72);
+  --glass-nav-shadow:
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.68),
+    inset 0 -1.5px 10px rgba(176, 218, 255, 0.24),
+    0 12px 34px rgba(32, 92, 178, 0.22);
+
+  --glass-nav-active-bg: linear-gradient(
+    135deg,
+    rgba(220, 249, 255, 0.94) 0%,
+    rgba(196, 238, 255, 0.88) 100%
+  );
+  --glass-nav-active-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.9),
+    0 4px 14px rgba(34, 112, 198, 0.22);
+
+  --pearl-surface: linear-gradient(
+    158deg,
+    rgba(255, 255, 255, 0.94) 0%,
+    rgba(235, 241, 255, 0.88) 54%,
+    rgba(237, 226, 255, 0.9) 100%
+  );
+  --pearl-border: rgba(255, 255, 255, 0.92);
+  --pearl-shadow:
+    inset 0 2px 6px rgba(255, 255, 255, 0.95),
+    inset 0 -2px 8px rgba(189, 176, 248, 0.25),
+    0 12px 28px rgba(72, 76, 166, 0.22);
+
+  --cta-primary-bg: linear-gradient(
+    100deg,
+    #18cbff 0%,
+    #3d82f4 48%,
+    #7a58ec 100%
+  );
+  --cta-primary-shadow:
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.65),
+    0 12px 28px rgba(60, 102, 230, 0.34);
+
+  --glass-tile-bg: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.68) 0%,
+    rgba(228, 234, 255, 0.42) 55%,
+    rgba(228, 210, 255, 0.56) 100%
+  );
+  --glass-tile-shadow:
+    inset 0 1.5px 3px rgba(255, 255, 255, 0.88),
+    inset 0 -2px 8px rgba(154, 134, 242, 0.26),
+    0 14px 28px rgba(76, 78, 170, 0.22);
+
+  /* Radii & blur */
+  --radius-pill: 999px;
+  --radius-tile: 24%;
+  --blur-nav: 20px;
+  --blur-glass: 14px;
+  --blur-mobile: 12px;
+
+  /* Z-index layers */
+  --z-sky: 1;
+  --z-sky-grade: 2;
+  --z-sun-atmosphere: 3;
+  --z-far-mountain: 4;
+  --z-far-clouds: 5;
+  --z-islands: 6;
+  --z-mid-clouds: 7;
+  --z-title: 8;
+  --z-orbit-back: 9;
+  --z-astronaut: 10;
+  --z-orbit-front: 11;
+  --z-props: 12;
+  --z-front-clouds: 13;
+  --z-ui: 14;
+}
