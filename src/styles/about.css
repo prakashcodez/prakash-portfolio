@@ -898,7 +898,7 @@
 
 .wid-character-picture {
   display: block;
-  width: clamp(235px, 21vw, 305px);
+  width: clamp(290px, 26vw, 385px);
 }
 
 .wid-character-gif {
@@ -1280,7 +1280,7 @@
   }
 
   .wid-character-picture {
-    width: clamp(210px, 34vw, 275px);
+    width: clamp(260px, 42vw, 340px);
   }
 
   .projects-editorial-split,
@@ -1348,7 +1348,7 @@
   }
 
   .wid-character-picture {
-    width: clamp(185px, 50vw, 235px);
+    width: clamp(230px, 60vw, 290px);
   }
 
   .about-highlights {
