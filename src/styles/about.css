@@ -957,12 +957,6 @@
       var(--canvas-light-bg) 0%,
       rgba(246, 248, 252, 0.78) 6%,
       rgba(246, 248, 252, 0) 18%
-    ),
-    linear-gradient(
-      to left,
-      var(--canvas-light-bg) 0%,
-      rgba(246, 248, 252, 0.78) 5%,
-      rgba(246, 248, 252, 0) 15%
     );
 }
 
