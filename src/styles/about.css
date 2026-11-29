@@ -88,7 +88,7 @@
 .about-hero-band {
   position: relative;
   z-index: 2;
-  margin-top: -54px;
+  margin-top: 0;
   display: grid;
   grid-template-columns: minmax(430px, 48.5vw) minmax(0, 1fr);
   align-items: center;
@@ -100,7 +100,7 @@
 .about-parallax-stage {
   position: relative;
   width: 100%;
-  height: clamp(550px, 44vw, 650px);
+  height: clamp(540px, 43vw, 640px);
   overflow: hidden;
   isolation: isolate;
 }
@@ -113,7 +113,7 @@
   pointer-events: none;
 }
 
-/* Tight smooth edge melts (merges top into Hero clouds & bottom/right cleanly without washing out leaves/desk) */
+/* Smooth multi-stop #f6f8fc mist dissolve starting cleanly from Hero's light canvas at top & fading seamlessly on right/bottom */
 .about-scene-dissolve {
   position: absolute;
   inset: 0;
@@ -123,9 +123,10 @@
     linear-gradient(
       to bottom,
       var(--canvas-light-bg) 0%,
-      rgba(246, 248, 252, 0.88) 3%,
-      rgba(246, 248, 252, 0.4) 9%,
-      rgba(246, 248, 252, 0) 16%
+      rgba(246, 248, 252, 0.96) 5%,
+      rgba(246, 248, 252, 0.78) 13%,
+      rgba(246, 248, 252, 0.4) 22%,
+      rgba(246, 248, 252, 0) 34%
     ),
     linear-gradient(
       to left,
@@ -225,16 +226,16 @@
   -webkit-mask-image: linear-gradient(
     to top,
     transparent 0%,
-    transparent 2.5%,
-    rgba(0, 0, 0, 0.68) 9%,
-    #000 18%
+    transparent 4%,
+    rgba(0, 0, 0, 0.65) 11%,
+    #000 20%
   );
   mask-image: linear-gradient(
     to top,
     transparent 0%,
-    transparent 2.5%,
-    rgba(0, 0, 0, 0.68) 9%,
-    #000 18%
+    transparent 4%,
+    rgba(0, 0, 0, 0.65) 11%,
+    #000 20%
   );
 }
 
@@ -242,7 +243,7 @@
   position: absolute;
   left: -44px;
   right: -44px;
-  bottom: -14px;
+  bottom: 18px;
   pointer-events: none;
   will-change: transform;
 }
@@ -261,7 +262,7 @@
 .about-story-col {
   width: 100%;
   max-width: 610px;
-  padding-top: 72px;
+  padding-top: 44px;
   padding-right: clamp(20px, 5vw, 72px);
 }
 
@@ -703,7 +704,7 @@
    ========================================================== */
 @media (max-width: 960px) {
   .about-hero-band {
-    margin-top: -22px;
+    margin-top: 0;
     grid-template-columns: 1fr;
     gap: 24px;
     margin-bottom: 60px;
@@ -718,8 +719,9 @@
       linear-gradient(
         to bottom,
         var(--canvas-light-bg) 0%,
-        rgba(246, 248, 252, 0.85) 3.5%,
-        rgba(246, 248, 252, 0) 18%
+        rgba(246, 248, 252, 0.94) 5%,
+        rgba(246, 248, 252, 0.56) 16%,
+        rgba(246, 248, 252, 0) 30%
       ),
       linear-gradient(
         to left,
@@ -807,7 +809,7 @@
   }
 
   .about-hero-band {
-    margin-top: -16px;
+    margin-top: 0;
   }
 
   .about-parallax-stage {
@@ -816,14 +818,14 @@
 
   .about-scene-character {
     right: 7%;
-    bottom: 7.5%;
+    bottom: 8.5%;
     width: clamp(245px, 60vw, 305px);
   }
 
   .about-scene-fg-wrap {
     left: -28px;
     right: -28px;
-    bottom: -10px;
+    bottom: 10px;
   }
 
   .about-headline {
