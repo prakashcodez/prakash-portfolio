@@ -14,11 +14,9 @@ export const WORK_FILTERS: readonly WorkFilterOption[] = [
 ] as const
 
 /**
- * Default client-side video catalog.
- *
- * When Cloudflare Stream UIDs, Cloudflare R2 object keys (`r2Key`), or a remote
- * Admin API endpoint (`VITE_VIDEO_CATALOG_URL`) are configured, cards switch
- * automatically from preview mode to live internet playback.
+ * Curated editing showcase wired to live YouTube & Shorts streams.
+ * Supports swapping in Cloudflare Stream UIDs, Cloudflare R2 objects, or a
+ * remote Admin API (`VITE_VIDEO_CATALOG_URL`) without changing UI components.
  */
 export const DEFAULT_SELECTED_WORK: readonly EditingWorkItem[] = [
   {
@@ -46,48 +44,75 @@ export const DEFAULT_SELECTED_WORK: readonly EditingWorkItem[] = [
     },
   },
   {
-    id: 'alpine-horizon-cut',
-    slug: 'alpine-horizon-cut',
-    title: 'Alpine Horizon Cut',
-    category: 'reels',
-    categoryLabel: 'Reels',
-    accent: 'cyan',
-    durationSeconds: 43,
-    aspectRatio: '16:9',
-    software: ['Premiere Pro', 'DaVinci Resolve', 'After Effects'],
+    id: 'kaaval-ai-tn',
+    slug: 'kaaval-ai-tn',
+    title: 'KAAVAL AI TN',
+    category: 'talking-head',
+    categoryLabel: 'Talking-head',
+    accent: 'lavender',
+    durationSeconds: 95,
+    aspectRatio: '9:16',
+    software: ['Premiere Pro', 'After Effects', 'Audition'],
     summary:
-      'Atmospheric travel reel cut focused on visual flow, stylized teal-and-amber color grading, and seamless match-cut transitions.',
-    deliverables: ['Filmic Color Grade', 'Rhythmic Match Cuts', 'Atmospheric SFX'],
+      'Presenter-led talking-head explainer for KAAVAL AI featuring clean dialogue pacing, bold animated keyword callouts, and 3D emblem overlays tailored for mobile retention.',
+    deliverables: ['Talking-Head Cut', 'Animated Captions', '9:16 Vertical Cut'],
     featured: true,
     published: true,
     sortOrder: 2,
     updatedAt: '2026-11-29',
     media: {
-      provider: 'pending',
-      posterUrl: `${ASSETS}projects/personal-edits-poster.webp`,
+      provider: 'youtube',
+      youtubeUrl: 'https://www.youtube.com/shorts/bI-XIAkHpGE',
+      orientation: 'portrait',
+      posterUrl: `${ASSETS}projects/kaaval-ai-tn-poster.webp`,
     },
   },
   {
-    id: 'studio-creator-edit',
-    slug: 'studio-creator-edit',
-    title: 'Studio Creator Edit',
-    category: 'talking-head',
-    categoryLabel: 'Talking-head',
-    accent: 'lavender',
-    durationSeconds: 37,
-    aspectRatio: '9:16',
-    software: ['Premiere Pro', 'After Effects', 'Audition'],
+    id: 'cosmic-cutz-teaser',
+    slug: 'cosmic-cutz-teaser',
+    title: 'Cosmic Cutz Teaser',
+    category: 'reels',
+    categoryLabel: 'Reels',
+    accent: 'cyan',
+    durationSeconds: 10,
+    aspectRatio: '16:9',
+    software: ['After Effects', 'Blender', 'Premiere Pro'],
     summary:
-      'Retention-focused YouTube and short-form talking-head storytelling featuring clean B-roll callouts, animated captions, and crisp voice cleanup.',
-    deliverables: ['Retention Pacing', 'Animated Callouts', 'Dialogue Mastering'],
+      'Atmospheric 16:9 Cosmic Cutz brand teaser combining custom orbital film-strip motion visuals, tight sound-synced pacing, and high-impact title reveal.',
+    deliverables: ['Brand Teaser', '3D Motion Visuals', '16:9 Landscape'],
     featured: true,
     published: true,
     sortOrder: 3,
     updatedAt: '2026-11-29',
     media: {
-      provider: 'pending',
-      orientation: 'portrait',
-      posterUrl: `${ASSETS}projects/talking-head-poster.webp`,
+      provider: 'youtube',
+      youtubeUrl: 'https://youtu.be/Zc7Yvy4KN6o',
+      orientation: 'landscape',
+      posterUrl: `${ASSETS}projects/cosmic-cutz-teaser-poster.webp`,
+    },
+  },
+  {
+    id: 'needless',
+    slug: 'needless',
+    title: 'Needless',
+    category: 'reels',
+    categoryLabel: 'Reels',
+    accent: 'violet',
+    durationSeconds: 39,
+    aspectRatio: '16:9',
+    software: ['After Effects', 'Premiere Pro'],
+    summary:
+      'Stylized rhythmic Spider-Verse edit ("Needless") focused on beat-locked flow, crisp speed-ramping, and seamless action transitions in widescreen 16:9.',
+    deliverables: ['Beat-Synced Flow', 'Speed Ramps', '16:9 Landscape'],
+    featured: true,
+    published: true,
+    sortOrder: 4,
+    updatedAt: '2026-11-29',
+    media: {
+      provider: 'youtube',
+      youtubeUrl: 'https://youtu.be/xwLSudoPwKc',
+      orientation: 'landscape',
+      posterUrl: `${ASSETS}projects/needless-poster.webp`,
     },
   },
 ] as const
