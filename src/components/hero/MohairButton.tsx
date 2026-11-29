@@ -17,9 +17,9 @@ const HOVER_GROW = 0.065
 const REST_PUFF = 0.8
 const LIGHT_FALLOFF = 0.3
 
-const LOCK_LEN0 = 0.049
-const LOCK_LEN1 = 0.031
-const STRAND_W = 1.15
+const LOCK_LEN0 = 0.06
+const LOCK_LEN1 = 0.032
+const STRAND_W = 0.9
 const STRAND_L = 22
 const CRIMP = 0.5
 const LETTER_FRAY = 0.34
@@ -723,11 +723,11 @@ export function MohairButton({
   furColor = '#3B78F2',
   tipColor = '#B8E4FF',
   textColor = '#FFFFFF',
-  furLength = 4.2,
-  lockSize = 4.5,
-  sway = 2.8,
-  flyaways = 4.5,
-  swirl = 62,
+  furLength = 7.8,
+  lockSize = 5,
+  sway = 4.3,
+  flyaways = 6,
+  swirl = 70,
   strands = 100,
   sheen = 100,
   tipLight = 100,
@@ -1078,11 +1078,11 @@ export function MohairButton({
         ? 0
         : (SWAY_REST + (SWAY_ACTIVE - SWAY_REST) * activeMix) * swayScale
 
-      const lockX = 0.035 * (p.lockSize / 4.5)
-      const lockY = (LOCK_LEN0 + LOCK_LEN1 * (p.furLength / 4.2))
-      const swirlAmp = (p.swirl / 100) * 1.4
+      const lockY = LOCK_LEN0 + LOCK_LEN1 * clamp(p.furLength, 1, 10)
+      const lockX = Math.max(0.02, p.lockSize / 100, lockY / 3)
+      const swirlAmp = (p.swirl / 100) * 1.6
       const strandContrast = p.strands / 100
-      const flyReach = 0.056 * (p.flyaways / 4.5)
+      const flyReach = Math.max(0, p.flyaways) / 100
       const uScale = 1 + HOVER_GROW * s.hover - PRESS_SQUASH * s.press
       const uInflate = REST_PUFF + (1 - REST_PUFF) * s.hover
 
@@ -1158,8 +1158,8 @@ export function MohairButton({
       buttonW = rect.width
       buttonH = rect.height
       const mobile = window.innerWidth <= 640
-      padX = mobile ? 20 : 28
-      padY = mobile ? 20 : 26
+      padX = mobile ? 26 : 34
+      padY = mobile ? 24 : 30
 
       const cssW = buttonW + 2 * padX
       const cssH = buttonH + 2 * padY
