@@ -4,13 +4,18 @@
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+  background: var(--canvas-light-bg);
+}
+
 html,
 body {
   margin: 0;
   padding: 0;
   font-family: var(--font-ui);
-  color: var(--ink-on-glass);
-  background: var(--sky-base);
+  color: var(--ink-studio);
+  background: var(--canvas-light-bg);
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
 }
@@ -27,7 +32,7 @@ button {
 
 button:focus-visible,
 a:focus-visible {
-  outline: 2.5px solid #ffffff;
+  outline: 2.5px solid var(--studio-ruby);
   outline-offset: 3px;
 }
 
@@ -76,8 +81,9 @@ a:focus-visible {
   place-items: center;
   width: 100%;
   height: 100svh;
-  min-height: 540px;
-  overflow: hidden;
+  min-height: 580px;
+  overflow-x: clip;
+  overflow-y: hidden;
   isolation: isolate;
   background: var(--sky-base);
 }
@@ -106,7 +112,7 @@ a:focus-visible {
       180deg,
       rgba(130, 206, 255, 0.24) 0%,
       rgba(182, 226, 255, 0.16) 55%,
-      rgba(232, 222, 255, 0.24) 100%
+      rgba(232, 222, 255, 0.22) 100%
     );
   mix-blend-mode: screen;
 }
@@ -169,7 +175,7 @@ a:focus-visible {
   height: auto;
 }
 
-/* Towering clouds tucked cleanly behind left island & right edge (open cerulean sky behind PRAKASH A!) */
+/* Towering clouds tucked behind left island & right edge */
 .layer-cloud-left-tall {
   z-index: var(--z-far-clouds);
   left: -13%;
@@ -206,7 +212,7 @@ a:focus-visible {
   filter: brightness(1.06);
 }
 
-/* Isolated Floating Waterfall Islands (rendered vivid in front of far/mid clouds!) */
+/* Isolated Floating Waterfall Islands */
 .layer-island-left {
   z-index: var(--z-islands);
   left: 4.2%;
@@ -228,7 +234,7 @@ a:focus-visible {
    ========================================================= */
 .layer-title {
   z-index: var(--z-title);
-  top: 15.6%;
+  top: 14.8%;
   left: 9.2%;
   width: 81.6%;
 }
@@ -259,7 +265,7 @@ a:focus-visible {
 }
 
 /* =========================================================
-   LUMINOUS ORBITAL TRAIL & ANIMATED ASTRONAUT GIF
+   ORBIT TRAIL, 3D INTERACTIVE PARTICLES & ASTRONAUT
    ========================================================= */
 .layer-orbit-back {
   z-index: var(--z-orbit-back);
@@ -273,6 +279,65 @@ a:focus-visible {
   width: 100%;
   height: auto;
   overflow: visible;
+}
+
+.layer-particles {
+  inset: 0;
+  z-index: var(--z-particles);
+  pointer-events: none;
+}
+
+.space-particle {
+  position: absolute;
+  margin-left: -6px;
+  margin-top: -6px;
+  pointer-events: auto;
+  cursor: default;
+  will-change: transform;
+}
+
+.space-particle-inner {
+  width: 100%;
+  height: 100%;
+  will-change: transform;
+}
+
+.space-particle--orb .space-particle-inner {
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 30% 28%,
+    var(--p-hi) 0%,
+    var(--p-core) 58%,
+    rgba(22, 24, 52, 0.16) 100%
+  );
+  box-shadow:
+    0 0 14px var(--p-glow),
+    inset -1.5px -2px 3px rgba(0, 0, 0, 0.15),
+    inset 1.5px 1.5px 2px rgba(255, 255, 255, 0.9);
+}
+
+.space-particle--diamond .space-particle-inner {
+  border-radius: 26%;
+  transform: rotate(45deg);
+  background: linear-gradient(135deg, var(--p-hi) 0%, var(--p-core) 62%, var(--p-core) 100%);
+  box-shadow:
+    0 0 14px var(--p-glow),
+    inset 1px 1px 2px rgba(255, 255, 255, 0.9);
+}
+
+.space-particle--spark .space-particle-inner {
+  background: radial-gradient(circle, var(--p-hi) 0%, var(--p-core) 68%);
+  clip-path: polygon(
+    50% 0%,
+    63% 37%,
+    100% 50%,
+    63% 63%,
+    50% 100%,
+    37% 63%,
+    0% 50%,
+    37% 37%
+  );
+  filter: drop-shadow(0 0 8px var(--p-glow));
 }
 
 .layer-astronaut {
@@ -301,25 +366,33 @@ a:focus-visible {
 }
 
 /* =========================================================
-   DECORATIVE 3D PROPS & VIDEO EDITOR CAPSULE
+   DECORATIVE 3D PROPS & MULTI-COLOR CRAFT CAPSULES
    ========================================================= */
 .layer-clapper {
   z-index: var(--z-props);
-  left: 17.8%;
-  top: 44.2%;
-  width: 6.2%;
+  left: 16.5%;
+  top: 41.8%;
+  width: 8.4%;
 }
 
 .clapper-svg {
   display: block;
   width: 100%;
   height: auto;
+  overflow: visible;
 }
 
 .layer-role {
   z-index: var(--z-props);
-  left: 65%;
-  top: 41.2%;
+  left: 64.5%;
+  top: 40.5%;
+  pointer-events: auto;
+}
+
+.layer-role-secondary {
+  z-index: var(--z-props);
+  left: 58.6%;
+  top: 66.2%;
   pointer-events: auto;
 }
 
@@ -333,19 +406,25 @@ a:focus-visible {
   position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 0.62em;
+  gap: 0.6em;
   margin: 0;
-  padding: 0.34em 1.05em 0.34em 0.38em;
+  padding: 0.32em 1.02em 0.32em 0.36em;
   border-radius: var(--radius-pill);
   border: 1.5px solid var(--pearl-border);
   background: var(--pearl-surface);
   box-shadow: var(--pearl-shadow);
-  backdrop-filter: blur(var(--blur-glass));
+  backdrop-filter: blur(var(--blur-glass)) saturate(145%);
   color: var(--ink-primary);
   font-weight: 700;
-  font-size: clamp(0.95rem, 1.85cqw, 2.05rem);
+  font-size: clamp(0.92rem, 1.72cqw, 1.92rem);
   letter-spacing: -0.01em;
   white-space: nowrap;
+}
+
+.role-pill--amber {
+  font-size: clamp(0.82rem, 1.38cqw, 1.48rem);
+  padding: 0.3em 0.95em 0.3em 0.34em;
+  gap: 0.52em;
 }
 
 .role-badge {
@@ -354,11 +433,21 @@ a:focus-visible {
   width: 1.72em;
   height: 1.72em;
   border-radius: 50%;
-  background: linear-gradient(145deg, #9f92ff 0%, #6c57ea 100%);
-  box-shadow:
-    inset 0 1.5px 2px rgba(255, 255, 255, 0.55),
-    0 4px 10px rgba(102, 82, 232, 0.32);
   color: #ffffff;
+}
+
+.role-badge--crimson {
+  background: linear-gradient(145deg, #ff5d7b 0%, #e11d48 100%);
+  box-shadow:
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.6),
+    0 4px 14px rgba(225, 29, 72, 0.42);
+}
+
+.role-badge--amber {
+  background: linear-gradient(145deg, #fbbf24 0%, #ea580c 100%);
+  box-shadow:
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.6),
+    0 4px 14px rgba(217, 119, 6, 0.38);
 }
 
 .role-play-icon {
@@ -367,21 +456,27 @@ a:focus-visible {
   transform: translateX(0.05em);
 }
 
+.role-spark-icon {
+  width: 0.9em;
+  height: 0.9em;
+}
+
 .role-sparkles {
   width: clamp(1.2rem, 2.1cqw, 2.2rem);
   height: auto;
   margin-left: 0.35em;
-  filter: drop-shadow(0 2px 6px rgba(155, 134, 255, 0.3));
+  overflow: visible;
+  filter: drop-shadow(0 2px 6px rgba(255, 118, 130, 0.32));
 }
 
 .role-lens-glint {
   position: absolute;
   left: 56%;
-  bottom: -6px;
-  width: 16px;
-  height: 16px;
+  bottom: -5px;
+  width: clamp(9px, 0.95cqw, 14px);
+  height: clamp(9px, 0.95cqw, 14px);
   border-radius: 50%;
-  background: radial-gradient(circle, #ffffff 0%, #ffc4ec 45%, transparent 72%);
+  background: radial-gradient(circle, #ffffff 0%, #ffd5c2 48%, transparent 74%);
   pointer-events: none;
 }
 
@@ -399,10 +494,10 @@ a:focus-visible {
   aspect-ratio: 1;
   padding: 15%;
   border-radius: var(--radius-tile);
-  border: 1.5px solid rgba(255, 255, 255, 0.82);
+  border: 1.5px solid rgba(255, 255, 255, 0.88);
   background: var(--glass-tile-bg);
   box-shadow: var(--glass-tile-shadow);
-  backdrop-filter: blur(10px);
+  backdrop-filter: blur(12px) saturate(140%);
   transform: rotate(14deg);
 }
 
@@ -410,16 +505,25 @@ a:focus-visible {
   display: block;
   width: 100%;
   height: 100%;
-  filter: drop-shadow(0 4px 10px rgba(88, 76, 200, 0.24));
+  overflow: visible;
+  filter: drop-shadow(0 4px 10px rgba(13, 148, 136, 0.25));
 }
 
 /* =========================================================
-   FOREGROUND BILLOWING CLOUDS (strongest parallax depth)
+   FOREGROUND CLOUDS & SMOOTH MIST DISSOLVE INTO LIGHT THEME
    ========================================================= */
+.hero-clouds-dissolve-group {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-front-clouds);
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
 .layer-front-left {
   z-index: var(--z-front-clouds);
   left: -8%;
-  bottom: -19%;
+  bottom: -17%;
   width: 45%;
   opacity: 0.96;
   filter: brightness(1.06) drop-shadow(0 -10px 24px rgba(162, 178, 240, 0.14));
@@ -428,7 +532,7 @@ a:focus-visible {
 .layer-front-right {
   z-index: var(--z-front-clouds);
   right: -10%;
-  bottom: -29%;
+  bottom: -27%;
   width: 42%;
   opacity: 0.96;
   filter: brightness(1.06) drop-shadow(0 -10px 24px rgba(162, 178, 240, 0.14));
@@ -437,19 +541,37 @@ a:focus-visible {
 .layer-front-center {
   z-index: var(--z-front-clouds);
   left: 15%;
-  bottom: -27%;
+  bottom: -25%;
   width: 70%;
   opacity: 0.88;
   filter: brightness(1.08);
 }
 
+/* Feathered luminous cloud veil that melts clouds softly into the light textured About page */
+.hero-cloud-fadeout {
+  position: absolute;
+  z-index: 14;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: clamp(80px, 16vh, 148px);
+  background: linear-gradient(
+    to bottom,
+    rgba(246, 248, 252, 0) 0%,
+    rgba(246, 248, 252, 0.26) 40%,
+    rgba(246, 248, 252, 0.68) 72%,
+    var(--canvas-light-bg) 100%
+  );
+  pointer-events: none;
+}
+
 /* =========================================================
-   FLOATING GLASSMORPHISM NAVIGATION BAR
+   COMPACT STICKY GLASSMORPHISM NAVIGATION BAR
    ========================================================= */
 .navigation-wrap {
-  position: absolute;
-  z-index: var(--z-ui);
-  top: max(2.2%, env(safe-area-inset-top));
+  position: fixed;
+  z-index: var(--z-nav);
+  top: max(1.15rem, env(safe-area-inset-top));
   left: 0;
   right: 0;
   display: flex;
@@ -464,55 +586,86 @@ a:focus-visible {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
-  width: min(77vw, 1290px);
-  padding: clamp(0.45rem, 0.82vw, 0.78rem) clamp(1rem, 2.3vw, 2.5rem);
+  gap: 0.85rem;
+  width: min(68vw, 960px);
+  padding: clamp(0.28rem, 0.5vw, 0.44rem) clamp(0.65rem, 1.35vw, 1.35rem);
   border-radius: var(--radius-pill);
   border: 1.5px solid var(--glass-nav-border);
   background: var(--glass-nav-bg);
   box-shadow: var(--glass-nav-shadow);
-  backdrop-filter: blur(var(--blur-nav)) saturate(135%);
+  backdrop-filter: blur(var(--blur-nav)) saturate(145%);
+  transition:
+    background 280ms ease,
+    border-color 280ms ease,
+    box-shadow 280ms ease;
+}
+
+.navigation-wrap.is-light-surface .navigation {
+  background: var(--glass-nav-light-bg);
+  border-color: var(--glass-nav-light-border);
+  box-shadow: var(--glass-nav-light-shadow);
+  backdrop-filter: blur(22px) saturate(165%);
 }
 
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: clamp(0.55rem, 1vw, 0.95rem);
+  gap: clamp(0.45rem, 0.8vw, 0.72rem);
   text-decoration: none;
   white-space: nowrap;
 }
 
 .brand-logo {
-  width: clamp(1.7rem, 2.3vw, 2.45rem);
+  width: clamp(1.28rem, 1.65vw, 1.75rem);
   height: auto;
+  overflow: visible;
+}
+
+.brand-p-bow-path {
+  transition: fill 260ms ease;
+}
+
+.navigation-wrap.is-light-surface .brand-p-bow-path {
+  fill: #1b2a4e;
 }
 
 .brand-divider {
   width: 1px;
-  height: clamp(1.25rem, 1.8vw, 1.85rem);
+  height: clamp(0.95rem, 1.35vw, 1.35rem);
   background: rgba(255, 255, 255, 0.52);
+  transition: background 260ms ease;
+}
+
+.navigation-wrap.is-light-surface .brand-divider {
+  background: rgba(20, 32, 60, 0.16);
 }
 
 .brand-name {
-  font-size: clamp(0.95rem, 1.45vw, 1.65rem);
+  font-size: clamp(0.78rem, 1.04vw, 1.12rem);
   font-weight: 700;
   letter-spacing: 0.02em;
   color: #ffffff;
-  text-shadow: 0 1px 6px rgba(24, 92, 180, 0.24);
+  text-shadow: 0 1px 6px rgba(24, 92, 180, 0.22);
+  transition: color 260ms ease, text-shadow 260ms ease;
+}
+
+.navigation-wrap.is-light-surface .brand-name {
+  color: var(--ink-studio);
+  text-shadow: none;
 }
 
 .nav-links {
   display: flex;
   align-items: center;
-  gap: clamp(0.25rem, 1.8vw, 1.9rem);
+  gap: clamp(0.18rem, 1.15vw, 1rem);
 }
 
 .nav-item {
   border: 0;
   background: transparent;
-  padding: 0.42em 1.05em;
+  padding: 0.34em 0.88em;
   border-radius: var(--radius-pill);
-  font-size: clamp(0.9rem, 1.32vw, 1.48rem);
+  font-size: clamp(0.76rem, 0.96vw, 1.02rem);
   font-weight: 600;
   color: rgba(255, 255, 255, 0.96);
   transition:
@@ -522,9 +675,18 @@ a:focus-visible {
     box-shadow 180ms ease;
 }
 
+.navigation-wrap.is-light-surface .nav-item {
+  color: var(--ink-studio-body);
+}
+
 .nav-item:hover {
   background: rgba(255, 255, 255, 0.24);
   transform: translateY(-1px);
+}
+
+.navigation-wrap.is-light-surface .nav-item:hover {
+  background: rgba(20, 32, 60, 0.06);
+  color: var(--ink-studio);
 }
 
 .nav-item.is-active {
@@ -534,57 +696,91 @@ a:focus-visible {
   box-shadow: var(--glass-nav-active-shadow);
 }
 
+.navigation-wrap.is-light-surface .nav-item.is-active {
+  background: linear-gradient(135deg, rgba(225, 29, 72, 0.1), rgba(217, 119, 6, 0.1));
+  color: var(--studio-ruby);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.9), 0 2px 10px rgba(225, 29, 72, 0.12);
+}
+
 .menu-toggle {
   display: none;
   place-items: center;
-  width: 2.5rem;
-  height: 2.5rem;
+  width: 2.15rem;
+  height: 2.15rem;
   border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.78);
   background: rgba(220, 246, 255, 0.28);
   color: #ffffff;
+  transition: color 240ms ease, background 240ms ease, border-color 240ms ease;
+}
+
+.navigation-wrap.is-light-surface .menu-toggle {
+  color: var(--ink-studio);
+  border-color: rgba(20, 32, 60, 0.16);
+  background: rgba(20, 32, 60, 0.05);
 }
 
 .menu-icon {
-  width: 1.25rem;
-  height: 1.25rem;
+  width: 1.1rem;
+  height: 1.1rem;
 }
 
 /* =========================================================
-   BOTTOM CTA BUTTONS
+   REFRACTIVE GLASSMORPHISM CTA BUTTONS (ZERO EDGE CUT)
    ========================================================= */
 .hero-actions {
   position: absolute;
   z-index: var(--z-ui);
-  bottom: max(7.8%, env(safe-area-inset-bottom));
+  bottom: max(9.2%, env(safe-area-inset-bottom));
   left: 50%;
   transform: translateX(-50%);
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: clamp(0.7rem, 1.65vw, 1.75rem);
+  gap: clamp(0.75rem, 1.5vw, 1.45rem);
+  padding: 0.75rem 1.25rem;
 }
 
 .cta-button {
+  position: relative;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.65em;
-  min-width: clamp(9.4rem, 16.5vw, 17.5rem);
-  padding: 0.72em 1.65em;
+  gap: 0.62em;
+  min-width: clamp(9.4rem, 15.2vw, 15.6rem);
+  padding: 0.68em 1.5em;
   border-radius: var(--radius-pill);
-  font-size: clamp(0.95rem, 1.48vw, 1.65rem);
+  font-size: clamp(0.9rem, 1.28vw, 1.32rem);
   font-weight: 700;
   white-space: nowrap;
+  backdrop-filter: blur(var(--blur-glass)) saturate(155%);
   transition:
-    transform 200ms cubic-bezier(0.2, 0.8, 0.2, 1),
-    filter 200ms ease,
-    box-shadow 200ms ease;
+    transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    filter 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.cta-glass-sheen {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.42) 48%,
+    transparent 74%
+  );
+  transform: translateX(-120%);
+  transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.cta-button:hover .cta-glass-sheen {
+  transform: translateX(120%);
 }
 
 .cta-button:hover {
-  transform: translateY(-2px);
-  filter: brightness(1.06);
+  transform: translateY(-2.5px);
 }
 
 .cta-button:active {
@@ -592,28 +788,52 @@ a:focus-visible {
 }
 
 .cta-primary {
-  border: 1.5px solid rgba(255, 255, 255, 0.58);
+  border: 1.5px solid rgba(255, 255, 255, 0.74);
   background: var(--cta-primary-bg);
   color: #ffffff;
   box-shadow: var(--cta-primary-shadow);
 }
 
+.cta-primary:hover {
+  box-shadow:
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.82),
+    inset 0 -2px 6px rgba(159, 18, 57, 0.28),
+    0 16px 34px rgba(225, 29, 72, 0.4);
+}
+
+.cta-badge-dot {
+  display: grid;
+  place-items: center;
+  width: 1.52em;
+  height: 1.52em;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.24);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.55);
+}
+
 .cta-secondary {
   border: 1.5px solid var(--pearl-border);
-  background: var(--pearl-surface);
+  background: var(--cta-secondary-bg);
   color: var(--ink-primary);
-  box-shadow: var(--pearl-shadow);
-  backdrop-filter: blur(var(--blur-glass));
+  box-shadow: var(--cta-secondary-shadow);
+}
+
+.cta-secondary:hover {
+  box-shadow:
+    inset 0 2px 5px rgba(255, 255, 255, 1),
+    0 14px 32px rgba(24, 72, 148, 0.24);
 }
 
 .cta-icon {
-  width: 1.05em;
-  height: 1.05em;
+  width: 0.92em;
+  height: 0.92em;
+  transform: translateX(0.05em);
 }
 
 .cta-icon-mail {
-  width: 1.15em;
-  height: 0.96em;
+  width: 1.12em;
+  height: 0.94em;
+  color: var(--studio-teal);
 }
 
 .hero-tagline {
@@ -625,49 +845,7 @@ a:focus-visible {
   color: var(--ink-primary);
   box-shadow: var(--pearl-shadow);
   font-weight: 700;
-  font-size: clamp(0.95rem, 1.45vw, 1.4rem);
-}
-
-/* =========================================================
-   SECTION PREVIEW DIALOG
-   ========================================================= */
-.section-dialog {
-  padding: 0;
-  border: 1.5px solid rgba(255, 255, 255, 0.9);
-  border-radius: 1.5rem;
-  background: linear-gradient(155deg, rgba(255, 255, 255, 0.96), rgba(235, 234, 255, 0.94));
-  color: var(--ink-primary);
-  box-shadow: 0 24px 64px rgba(32, 42, 114, 0.35);
-  max-width: min(26rem, calc(100vw - 2rem));
-}
-
-.section-dialog::backdrop {
-  background: rgba(25, 36, 98, 0.45);
-  backdrop-filter: blur(6px);
-}
-
-.dialog-card {
-  padding: 1.65rem 1.75rem;
-}
-
-.dialog-card h2 {
-  margin: 0 0 0.55rem;
-  font-size: 1.35rem;
-}
-
-.dialog-card p {
-  margin: 0 0 1.25rem;
-  line-height: 1.55;
-  color: #49488c;
-}
-
-.dialog-close {
-  border: 0;
-  border-radius: var(--radius-pill);
-  padding: 0.55em 1.35em;
-  background: linear-gradient(110deg, #27b9f8, #6c57ea);
-  color: #ffffff;
-  font-weight: 700;
+  font-size: clamp(0.92rem, 1.35vw, 1.3rem);
 }
 
 /* =========================================================
@@ -675,8 +853,8 @@ a:focus-visible {
    ========================================================= */
 @media (max-width: 1024px) {
   .navigation {
-    width: min(90vw, 56rem);
-    padding: 0.52rem 1.25rem;
+    width: min(86vw, 50rem);
+    padding: 0.36rem 1rem;
   }
 
   .hero-stage {
@@ -685,7 +863,7 @@ a:focus-visible {
   }
 
   .layer-title {
-    top: 15.5%;
+    top: 15.2%;
     left: 5%;
     width: 90%;
   }
@@ -704,23 +882,32 @@ a:focus-visible {
   }
 
   .layer-clapper {
-    left: 10%;
-    top: 41%;
-    width: 9%;
+    left: 8.5%;
+    top: 39%;
+    width: 11.5%;
   }
 
   .layer-role {
     left: 64%;
-    top: 47%;
+    top: 46%;
+  }
+
+  .layer-role-secondary {
+    left: 57%;
+    top: 66.5%;
   }
 
   .role-pill {
-    font-size: clamp(0.92rem, 2.3vw, 1.35rem);
+    font-size: clamp(0.88rem, 2.2vw, 1.25rem);
+  }
+
+  .role-pill--amber {
+    font-size: clamp(0.78rem, 1.8vw, 1.05rem);
   }
 
   .layer-film {
     left: 81%;
-    top: 57%;
+    top: 56%;
     width: 10.5%;
   }
 
@@ -752,10 +939,6 @@ a:focus-visible {
     bottom: -18%;
     width: 50%;
   }
-
-  .layer-film {
-    z-index: 14;
-  }
 }
 
 /* =========================================================
@@ -764,8 +947,8 @@ a:focus-visible {
 @media (max-width: 720px) {
   .navigation {
     width: calc(100vw - 1.5rem);
-    padding: 0.48rem 0.75rem 0.48rem 0.95rem;
-    backdrop-filter: blur(var(--blur-mobile)) saturate(130%);
+    padding: 0.34rem 0.65rem 0.34rem 0.85rem;
+    backdrop-filter: blur(var(--blur-mobile)) saturate(140%);
   }
 
   .menu-toggle {
@@ -775,18 +958,24 @@ a:focus-visible {
   .nav-links {
     display: none;
     position: absolute;
-    top: calc(100% + 0.6rem);
+    top: calc(100% + 0.55rem);
     right: 0;
     min-width: 11.5rem;
-    padding: 0.55rem;
+    padding: 0.5rem;
     flex-direction: column;
     align-items: stretch;
-    gap: 0.3rem;
-    border-radius: 1.25rem;
-    border: 1.5px solid rgba(255, 255, 255, 0.75);
-    background: linear-gradient(155deg, rgba(42, 134, 218, 0.88), rgba(74, 114, 224, 0.9));
-    box-shadow: 0 18px 36px rgba(18, 54, 128, 0.35);
-    backdrop-filter: blur(14px);
+    gap: 0.28rem;
+    border-radius: 1.15rem;
+    border: 1.5px solid rgba(255, 255, 255, 0.85);
+    background: linear-gradient(155deg, rgba(42, 134, 218, 0.92), rgba(56, 108, 224, 0.94));
+    box-shadow: 0 18px 36px rgba(18, 54, 128, 0.32);
+    backdrop-filter: blur(16px);
+  }
+
+  .navigation-wrap.is-light-surface .nav-links {
+    border-color: rgba(20, 32, 60, 0.1);
+    background: rgba(255, 255, 255, 0.94);
+    box-shadow: 0 18px 36px rgba(20, 34, 68, 0.14);
   }
 
   .nav-links[data-open='true'] {
@@ -795,56 +984,59 @@ a:focus-visible {
 
   .nav-item {
     text-align: left;
-    font-size: 1rem;
-    padding: 0.55em 0.95em;
+    font-size: 0.96rem;
+    padding: 0.52em 0.9em;
   }
 }
 
 /* =========================================================
    MOBILE PORTRAIT COMPOSITION (<= 640px)
-   Tested for 360px, 390px, 430px widths
    ========================================================= */
 @media (max-width: 640px) {
   .hero {
-    min-height: max(620px, 100svh);
+    min-height: max(640px, 100svh);
   }
 
   .layer-title {
-    top: 14.5%;
+    top: 13.8%;
     left: 4%;
     width: 92%;
   }
 
   .layer-astronaut {
     left: 11%;
-    top: 18%;
+    top: 17.5%;
     width: 78%;
-    height: 51%;
+    height: 49%;
   }
 
   .layer-orbit-back {
     left: 1%;
-    top: 37.5%;
+    top: 36.5%;
     width: 98%;
   }
 
   .layer-clapper {
-    left: 5%;
-    top: 35.5%;
-    width: 13.5%;
+    left: 3.5%;
+    top: 33.5%;
+    width: 17.5%;
   }
 
   .layer-film {
-    left: 81%;
-    top: 49%;
+    left: 80.5%;
+    top: 47.5%;
     width: 14.5%;
   }
 
-  /* Reposition Video Editor pill cleanly centered below astronaut (no transform clash with Motion) */
+  .space-particle:not(.is-mobile-visible) {
+    display: none;
+  }
+
+  /* Video Editor & Content Creator pills stacked tidily below astronaut */
   .layer-role {
     left: 0;
     right: 0;
-    top: 63.5%;
+    top: 61.5%;
     display: flex;
     justify-content: center;
   }
@@ -854,24 +1046,41 @@ a:focus-visible {
     justify-content: center;
   }
 
+  .layer-role-secondary {
+    left: 0;
+    right: 0;
+    top: 68.5%;
+    display: flex;
+    justify-content: center;
+  }
+
+  .layer-role-secondary .layer-float-inner {
+    display: flex;
+    justify-content: center;
+  }
+
   .role-pill {
-    font-size: clamp(0.96rem, 4.1vw, 1.15rem);
-    padding: 0.36em 1em 0.36em 0.4em;
+    font-size: clamp(0.9rem, 3.9vw, 1.08rem);
+    padding: 0.34em 0.95em 0.34em 0.38em;
+  }
+
+  .role-pill--amber {
+    font-size: clamp(0.78rem, 3.3vw, 0.92rem);
   }
 
   .role-sparkles {
-    width: 1.25rem;
+    width: 1.15rem;
   }
 
   .layer-island-left {
     left: -3%;
-    bottom: 17.5%;
+    bottom: 17%;
     width: 44%;
   }
 
   .layer-island-right {
     right: -3%;
-    bottom: 15.5%;
+    bottom: 15%;
     width: 38%;
   }
 
@@ -907,40 +1116,45 @@ a:focus-visible {
 
   .layer-front-left {
     left: -22%;
-    bottom: -5%;
+    bottom: -4%;
     width: 78%;
   }
 
   .layer-front-right {
     right: -22%;
-    bottom: -6%;
+    bottom: -5%;
     width: 78%;
   }
 
   .layer-front-center {
     left: -10%;
-    bottom: -9%;
+    bottom: -8%;
     width: 120%;
   }
 
   .hero-actions {
-    bottom: max(4.8%, env(safe-area-inset-bottom));
+    bottom: max(5.2%, env(safe-area-inset-bottom));
     width: calc(100vw - 1.5rem);
+    padding: 0.5rem 0.25rem;
     gap: 0.65rem;
   }
 
   .cta-button {
     min-width: 0;
     flex: 1 1 0;
-    max-width: 11rem;
-    padding: 0.72em 0.95em;
-    font-size: clamp(0.88rem, 3.8vw, 1.02rem);
+    max-width: 10.75rem;
+    padding: 0.68em 0.9em;
+    font-size: clamp(0.84rem, 3.6vw, 0.98rem);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
   .nav-item,
-  .cta-button {
+  .cta-button,
+  .cta-glass-sheen {
     transition: none;
   }
 }

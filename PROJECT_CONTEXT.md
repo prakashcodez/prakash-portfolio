@@ -2,103 +2,121 @@
 
 ## Current state
 
-Approved-reference hero rework complete and verified across desktop (`1672×941`, `1440×900`, `1920×1080`), tablet (`1024×768`, `768×1024`), and mobile (`430×932`, `390×844`, `360×800`). The scene uses the supplied `astroutgif.gif` centerpiece (with static high-res `astronaut-static.webp` fallback for `prefers-reduced-motion`), cleanly separated 3D glossy `PRAKASH A` typography (`title-prakash.webp` + `title-a.webp`), isolated left/right floating waterfall islands (`island-left.webp`, `island-right.webp`, `mountain-right.webp`), layered pastel clouds, custom 3D SVG icons (`BrandP`, `ClapperboardIcon`, `FilmStripInner`, `OrbitTrail`, `SparkleBurst`), frosted glassmorphism UI, and spring-interpolated pointer parallax + ambient zero-gravity drift via `motion` (`motion/react`). Later portfolio sections await hero sign-off and supplied project/resume content.
+Light-theme portfolio flow is built, reorganized hierarchically, and verified in headless Chromium across desktop (`1672×941`, `1440×900`), tablet (`768×1024`), and mobile (`390×844`). Features include:
+- Compact (`48px` height) sticky glassmorphism navigation capsule (`Home`, `About`, `Projects`, `Contact`) with scroll-spy highlighting and automatic sky-glass to light-quartz glass transition (`is-light-surface`) when scrolling into the textured page below.
+- Restored unclipped 3D hero icons (`ClapperboardIcon` expanded to `180×180` viewBox + generous drop-shadow filter bounds + `overflow: visible`), emerald-teal `FilmStripInner` glass tile, multi-color studio craft pills (`Video Editor` in ruby-crimson + `Content Creator` in amber-gold), refractive ruby-coral & frosted quartz hero CTAs, and 13 parallax-linked interactive 3D colored particles (`SpaceParticles`) around the astronaut (`astroutgif.gif`).
+- Smooth scroll-linked bottom cloud fadeout transitioning seamlessly into the **light-theme textured About section** (`#f6f8fc` archival paper grain + hairline grid web), featuring the supplied `astronaut-celebration.gif` in a refractive frosted glass showcase stage, narrative craft overview, 4 multi-color Core Craft cards, Creative Pipeline, Software Stack, and `#projects` / `#contact` milestone anchors.
+- Clean hierarchical organization of source masters under `source-assets/`, optimized runtime WebP/GIF assets under `public/assets/{sky,lighting,mountains,clouds,typography,astronaut}/`, and modular components under `src/components/{nav,hero,about,shared}/`.
 
 ## Identity and professional information
 
-PRAKASH A presents video editing, motion graphics, visual design, and creative technology. The hero uses the supplied role label “Video Editor.” Project credits, client information, résumé, contact details, and developer portfolio URL have yet to be supplied.
+PRAKASH A presents video editing, motion graphics, visual design, and creative technology. Hero badges highlight "Video Editor" and "Content Creator." Real project reels, client credits, résumé timeline, and direct contact handles remain to be supplied by the owner; no fabricated metrics or client numbers are used anywhere in the UI.
 
 ## Visual direction and references
 
-- `heroref.png` (1672 × 941) governs hierarchy, palette, depth, lighting, typography, glass UI, astronaut, and prop placement. It is an offline comparison image.
-- `sky.png` (1672 × 941) is an alternate opaque sky. `06_References/Full_Floating_Island_Landscape.png` is a complete landscape reference.
-- Favor luminous cerulean sky blue, upper-right golden sunlight bloom, soft lavender-peach cloud highlights, pearly dimensional lettering, custom `P` glass monogram, and a slender pink orbital trail behind the astronaut.
+- `source-assets/references/heroref.png` (1672 × 941) governs hero hierarchy, sky palette, depth, lighting, typography, glass UI, astronaut, and prop placement.
+- `source-assets/sky/sky.png` (1672 × 941) and `source-assets/references/Full_Floating_Island_Landscape.png` serve as offline visual references.
+- **Overall palette & light theme rule**: Blue sky remains dominant in the hero with upper-right golden sunlight bloom and soft pastel clouds; lower portfolio sections strictly use a crisp **light editorial studio palette** (`#f6f8fc` porcelain-white textured surface, subtle architectural hairline grid, archival paper grain, dark midnight-slate `#141c33` typography, and frosted quartz glass cards) unified with intentional multi-color craft accents (Ruby Crimson `#e11d48` / `#ff4d6d`, Sunlit Amber `#d97706` / `#ffb703`, Emerald Teal `#0d9488`, Cobalt Indigo `#3b5bdb`).
 
 ## Asset inventory
 
+### Source masters (preserved outside runtime bundle under `source-assets/`)
+
 | Paths | Inspection and use |
 | --- | --- |
-| `01_Sky/Sky_{Bright,Cinematic}_Original.png`, `01_Sky/Sky_{Cloudscape,Minimal}_Sunlight.png` | Opaque RGB, 1672 × 941. |
-| `01_Sky/Sky_Cinematic_{4K,8K}_upscaled.png`, `01_Sky/Sky_Minimal_4K_upscaled.png` | Opaque masters, 3840 × 2160 or 7680 × 4320. The cinematic 8K is 11.24 MB. |
-| `02_Lighting/Sunrise_Glow_RGBA.png`, `03_Mountains/Floating_Islands_and_Mountains_RGBA.png`, `04_Clouds/Atmospheric_Haze_RGBA.png`, `04_Clouds/Cloud_Bank_{A,B}_RGBA.png` | Transparent corners, 1774 × 887. Source terrain combines center mountains and islands; isolated island/peak WebPs (`island-left.webp`, `island-right.webp`, `mountain-right.webp`) were extracted cleanly into `public/assets/` to remove central mountain clutter behind the astronaut. |
-| `03_Mountains/Mountain_Panorama_With_Sky.png` | Alternate panorama, 1931 × 814, partially transparent corner. |
-| `05_Web_Optimized/` | Existing cinematic and minimal sky WebPs at desktop/mobile sizes plus terrain, banks A/B, haze and sunrise WebPs. Production copies serve from `public/assets/`. |
-| `Cloud_Parallax_PNG_Assets/cloud_01.png` through `cloud_06.png` | Six individual RGBA clouds with transparent corners, 0.56–1.64 MB. Optimized WebP copies (`cloud_01`, `02`, `03`, `05`, `06`) reside in `public/assets/`. |
-| `astronaut1.png` | Approved RGBA pose, 1254 × 1254, transparent corner, 1,087,005 bytes. Preserved as `public/assets/astronaut.png` and resized to `public/assets/astronaut-static.webp` (90.2 KB) for reduced-motion fallback. |
-| `astroutgif.gif` | 313 × 627, 8 frames at 180 ms, 302,510 bytes (295.4 KB). Copied to `public/assets/astroutgif.gif` and active as the hero animated centerpiece per owner request. |
-| `Astronaut’s Cloudside Idea Celebration (1).gif` | 384 × 256, 16 frames at 100 ms, 403,902 bytes. Preserved at root for upcoming sections (About / Projects / Cosmic Cutz). |
-| `d68ec358-d8ae-48f4-ab1d-c82c8c111067.png` | Original 3D glossy RGBA `PRAKASHA` artwork (1672 × 941). Split cleanly along the zero-alpha diagonal gap between `H` and `A` into `public/assets/title-prakash.webp` (79.4 KB) and `public/assets/title-a.webp` (14.5 KB) with proper word spacing. |
-| `REFERENCE/`, `README.txt` | No files found in REFERENCE. README describes layer order and source exports. |
+| `source-assets/sky/` (`sky.png`, `Sky_{Bright,Cinematic}_Original.png`, `Sky_{Cloudscape,Minimal}_Sunlight.png`, `4K`/`8K` upscaled) | Opaque RGB skies (1672 × 941 through 7680 × 4320). Preserved masters. |
+| `source-assets/lighting/Sunrise_Glow_RGBA.png` | Transparent corner lighting overlay, 1774 × 887. |
+| `source-assets/mountains/` (`Floating_Islands_and_Mountains_RGBA.png`, `Mountain_Panorama_With_Sky.png`) | Source terrain masters (1774 × 887 & 1931 × 814). |
+| `source-assets/clouds/` (`Atmospheric_Haze_RGBA.png`, `Cloud_Bank_{A,B}_RGBA.png`, `cloud_01.png`–`cloud_06.png`) | Source transparent cloud and haze masters. |
+| `source-assets/astronaut/` (`astronaut1.png`, `astroutgif.gif`, `Astronaut_Cloudside_Idea_Celebration.gif`) | Approved astronaut pose (`1254 × 1254`), hero floating GIF (`313 × 627`), and About celebration GIF (`384 × 256`, 16 frames @ 100 ms). |
+| `source-assets/typography/d68ec358-d8ae-48f4-ab1d-c82c8c111067.png` | Source 3D glossy `PRAKASHA` artwork (1672 × 941). |
+| `source-assets/references/` (`heroref.png`, `Full_Floating_Island_Landscape.png`, `hero-desktop.png`, `README.txt`) | Offline composition references and production notes. |
+| `source-assets/web-optimized/` | Pre-converted WebP backups preserved outside runtime `public/assets/`. |
 
-No source MP4, MOV or WebM was found.
+### Production runtime assets (served cleanly from hierarchical `public/assets/` — zero raw PNGs)
+
+- `public/assets/sky/`: `sky-desktop.webp`, `sky-mobile.webp`
+- `public/assets/lighting/`: `atmospheric-haze.webp`, `sunrise-glow.webp`
+- `public/assets/mountains/`: `island-left.webp`, `island-right.webp`, `mountain-right.webp`
+- `public/assets/clouds/`: `bank-a.webp`, `bank-b.webp`, `cloud-01.webp`, `cloud-02.webp`, `cloud-03.webp`, `cloud-05.webp`, `cloud-06.webp`
+- `public/assets/typography/`: `title-prakash.webp`, `title-a.webp`
+- `public/assets/astronaut/`: `astronaut-float.gif`, `astronaut-static.webp`, `astronaut-celebration.gif`, `astronaut-celebration-static.webp`
+
+No source MP4, MOV, or WebM was found.
 
 ## Design system and components
 
-- **Tokens (`src/styles/tokens.css`)**: Reusable CSS custom properties for sky/sun/ink/orbit colors, glassmorphism navbar gradients, pearlescent button/pill surfaces, blur radii, and 14 back-to-front `z-index` layers.
-- **Typography**: `Plus Jakarta Sans` (500–800, async preloaded with `system-ui` fallback) for crisp rounded UI navigation and CTAs; semantic `<h1>` containing `.sr-only` `PRAKASH A` paired with the separated 3D bubble artwork (`title-prakash.webp` + `title-a.webp`).
+- **Tokens (`src/styles/tokens.css`)**: Sky, sun haze, studio discipline accents (`--studio-ruby`, `--studio-amber`, `--studio-teal`, `--studio-indigo`), light-theme textured studio surface tokens (`--canvas-light-bg`, `--ink-studio`, `--glass-nav-light-*`), refractive ruby-coral prism & quartz frosted button gradients, blur radii, and z-index hierarchy (`--z-sky` through `--z-nav`).
+- **Typography**: `Plus Jakarta Sans` (500–800, async preloaded with `system-ui` fallback); hero semantic `<h1>` paired with split 3D lettering (`title-prakash.webp` + `title-a.webp`).
 - **Components**:
-  - `src/components/Hero.tsx`: 13-layer back-to-front stage with pointer tracking (`useMotionValue` + `useSpring`), `IntersectionObserver` offscreen pause, touch/coarse-pointer fallback, configurable `heroOptions.bottomContent` (`'buttons' | 'tagline'`), glass nav bar with expandable mobile menu, and keyboard-dismissible preview `<dialog>`.
-  - `src/components/ParallaxLayer.tsx`: GPU-accelerated transform layer (`x`, `y`, gentle zero-G float) using `motion/react` with `useReducedMotion` support.
-  - `src/components/Icons.tsx`: Custom precision SVG artwork (`BrandP` monogram, `ClapperboardIcon`, `FilmStripInner`, `OrbitTrail`, `SparkleBurst`, `PlayTriangle`, `MailOutline`, `MenuIcon`, `CloseIcon`).
+  - `src/components/nav/Navbar.tsx`: Compact sticky glassmorphism capsule (`Home`, `About`, `Projects`, `Contact`), active scroll spy, mobile drawer, and dynamic contrast shift (`.is-light-surface`) including dark-slate `BrandP` monogram transition over light surfaces.
+  - `src/components/hero/Hero.tsx`: 13+ layer back-to-front parallax stage with pointer springs, scroll-driven foreground cloud lift/fadeout into `#f6f8fc`, multi-color studio capsules (`Video Editor`, `Content Creator`), glassmorphism CTAs, and `IntersectionObserver` offscreen pause.
+  - `src/components/hero/SpaceParticles.tsx`: 13 colored 3D glossy orbs, beveled diamonds, and 4-point sparkles orbiting around the astronaut with per-frame `useTransform` magnetic pointer repulsion, depth parallax, and spring hover reaction.
+  - `src/components/hero/ParallaxLayer.tsx`: GPU-accelerated parallax & zero-G float layer.
+  - `src/components/about/About.tsx`: Light-theme textured section (`textured-web-canvas` + `textured-paper-grain`), celebration GIF showcase card, 4 Core Craft cards, Creative Pipeline, Toolset chips, plus `#projects` & `#contact` milestone bridge sections.
+  - `src/components/shared/Icons.tsx`: Unclipped vector artwork (`BrandP`, `ClapperboardIcon` with `180×180` viewBox, `FilmStripInner`, `OrbitTrail`, `SparkleBurst`, `CreatorSparkIcon`, `FilmCutIcon`, `MotionKeyframeIcon`, `CompositingLayerIcon`, `CreativeTechIcon`, UI icons).
 
 ## Layout and animation
 
-- **Desktop (`1440px`, `1672px`, `1920px`)**: Centered composition stage (`min(100%, 178svh)`) preserving `heroref.png` proportions while keeping full-bleed sky & clouds across ultra-wide viewports. Spring-smoothed pointer parallax (`stiffness: 75, damping: 20`) drives graduated displacement from `2.5px` (sky) to `30px` (foreground clouds), smoothly resetting on `pointerleave`.
-- **Tablet (`768px`, `1024px`)**: Scales character and title cleanly, preserves floating islands and clouds, and switches to compact collapsible frosted nav drawer at `<= 720px`.
-- **Mobile (`360px`, `390px`, `430px`)**: Portrait-tuned framing with compact frosted glass nav, accessible menu drawer, centered astronaut (`astroutgif.gif`), centered `Video Editor` capsule positioned below the astronaut (`top: 63.5%`) to avoid overlap, simplified corner icons, and dual full-width balanced CTAs above mobile safe-area inset. Touch devices disable pointer parallax and run lightweight ambient float (`IntersectionObserver`-paused when offscreen).
+- **Desktop (`1440px`, `1672px`)**: Full-bleed sky hero framing a `min(100%, 178svh)` composition stage, seamless cloud mist dissolve into a `1140px`-centered light textured About studio grid, asymmetric 2-column intro + celebration card split, 2×2 Core Craft grid, and 2-column Pipeline/Stack grid.
+- **Tablet (`768px`, `1024px`)**: Responsive scaling of islands, craft pills, and bento grids; collapsible frosted menu drawer below `720px`.
+- **Mobile (`390px`)**: Compact nav + drawer, centered astronaut, tidily stacked `Video Editor` + `Content Creator` pills below astronaut, subset of non-overlapping orbital particles (`is-mobile-visible`), stacked Celebration card -> About intro, and single-column craft/toolkit layout with generous `scroll-margin-top` clearance.
 
 ## Technical architecture
 
-- React 19.2.0, React DOM 19.2.0, Motion (`motion` / `motion/react`), TypeScript 5.9.3, Vite 7.3.8.
-- Modular source structure: `src/main.tsx`, `src/components/Hero.tsx`, `src/components/ParallaxLayer.tsx`, `src/components/Icons.tsx`, `src/styles/tokens.css`, `src/styles/hero.css`.
-- Production bundle builds cleanly (`tsc --noEmit && vite build`) with zero TypeScript errors (`dist/assets/*.css` ~14.45 kB, `*.js` ~386.96 kB / 123.88 kB gzip).
+- React 19.2.0, React DOM 19.2.0, Motion (`motion` / `motion/react` 14.14.0), TypeScript 5.9.3, Vite 7.2/7.3.8.
+- Production build (`tsc --noEmit && vite build`) outputs `dist/assets/index-*.css` (`32.13 kB` / `8.03 kB` gzip) and `dist/assets/index-*.js` (`411.22 kB` / `131.83 kB` gzip) with zero TypeScript errors.
 
 ## Installed dependencies and their purposes
 
-- `react`, `react-dom`: Component rendering and DOM mount.
-- `motion`: Spring-interpolated pointer parallax, `useTransform` GPU transforms, ambient zero-G motion, and `useReducedMotion` hook.
-- `@types/react`, `@types/react-dom`, `typescript`, `vite`: Type checking, local dev server, and production bundling.
+- `react`, `react-dom`: Component UI tree and hydration.
+- `motion`: Pointer spring parallax, `useScroll` cloud dissolve transforms, `useTransform` particle proximity physics, `whileInView` About reveals, `useReducedMotion` compliance.
+- `@types/react`, `@types/react-dom`, `typescript`, `vite`: Type safety and bundling.
 
 ## Asset prompts and exports
 
-No external AI image generation was required because existing `d68ec358-d8ae-48f4-ab1d-c82c8c111067.png` provided the genuine 3D glossy `PRAKASH A` lettering, `Floating_Islands_and_Mountains_RGBA.png` provided the matching waterfall islands/peak, and custom multi-gradient SVGs reproduced the 3D clapperboard, frosted film strip tile, `P` monogram, and orbital trail cleanly at infinite resolution.
+No paid API or external AI image generation was used; `astronaut-celebration-static.webp` was extracted locally via Python Pillow from the supplied `Astronaut_Cloudside_Idea_Celebration.gif` middle celebration frame (`384×256`, lossless/Q92 WebP alpha).
 
 ## Decisions, budgets and known issues
 
-- **Superseded Codex decision**: Replaced flat CSS `Arial Black` text, flat CSS rectangles for icons, and full uncut `Floating_Islands_and_Mountains_RGBA.webp` (which put an unwanted dark mountain behind the astronaut) with the isolated 3D artwork (`title-prakash.webp` + `title-a.webp`), isolated waterfall islands, custom 3D SVGs, pastel cerulean sky grade lift, and `astroutgif.gif` centerpiece.
-- **Asset & performance metrics (observed in Chromium)**:
-  - Desktop initial `/assets/` transfer: ~1,955.4 KB (< 3 MB budget).
-  - Mobile initial `/assets/` transfer: ~1,887.7 KB (< 3 MB budget).
-  - Measured LCP: `588 ms` (`1672×941`), `196 ms` (`1440×900`), `188 ms` (`1920×1080`), `164 ms` (`1024×768`), `172 ms` (`768×1024`), `164 ms` (`430×932`), `148 ms` (`390×844`), `152 ms` (`360×800`) — all well under 2.5s target.
-  - Zero console errors, zero page errors, zero broken images, zero horizontal overflow across all 8 tested viewports.
-- **Known limitation / future enhancement**: `astroutgif.gif` is `313×627` with 1-bit GIF transparency; it renders crisply at current hero sizes, and if the original high-resolution astronaut video becomes available later, Stage 5 temporal matting (SAM 2 / MatAnyone) can upgrade it to a VP9/HEVC alpha loop.
+- **Superseded earlier Codex & previous dark-mode About draft**:
+  - Replaced dark `#0c0e1a` About draft (undone by owner) with a **light-theme textured editorial design** (`#f6f8fc` grain + hairline grid) plus `astronaut-celebration.gif`.
+  - Replaced generic blue/purple `View Work` button and uniform purple props with multi-color studio accents (Ruby Crimson, Sunlit Amber, Emerald Teal, Cobalt Indigo) and refractive glass depth without losing `heroref.png` sky cohesion.
+  - Replaced `Work` active nav state on Hero homepage with `Home`, `About`, `Projects`, `Contact`.
+  - Reorganized cluttered root PNG/GIF directories into `source-assets/<category>/` and `public/assets/<category>/`, removing redundant unused runtime `astronaut.png` (1.08 MB).
+- **Performance & verification metrics (observed in headless Chrome)**:
+  - Initial transfer size across hero + celebration GIF: `2,349.8 KB` (< 3 MB budget).
+  - Zero console errors, zero page errors, zero failed requests, zero broken images, zero horizontal overflow across `1672×941`, `1440×900`, `768×1024`, and `390×844`.
+  - Verified Clapperboard `141×141` unclipped rendering, active scroll-spy (`Home` -> `About`), `.is-light-surface` navbar switch (`lightNav: true`), `scroll-margin-top` clearance (`scrollY: 909`), and pointer parallax + particle repulsion transforms (`scale: 1.16`).
+- **Known future work**:
+  - Replace `#projects` placeholder teaser and `#contact` status pill once Prakash A provides final showreel videos, project case studies (`Cosmic Cutz`), résumé milestones, and email/social contact links.
 
 ## Current task and next steps
 
-- Present updated desktop, tablet, and mobile hero screenshots and live `http://localhost:5173/` preview for owner approval.
-- Next after hero approval: collect actual work reels, project breakdowns, Cosmic Cutz details, resume/bio, and contact info before building lower portfolio sections.
+- Owner review of the live light-theme Hero + About experience at `http://localhost:5173/`.
+- Next milestone: collect project reels, breakdowns, `Cosmic Cutz` content, and contact URLs to build the full `#projects` theater and active `#contact` section.
 
 ## Development history
 
 ### 2026-11-28 — Codex · Initial hero
 
-Initialized local Git and added AGENTS.md and this context. Added package and TypeScript configuration, HTML entry, React hero, CSS scene and optimized production assets. Used independently rendered layers and a supplied pose to establish the composition. Local hero checkpoint: `7d2a0e3` / `8dcff32`.
+Initialized local Git and added AGENTS.md and this context. Added package and TypeScript configuration, HTML entry, React hero, CSS scene and optimized production assets. Local hero checkpoint: `7d2a0e3` / `8dcff32`.
 
 ### 2026-11-28 — Antigravity · Full hero visual rework, GIF centerpiece & Motion parallax
 
-- **Files created/modified**:
-  - Updated `index.html`, `package.json`, `package-lock.json`, `PROJECT_CONTEXT.md`.
-  - Replaced monolithic `src/style.css` + `src/main.tsx` with `src/styles/tokens.css`, `src/styles/hero.css`, `src/components/Icons.tsx`, `src/components/ParallaxLayer.tsx`, `src/components/Hero.tsx`, and `src/main.tsx`.
-  - Generated and copied optimized production assets into `public/assets/`: `title-prakash.webp`, `title-a.webp`, `island-left.webp`, `island-right.webp`, `mountain-right.webp`, `cloud_01.webp`, `cloud_02.webp`, `cloud_03.webp`, `cloud_05.webp`, `cloud_06.webp`, `Atmospheric_Haze_RGBA.webp`, `Sunrise_Glow_RGBA.webp`, `astroutgif.gif`, `astronaut-static.webp`.
-- **Key changes & visual fixes**:
-  - Switched hero astronaut centerpiece to `astroutgif.gif` (with `astronaut-static.webp` for `prefers-reduced-motion`).
-  - Split `d68ec358-d8ae-48f4-ab1d-c82c8c111067.png` cleanly along its zero-alpha diagonal seam to restore the exact 3D pearlescent `PRAKASH A` lettering with proper word spacing.
-  - Isolated left/right waterfall islands and far-right mountain peak from `Floating_Islands_and_Mountains_RGBA.png` to eliminate the unwanted center mountain clutter behind the astronaut.
-  - Replaced CSS box props with detailed 3D SVG artwork (`BrandP`, `ClapperboardIcon`, `FilmStripInner`, `OrbitTrail`, `SparkleBurst`, `MailOutline`, `PlayTriangle`).
-  - Added full-bleed pastel cerulean sky grade + radial upper-right sun bloom (fixing portrait viewport gradient seams) and layered foreground/midground clouds cleanly around the islands and `FilmTileIcon`.
-  - Integrated `motion/react` spring pointer parallax (fine pointers only), independent zero-G ambient drift, offscreen `IntersectionObserver` pausing, and responsive layouts across desktop, tablet, and portrait mobile (`360px`–`1920px`).
-- **Verification**:
-  - `npm run build` (`tsc --noEmit && vite build`) passed in 1.94s.
-  - Verified in headless Chrome across 8 viewports (`1672×941`, `1440×900`, `1920×1080`, `1024×768`, `768×1024`, `430×932`, `390×844`, `360×800`) with zero console/page errors, zero broken images, zero horizontal overflow, working Escape-dismissible dialog, working mobile menu drawer, confirmed pointer parallax matrix transforms, ~1.9 MB asset transfer, and LCP 148–588 ms.
-  - Local hero rework checkpoint: `31ae572`.
+Reworked hero composition around `heroref.png` with `astroutgif.gif`, split pearlescent `PRAKASH A` WebP typography, isolated waterfall islands, custom 3D SVGs, cerulean sky lift, and spring-interpolated Motion parallax verified across 8 viewports (`31ae572` / `defb2d6`).
 
+### 2026-11-29 — Antigravity · Light-theme About section, hierarchical reorg, unclipped props & 3D particles
+
+- **Files created/modified/moved**:
+  - Reorganized source masters cleanly into `source-assets/{sky,lighting,mountains,clouds,astronaut,typography,references,web-optimized}/` via `git mv`, and organized optimized WebP/GIF runtime assets into `public/assets/{sky,lighting,mountains,clouds,typography,astronaut}/` (removing redundant `astronaut.png` & unused composite WebP from `public/assets/`).
+  - Reorganized `src/` modules into `src/components/nav/Navbar.tsx`, `src/components/hero/{Hero.tsx,ParallaxLayer.tsx,SpaceParticles.tsx}`, `src/components/about/About.tsx`, `src/components/shared/Icons.tsx`, `src/styles/{tokens.css,hero.css,about.css}`, and `src/main.tsx`.
+  - Added `public/assets/astronaut/astronaut-celebration.gif` and `astronaut-celebration-static.webp`.
+- **Key changes & design fixes**:
+  - Switched nav to compact (`48px` tall) sticky capsule (`Home`, `About`, `Projects`, `Contact`) with scroll-spy highlighting and dynamic `.is-light-surface` mode (dark-slate `BrandP` bow + crisp quartz glass over light About background).
+  - Fixed abrupt SVG edge/shadow clipping on `ClapperboardIcon` (`180×180` viewBox, expanded drop-shadow bounds, `overflow: visible`), updated props & craft pills to a cohesive multi-color palette (`Video Editor` ruby-crimson + `Content Creator` amber-gold + emerald-teal `FilmStripInner` + ruby/slate clapper), and upgraded `View Work` / `Contact` CTAs to non-generic refractive prism & pearl frosted glassmorphism pills with hover sheen sweep.
+  - Added `SpaceParticles`: 13 parallax-linked 3D colored particles orbiting cleanly around the astronaut with seamless magnetic cursor repulsion & spring hover scale.
+  - Built light-theme textured `#about` section (`#f6f8fc` hairline web grid + paper grain), smooth scroll-driven cloud mist dissolve bridge, `astronaut-celebration.gif` frosted glass stage, 4 Core Craft cards, workflow pipeline, toolkit stack, and honest `#projects` / `#contact` milestone anchors.
+- **Verification**:
+  - `npx tsc --noEmit` passed cleanly; `npx vite build` built in `2.12s` (`dist/assets/index-BIZ078Hr.css` `32.13 kB`, `index-BCO4ala9.js` `411.22 kB`).
+  - Headless Chromium verified `1672×941`, `1440×900`, `768×1024`, and `390×844` with 0 errors/broken images/overflow, `2,349.8 KB` transfer, confirmed unclipped clapperboard (`141×141`), particle pointer physics (`1.16x` reactive scale), and full light-surface scroll & nav transitions.

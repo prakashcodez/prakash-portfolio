@@ -1,23 +1,19 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { useMotionValue, useReducedMotion, useSpring } from 'motion/react'
+import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from 'motion/react'
 import {
-  BrandP,
   ClapperboardIcon,
-  CloseIcon,
+  CreatorSparkIcon,
   FilmStripInner,
   MailOutline,
-  MenuIcon,
   OrbitTrail,
   PlayTriangle,
   SparkleBurst,
-} from './Icons'
+} from '../shared/Icons'
 import { ParallaxLayer } from './ParallaxLayer'
+import { SpaceParticles } from './SpaceParticles'
 
 const ASSETS = `${import.meta.env.BASE_URL}assets/`
 const OWNER_NAME = 'PRAKASH A'
-const NAV_LINKS = ['Work', 'About', 'Projects', 'Contact'] as const
-
-type NavSection = (typeof NAV_LINKS)[number]
 
 /** Configurable hero bottom slot: reference CTA buttons or minimal tagline */
 export const heroOptions: { bottomContent: 'buttons' | 'tagline' } = {
@@ -26,9 +22,6 @@ export const heroOptions: { bottomContent: 'buttons' | 'tagline' } = {
 
 export function Hero() {
   const heroRef = useRef<HTMLElement>(null)
-  const [activeNav, setActiveNav] = useState<NavSection>('Work')
-  const [menuOpen, setMenuOpen] = useState(false)
-  const [previewSection, setPreviewSection] = useState<string>('')
   const [isFinePointer, setIsFinePointer] = useState(false)
   const [isVisible, setIsVisible] = useState(true)
   const prefersReducedMotion = useReducedMotion()
@@ -37,6 +30,16 @@ export function Hero() {
   const rawY = useMotionValue(0)
   const springX = useSpring(rawX, { stiffness: 75, damping: 20, mass: 0.8 })
   const springY = useSpring(rawY, { stiffness: 75, damping: 20, mass: 0.8 })
+
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ['start start', 'end start'],
+  })
+
+  // Foreground clouds gently lift & fade upward into the bright textured About canvas on scroll
+  const cloudsFadeOpacity = useTransform(scrollYProgress, [0, 0.55, 0.95], [1, 0.42, 0.08])
+  const cloudsLiftY = useTransform(scrollYProgress, [0, 1], [0, -44])
+  const dissolveGlowOpacity = useTransform(scrollYProgress, [0, 0.65], [0.92, 1])
 
   useEffect(() => {
     const mq = window.matchMedia('(pointer: fine) and (hover: hover)')
@@ -72,17 +75,16 @@ export function Hero() {
     rawY.set(0)
   }
 
-  function handleNavAction(section: NavSection) {
-    setActiveNav(section)
-    setMenuOpen(false)
-    setPreviewSection(section)
+  function scrollTo(id: string) {
+    const target = document.getElementById(id)
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' })
   }
 
   const pointerInteractive = isFinePointer && isVisible && !prefersReducedMotion
   const ambientActive = isVisible && !prefersReducedMotion
 
   return (
-    <main
+    <section
       ref={heroRef}
       className="hero"
       id="home"
@@ -100,9 +102,9 @@ export function Hero() {
         isActive={ambientActive}
       >
         <picture className="sky-picture">
-          <source media="(max-width: 640px)" srcSet={`${ASSETS}Sky_Cinematic_Mobile.webp`} />
+          <source media="(max-width: 640px)" srcSet={`${ASSETS}sky/sky-mobile.webp`} />
           <img
-            src={`${ASSETS}Sky_Cinematic_Desktop.webp`}
+            src={`${ASSETS}sky/sky-desktop.webp`}
             alt=""
             fetchPriority="high"
             decoding="async"
@@ -124,7 +126,7 @@ export function Hero() {
         <div className="sun-bloom" aria-hidden="true" />
         <img
           className="haze-img"
-          src={`${ASSETS}Atmospheric_Haze_RGBA.webp`}
+          src={`${ASSETS}lighting/atmospheric-haze.webp`}
           alt=""
           aria-hidden="true"
         />
@@ -142,10 +144,10 @@ export function Hero() {
           interactive={pointerInteractive}
           isActive={ambientActive}
         >
-          <img src={`${ASSETS}mountain-right.webp`} alt="" aria-hidden="true" />
+          <img src={`${ASSETS}mountains/mountain-right.webp`} alt="" aria-hidden="true" />
         </ParallaxLayer>
 
-        {/* 4. Distant cumulus clouds (left column behind island, horizon & right sunlit ridge) */}
+        {/* 4. Distant cumulus clouds */}
         <ParallaxLayer
           className="layer layer-cloud-left-tall"
           pointerX={springX}
@@ -157,7 +159,7 @@ export function Hero() {
           floatX={4}
           floatDuration={11}
         >
-          <img src={`${ASSETS}Cloud_Bank_A_RGBA.webp`} alt="" aria-hidden="true" />
+          <img src={`${ASSETS}clouds/bank-a.webp`} alt="" aria-hidden="true" />
         </ParallaxLayer>
 
         <ParallaxLayer
@@ -172,7 +174,7 @@ export function Hero() {
           floatDuration={12}
           floatDelay={1.5}
         >
-          <img src={`${ASSETS}cloud_03.webp`} alt="" aria-hidden="true" />
+          <img src={`${ASSETS}clouds/cloud-03.webp`} alt="" aria-hidden="true" />
         </ParallaxLayer>
 
         <ParallaxLayer
@@ -184,7 +186,7 @@ export function Hero() {
           interactive={pointerInteractive}
           isActive={ambientActive}
         >
-          <img src={`${ASSETS}cloud_06.webp`} alt="" aria-hidden="true" />
+          <img src={`${ASSETS}clouds/cloud-06.webp`} alt="" aria-hidden="true" />
         </ParallaxLayer>
 
         {/* 5. Independent Floating Waterfall Islands */}
@@ -200,7 +202,7 @@ export function Hero() {
           floatDuration={8.5}
           floatDelay={0.3}
         >
-          <img src={`${ASSETS}island-left.webp`} alt="" aria-hidden="true" />
+          <img src={`${ASSETS}mountains/island-left.webp`} alt="" aria-hidden="true" />
         </ParallaxLayer>
 
         <ParallaxLayer
@@ -215,7 +217,7 @@ export function Hero() {
           floatDuration={9.5}
           floatDelay={1.8}
         >
-          <img src={`${ASSETS}island-right.webp`} alt="" aria-hidden="true" />
+          <img src={`${ASSETS}mountains/island-right.webp`} alt="" aria-hidden="true" />
         </ParallaxLayer>
 
         {/* 6. Midground pastel clouds enveloping waterfall bases */}
@@ -230,7 +232,7 @@ export function Hero() {
           floatX={5}
           floatDuration={10}
         >
-          <img src={`${ASSETS}Cloud_Bank_B_RGBA.webp`} alt="" aria-hidden="true" />
+          <img src={`${ASSETS}clouds/bank-b.webp`} alt="" aria-hidden="true" />
         </ParallaxLayer>
 
         {/* 7. Signature 3D Curved PRAKASH A Typography */}
@@ -247,14 +249,14 @@ export function Hero() {
             <span className="sr-only">{OWNER_NAME}</span>
             <img
               className="title-prakash"
-              src={`${ASSETS}title-prakash.webp`}
+              src={`${ASSETS}typography/title-prakash.webp`}
               alt=""
               aria-hidden="true"
               decoding="async"
             />
             <img
               className="title-a"
-              src={`${ASSETS}title-a.webp`}
+              src={`${ASSETS}typography/title-a.webp`}
               alt=""
               aria-hidden="true"
               decoding="async"
@@ -262,7 +264,7 @@ export function Hero() {
           </h1>
         </ParallaxLayer>
 
-        {/* 8. Rear Luminous Pink Orbital Light Trail */}
+        {/* 8. Rear Luminous Orbital Light Trail */}
         <ParallaxLayer
           className="layer layer-orbit-back"
           pointerX={springX}
@@ -277,7 +279,15 @@ export function Hero() {
           <OrbitTrail className="orbit-svg" />
         </ParallaxLayer>
 
-        {/* 9. Animated Astronaut (astroutgif.gif with static high-res fallback for reduced motion) */}
+        {/* 8b. Interactive 3D Colored Particles surrounding the astronaut */}
+        <SpaceParticles
+          pointerX={springX}
+          pointerY={springY}
+          interactive={pointerInteractive}
+          isActive={ambientActive}
+        />
+
+        {/* 9. Animated Astronaut GIF with reduced-motion static WebP */}
         <ParallaxLayer
           className="layer layer-astronaut"
           pointerX={springX}
@@ -293,17 +303,17 @@ export function Hero() {
           <picture className="astronaut-media">
             <source
               media="(prefers-reduced-motion: reduce)"
-              srcSet={`${ASSETS}astronaut-static.webp`}
+              srcSet={`${ASSETS}astronaut/astronaut-static.webp`}
             />
             <img
-              src={`${ASSETS}astroutgif.gif`}
+              src={`${ASSETS}astronaut/astronaut-float.gif`}
               alt="Smiling chibi astronaut in a white and lavender spacesuit floating in the sky"
               fetchPriority="high"
             />
           </picture>
         </ParallaxLayer>
 
-        {/* 10. Decorative 3D Clapperboard, Film Tile & Video Editor Role Capsule */}
+        {/* 10. Multi-color Decorative 3D Props & Craft Capsules */}
         <ParallaxLayer
           className="layer layer-clapper"
           pointerX={springX}
@@ -320,6 +330,7 @@ export function Hero() {
           <ClapperboardIcon className="clapper-svg" />
         </ParallaxLayer>
 
+        {/* Primary craft pill: Video Editor (Glowing Ruby-Red Cinema badge) */}
         <ParallaxLayer
           className="layer layer-role"
           pointerX={springX}
@@ -333,8 +344,8 @@ export function Hero() {
           floatDelay={1.1}
         >
           <div className="role-cluster">
-            <p className="role-pill">
-              <span className="role-badge" aria-hidden="true">
+            <p className="role-pill role-pill--crimson">
+              <span className="role-badge role-badge--crimson" aria-hidden="true">
                 <PlayTriangle className="role-play-icon" />
               </span>
               <span className="role-label">Video Editor</span>
@@ -344,6 +355,28 @@ export function Hero() {
           </div>
         </ParallaxLayer>
 
+        {/* Secondary craft pill: Content Creator (Warm Amber-Gold star badge) */}
+        <ParallaxLayer
+          className="layer layer-role-secondary"
+          pointerX={springX}
+          pointerY={springY}
+          depthX={16}
+          depthY={12}
+          interactive={pointerInteractive}
+          isActive={ambientActive}
+          floatY={4.5}
+          floatDuration={8.2}
+          floatDelay={2.2}
+        >
+          <p className="role-pill role-pill--amber">
+            <span className="role-badge role-badge--amber" aria-hidden="true">
+              <CreatorSparkIcon className="role-spark-icon" />
+            </span>
+            <span className="role-label">Content Creator</span>
+          </p>
+        </ParallaxLayer>
+
+        {/* Emerald-Teal frosted glass film tile */}
         <ParallaxLayer
           className="layer layer-film"
           pointerX={springX}
@@ -363,85 +396,65 @@ export function Hero() {
         </ParallaxLayer>
       </div>
 
-      {/* 11. Foreground Billowing Framing Clouds (deepest parallax travel) */}
-      <ParallaxLayer
-        className="layer layer-front-left"
-        pointerX={springX}
-        pointerY={springY}
-        depthX={28}
-        depthY={20}
-        interactive={pointerInteractive}
-        isActive={ambientActive}
-        floatX={6}
-        floatDuration={10.5}
+      {/* 11. Foreground Billowing Framing Clouds (scroll-fading seamlessly into light About page) */}
+      <motion.div
+        className="hero-clouds-dissolve-group"
+        style={
+          prefersReducedMotion
+            ? undefined
+            : { opacity: cloudsFadeOpacity, y: cloudsLiftY }
+        }
       >
-        <img src={`${ASSETS}cloud_02.webp`} alt="" aria-hidden="true" />
-      </ParallaxLayer>
+        <ParallaxLayer
+          className="layer layer-front-left"
+          pointerX={springX}
+          pointerY={springY}
+          depthX={28}
+          depthY={20}
+          interactive={pointerInteractive}
+          isActive={ambientActive}
+          floatX={6}
+          floatDuration={10.5}
+        >
+          <img src={`${ASSETS}clouds/cloud-02.webp`} alt="" aria-hidden="true" />
+        </ParallaxLayer>
 
-      <ParallaxLayer
-        className="layer layer-front-right"
-        pointerX={springX}
-        pointerY={springY}
-        depthX={30}
-        depthY={22}
-        interactive={pointerInteractive}
-        isActive={ambientActive}
-        floatX={-6}
-        floatDuration={11.5}
-        floatDelay={0.9}
-      >
-        <img src={`${ASSETS}cloud_01.webp`} alt="" aria-hidden="true" />
-      </ParallaxLayer>
+        <ParallaxLayer
+          className="layer layer-front-right"
+          pointerX={springX}
+          pointerY={springY}
+          depthX={30}
+          depthY={22}
+          interactive={pointerInteractive}
+          isActive={ambientActive}
+          floatX={-6}
+          floatDuration={11.5}
+          floatDelay={0.9}
+        >
+          <img src={`${ASSETS}clouds/cloud-01.webp`} alt="" aria-hidden="true" />
+        </ParallaxLayer>
 
-      <ParallaxLayer
-        className="layer layer-front-center"
-        pointerX={springX}
-        pointerY={springY}
-        depthX={24}
-        depthY={16}
-        interactive={pointerInteractive}
-        isActive={ambientActive}
-      >
-        <img src={`${ASSETS}cloud_06.webp`} alt="" aria-hidden="true" />
-      </ParallaxLayer>
+        <ParallaxLayer
+          className="layer layer-front-center"
+          pointerX={springX}
+          pointerY={springY}
+          depthX={24}
+          depthY={16}
+          interactive={pointerInteractive}
+          isActive={ambientActive}
+        >
+          <img src={`${ASSETS}clouds/cloud-06.webp`} alt="" aria-hidden="true" />
+        </ParallaxLayer>
+      </motion.div>
 
-      {/* 12. Floating Glassmorphism Navigation Capsule */}
-      <header className="navigation-wrap">
-        <div className="navigation">
-          <a href="#home" className="brand" aria-label="Prakash A Home">
-            <BrandP className="brand-logo" />
-            <span className="brand-divider" aria-hidden="true" />
-            <span className="brand-name">{OWNER_NAME}</span>
-          </a>
+      {/* Seamless Cloud Mist Fadeout Bridge into Light Textured Surface */}
+      <motion.div
+        className="hero-cloud-fadeout"
+        aria-hidden="true"
+        style={prefersReducedMotion ? undefined : { opacity: dissolveGlowOpacity }}
+      />
 
-          <button
-            type="button"
-            className="menu-toggle"
-            aria-expanded={menuOpen}
-            aria-controls="hero-menu"
-            aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            onClick={() => setMenuOpen((prev) => !prev)}
-          >
-            {menuOpen ? <CloseIcon className="menu-icon" /> : <MenuIcon className="menu-icon" />}
-          </button>
-
-          <nav id="hero-menu" className="nav-links" data-open={menuOpen} aria-label="Primary navigation">
-            {NAV_LINKS.map((link) => (
-              <button
-                type="button"
-                key={link}
-                className={activeNav === link ? 'nav-item is-active' : 'nav-item'}
-                aria-current={activeNav === link ? 'page' : undefined}
-                onClick={() => handleNavAction(link)}
-              >
-                {link}
-              </button>
-            ))}
-          </nav>
-        </div>
-      </header>
-
-      {/* 13. Configurable Bottom Hero Content */}
+      {/* 12. Configurable Bottom Hero CTA Buttons */}
       <div className="hero-actions">
         {heroOptions.bottomContent === 'tagline' ? (
           <p className="hero-tagline">Video Editing &amp; Motion Graphics</p>
@@ -450,50 +463,26 @@ export function Hero() {
             <button
               type="button"
               className="cta-button cta-primary"
-              onClick={() => handleNavAction('Work')}
+              onClick={() => scrollTo('projects')}
             >
-              <PlayTriangle className="cta-icon" />
+              <span className="cta-glass-sheen" aria-hidden="true" />
+              <span className="cta-badge-dot" aria-hidden="true">
+                <PlayTriangle className="cta-icon" />
+              </span>
               <span>View Work</span>
             </button>
             <button
               type="button"
               className="cta-button cta-secondary"
-              onClick={() => handleNavAction('Contact')}
+              onClick={() => scrollTo('contact')}
             >
+              <span className="cta-glass-sheen" aria-hidden="true" />
               <MailOutline className="cta-icon-mail" />
               <span>Contact</span>
             </button>
           </>
         )}
       </div>
-
-      {/* Keyboard-dismissible section preview modal */}
-      {previewSection && (
-        <dialog
-          className="section-dialog"
-          ref={(el) => {
-            if (el && !el.open) el.showModal()
-          }}
-          onClose={() => setPreviewSection('')}
-          onClick={(e) => {
-            if (e.target === e.currentTarget) setPreviewSection('')
-          }}
-          aria-labelledby="preview-dialog-title"
-        >
-          <div className="dialog-card">
-            <h2 id="preview-dialog-title">{previewSection}</h2>
-            <p>
-              This section is scheduled for the next milestone once the hero composition is approved
-              and final reels/details are added.
-            </p>
-            <form method="dialog">
-              <button className="dialog-close" autoFocus>
-                Close
-              </button>
-            </form>
-          </div>
-        </dialog>
-      )}
-    </main>
+    </section>
   )
 }
