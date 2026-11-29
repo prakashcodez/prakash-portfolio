@@ -7,43 +7,51 @@ import {
   useSpring,
   useTransform,
 } from 'motion/react'
+import { PencilHighlight } from './PencilMark'
+import { TextRepel } from './TextRepel'
 
 const ASSETS = `${import.meta.env.BASE_URL}assets/`
+
+const HIGHLIGHTS = [
+  { value: 'Since 2020', label: 'Editing & visuals' },
+  { value: 'After Effects', label: 'Motion graphics' },
+  { value: '18', label: 'Years old' },
+] as const
 
 const DISCIPLINES = [
   {
     number: '01',
     title: 'Video Editing',
     description:
-      'Narrative assembly, pacing, and sound-synced cuts for short- and long-form work.',
+      'Pacing, rhythmic cuts, and sound-timed edits turning raw footage into engaging visuals.',
   },
   {
     number: '02',
     title: 'Motion Graphics',
     description:
-      'Title sequences, kinetic typography, and 2D/3D graphic systems.',
+      'Kinetic typography, title treatments, and expressive motion design in After Effects.',
   },
   {
     number: '03',
-    title: 'Visual Design & Compositing',
+    title: 'Visual Storytelling',
     description:
-      'Multi-layer compositing, lighting integration, color grading, and key art.',
+      'Thoughtful shot flow, timing, and atmospheric mood built around narrative and rhythm.',
   },
   {
     number: '04',
-    title: 'Creative Technology',
+    title: 'Compositing & Look Dev',
     description:
-      'Interactive web layouts and real-time motion connecting 3D tools with code.',
+      'Multi-layer compositing, color finishing, lighting integration, and 3D visual craft.',
   },
 ] as const
 
 const TOOLS = [
-  { name: 'Premiere Pro', role: 'Editing' },
-  { name: 'After Effects', role: 'Motion & compositing' },
-  { name: 'DaVinci Resolve', role: 'Color & finishing' },
-  { name: 'Blender', role: '3D & lighting' },
-  { name: 'Photoshop', role: 'Key art & stills' },
-  { name: 'Figma', role: 'Layout & UI' },
+  { name: 'After Effects', role: 'Motion graphics & compositing' },
+  { name: 'Premiere Pro', role: 'Editorial assembly & pacing' },
+  { name: 'DaVinci Resolve', role: 'Color grading & finishing' },
+  { name: 'Blender', role: '3D scenes & lighting' },
+  { name: 'Photoshop', role: 'Key art & visual assets' },
+  { name: 'Audition', role: 'Sound design & mixing' },
 ] as const
 
 export function About() {
@@ -64,9 +72,9 @@ export function About() {
   const smoothX = useSpring(rawX, { stiffness: 260, damping: 32, mass: 0.35 })
   const smoothY = useSpring(rawY, { stiffness: 260, damping: 32, mass: 0.35 })
   const smoothMix = useSpring(revealMix, { stiffness: 180, damping: 28, mass: 0.5 })
-  const maskRadius = useTransform(smoothMix, [0, 1], [150, 340])
+  const maskRadius = useTransform(smoothMix, [0, 1], [40, 172])
 
-  const maskImage = useMotionTemplate`radial-gradient(${maskRadius}px circle at ${smoothX}px ${smoothY}px, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.52) 38%, rgba(0, 0, 0, 0.14) 68%, transparent 100%)`
+  const maskImage = useMotionTemplate`radial-gradient(${maskRadius}px circle at ${smoothX}px ${smoothY}px, #000 0%, #000 46%, rgba(0, 0, 0, 0.6) 72%, transparent 100%)`
 
   useEffect(() => {
     const mq = window.matchMedia('(pointer: fine) and (hover: hover)')
@@ -93,8 +101,9 @@ export function About() {
       const fRect = flow.getBoundingClientRect()
       const aRect = aperture.getBoundingClientRect()
       const delta = fRect.top - aRect.top
-      const mod = delta % 96
-      tileLockY.set(mod > 0 ? mod - 96 : mod)
+      // 384px = exact LCM of 24px, 96px, 192px & 384px hover drafting layers
+      const mod = delta % 384
+      tileLockY.set(mod > 0 ? mod - 384 : mod)
 
       if (isInsideRef.current && lastClientRef.current) {
         const { x, y } = lastClientRef.current
@@ -175,7 +184,7 @@ export function About() {
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
     >
-      {/* Whisper-quiet vellum base grid, matte grain & sticky Optical Drafting Aperture */}
+      {/* Ultra-calm resting vellum paper, matte grain & sticky pointer-revealed Optical Drafting Aperture */}
       <div className="studio-texture-base" aria-hidden="true" />
       <div className="studio-texture-grain" aria-hidden="true" />
 
@@ -207,40 +216,102 @@ export function About() {
       <section className="about-section" id="about" aria-labelledby="about-heading">
         <div className="section-container">
           <motion.div className="about-hero-split" {...revealProps}>
-            <div className="about-story-col">
-              <p className="studio-kicker">About</p>
-
-              <h2 id="about-heading" className="about-headline">
-                Editorial cuts, motion design, and interactive visual work
-              </h2>
-
-              <p className="about-lead">
-                I’m Prakash A, a video editor, motion designer, and creative technologist. I cut
-                short- and long-form video, build 2D and 3D motion graphics, composite scenes, and
-                design interactive web layouts.
-              </p>
-
-              <p className="about-body">
-                My work bridges the edit timeline, look development, and front-end code—taking
-                projects from assembly cut and color pass through to finished visuals.
-              </p>
-            </div>
-
+            {/* Left column on desktop: astronaut faces & waves "Hi!" toward the copy */}
             <div className="about-visual-col">
-              <div className="studio-visual-frame studio-visual-frame--celebration">
-                <picture className="studio-visual-picture">
+              <div className="about-mascot-stage">
+                <div className="mascot-env-sky" aria-hidden="true" />
+                <svg
+                  className="mascot-env-contours"
+                  viewBox="0 0 440 400"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M36 92C116 42 292 38 394 110"
+                    stroke="rgba(166, 184, 248, 0.3)"
+                    strokeWidth="1"
+                  />
+                  <path
+                    d="M14 274C76 238 134 252 198 264C268 276 322 232 426 266V380H14V274Z"
+                    fill="#cadcf9"
+                    fillOpacity="0.22"
+                  />
+                  <path
+                    d="M18 300C92 276 164 294 236 286C310 278 368 262 424 292V386H18V300Z"
+                    fill="#b8cdf2"
+                    fillOpacity="0.2"
+                  />
+                  <path
+                    d="M44 218C92 198 148 206 206 218"
+                    stroke="rgba(255, 255, 255, 0.65)"
+                    strokeWidth="1.5"
+                    strokeLinecap="round"
+                  />
+                  <path
+                    d="M286 196C334 182 378 190 408 208"
+                    stroke="rgba(255, 255, 255, 0.58)"
+                    strokeWidth="1.5"
+                    strokeLinecap="round"
+                  />
+                </svg>
+
+                <picture className="about-mascot-picture">
                   <source
                     media="(prefers-reduced-motion: reduce)"
-                    srcSet={`${ASSETS}astronaut/astronaut-celebration-static.webp`}
+                    srcSet={`${ASSETS}astronaut/astronaut-hi-static.webp`}
                   />
                   <img
-                    src={`${ASSETS}astronaut/astronaut-celebration.gif`}
-                    alt="Astronaut working on a laptop atop a cloud with a bright idea lightbulb"
-                    className="studio-visual-gif studio-visual-gif--celebration"
+                    src={`${ASSETS}astronaut/astronaut-hi.gif`}
+                    alt="Chibi astronaut mascot smiling and waving Hi from a studio platform"
+                    className="about-mascot-gif"
                     loading="lazy"
                   />
                 </picture>
+
+                <div className="mascot-env-mist-fg" aria-hidden="true" />
               </div>
+            </div>
+
+            <div className="about-story-col">
+              <p className="studio-kicker">About</p>
+
+              <TextRepel
+                id="about-heading"
+                className="about-headline"
+                text="Making every frame count."
+                highlightWord="count"
+                stiffness={260}
+                damping={22}
+                mass={0.45}
+                strength={15}
+                demo={false}
+              />
+
+              <dl className="about-highlights" aria-label="Profile highlights">
+                {HIGHLIGHTS.map((item) => (
+                  <div key={item.label} className="about-highlight-item">
+                    <dt className="about-highlight-label">{item.label}</dt>
+                    <dd className="about-highlight-value">{item.value}</dd>
+                  </div>
+                ))}
+              </dl>
+
+              <p className="about-lead">
+                Hi, I’m Prakash A, a video editor with a passion for motion graphics and visual
+                storytelling. I’ve been editing{' '}
+                <PencilHighlight variant="oval" delay={0.22}>
+                  since 2020
+                </PencilHighlight>
+                , exploring creative techniques to turn raw footage into engaging visuals.
+              </p>
+
+              <p className="about-body">
+                With hands-on experience in{' '}
+                <PencilHighlight variant="underline" delay={0.32}>
+                  After Effects
+                </PencilHighlight>
+                , I’m constantly refining my craft and pushing my creative boundaries.
+              </p>
             </div>
           </motion.div>
 
@@ -282,10 +353,10 @@ export function About() {
             <div className="projects-copy-col">
               <p className="studio-kicker">Projects</p>
               <h2 id="projects-heading" className="studio-section-title">
-                Selected edits and motion work
+                Selected edits &amp; motion work
               </h2>
               <p className="studio-section-body">
-                Showreel cuts, motion breakdowns, and case studies are being prepared and will be
+                Showreel cuts, motion studies, and visual breakdowns are being compiled and will be
                 published here.
               </p>
               <a
@@ -307,7 +378,7 @@ export function About() {
                   />
                   <img
                     src={`${ASSETS}astronaut/astronaut-coding.gif`}
-                    alt="Astronaut working on a laptop atop a floating waterfall island"
+                    alt="Astronaut editing on a laptop atop a floating waterfall island"
                     className="studio-visual-gif studio-visual-gif--coding"
                     loading="lazy"
                   />
@@ -327,10 +398,10 @@ export function About() {
             <div className="contact-copy-col">
               <p className="studio-kicker">Contact</p>
               <h2 id="contact-heading" className="studio-section-title">
-                Available for select editing and motion work
+                Open for video editing &amp; motion projects
               </h2>
               <p className="studio-section-body">
-                Open for video editing, motion graphics, visual design, and creative front-end
+                Available for video editing, motion graphics, and visual storytelling
                 collaborations.
               </p>
             </div>

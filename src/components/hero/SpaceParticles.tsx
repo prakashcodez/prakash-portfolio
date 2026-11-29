@@ -40,10 +40,10 @@ interface ParticleSpec {
 }
 
 const TINTS: Record<ParticleTint, readonly [string, string, string]> = {
-  pearl: ['#ffffff', 'rgba(248, 251, 255, 0.92)', 'rgba(255, 255, 255, 0.52)'],
-  sky: ['#ffffff', '#d8f3ff', 'rgba(164, 224, 255, 0.42)'],
-  gold: ['#fffdf5', '#ffefc8', 'rgba(253, 214, 130, 0.34)'],
-  lavender: ['#fbf6ff', 'rgba(212, 198, 255, 0.78)', 'rgba(196, 181, 253, 0.32)'],
+  pearl: ['#ffffff', 'rgba(248, 251, 255, 0.94)', 'rgba(196, 224, 255, 0.78)'],
+  sky: ['#ffffff', '#d8f3ff', 'rgba(124, 196, 252, 0.80)'],
+  gold: ['#fffdf5', '#ffefc8', 'rgba(242, 198, 114, 0.78)'],
+  lavender: ['#fbf6ff', 'rgba(220, 208, 255, 0.88)', 'rgba(182, 168, 245, 0.76)'],
 }
 
 /**
@@ -395,7 +395,7 @@ function ParticleNode({
   const y = useSpring(targetY, posSpring)
   const scale = useSpring(targetScale, { stiffness: 200, damping: 22, mass: 0.4 })
 
-  const [highlight, core, glow] = TINTS[spec.tint]
+  const [highlight, core, rim] = TINTS[spec.tint]
 
   const particleStyle = {
     '--p-left': `${spec.left}%`,
@@ -405,7 +405,7 @@ function ParticleNode({
     '--p-size': `${spec.size}px`,
     '--p-hi': highlight,
     '--p-core': core,
-    '--p-glow': glow,
+    '--p-rim': rim,
     '--p-drift-x': `${spec.driftX}px`,
     '--p-drift-y': `${spec.driftY}px`,
     '--p-dur': `${spec.duration}s`,

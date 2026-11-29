@@ -112,6 +112,24 @@
     inset 0 -2px 8px rgba(96, 126, 240, 0.18),
     0 14px 28px rgba(64, 98, 204, 0.2);
 
+  /* Thick 3D extruded floating role prism tiles (heroref.png harmonized) */
+  --role-editor-bg: linear-gradient(148deg, #989eff 0%, #757bf4 52%, #5c61df 100%);
+  --role-editor-shadow:
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.84),
+    -0.8px 1.5px 0 #5357cf,
+    -1.6px 3px 0 #4a4ec4,
+    -2.4px 4.5px 0 #4245b8,
+    -3.2px 6px 0 #393ca8,
+    -4px 15px 26px rgba(54, 62, 160, 0.30);
+  --role-creator-bg: linear-gradient(148deg, #62d8ff 0%, #37b4f7 52%, #2993e8 100%);
+  --role-creator-shadow:
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.84),
+    -0.8px 1.5px 0 #2686d8,
+    -1.6px 3px 0 #1f79c8,
+    -2.4px 4.5px 0 #196cb8,
+    -3.2px 6px 0 #155ea5,
+    -4px 14px 24px rgba(24, 96, 178, 0.28);
+
   /* Radii & blur */
   --radius-pill: 999px;
   --radius-tile: 24%;

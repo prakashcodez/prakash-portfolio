@@ -303,11 +303,11 @@ a:focus-visible {
   0%,
   100% {
     transform: translate3d(0, 0, 0);
-    opacity: 0.74;
+    opacity: 0.80;
   }
   50% {
     transform: translate3d(var(--p-drift-x), var(--p-drift-y), 0);
-    opacity: 0.96;
+    opacity: 0.98;
   }
 }
 
@@ -324,20 +324,23 @@ a:focus-visible {
 
 .space-particle--mote .space-particle-inner {
   border-radius: 50%;
-  background: radial-gradient(circle, var(--p-hi) 0%, var(--p-core) 58%, transparent 100%);
-  box-shadow: 0 0 6px var(--p-glow);
+  background: radial-gradient(circle, var(--p-hi) 0%, var(--p-core) 76%, transparent 96%);
 }
 
 .space-particle--pearl .space-particle-inner {
   border-radius: 50%;
-  background: radial-gradient(circle at 36% 32%, var(--p-hi) 0%, var(--p-core) 64%, transparent 100%);
-  box-shadow: 0 0 7px var(--p-glow);
+  background: radial-gradient(
+    circle at 36% 32%,
+    var(--p-hi) 0%,
+    var(--p-core) 72%,
+    var(--p-rim) 90%,
+    transparent 100%
+  );
 }
 
 .space-particle--glint .space-particle-inner {
   display: grid;
   place-items: center;
-  filter: drop-shadow(0 0 4px var(--p-glow));
 }
 
 .space-glint-svg {
@@ -391,8 +394,8 @@ a:focus-visible {
 
 .layer-role {
   z-index: var(--z-props);
-  left: 64.5%;
-  top: 40.5%;
+  left: 65.2%;
+  top: 40.2%;
   pointer-events: none;
 }
 
@@ -410,49 +413,62 @@ a:focus-visible {
   align-items: center;
 }
 
-.role-pill {
+/* Colored thick extruded 3D prism tiles orbiting the astronaut */
+.role-tile {
   position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 0.48em;
+  gap: 0.52em;
   margin: 0;
-  padding: 0.28em 0.9em 0.28em 0.34em;
-  border-radius: var(--radius-pill);
-  border: 1px solid rgba(255, 255, 255, 0.58);
-  background: rgba(255, 255, 255, 0.44);
-  box-shadow:
-    inset 0 1px 1px rgba(255, 255, 255, 0.68),
-    0 4px 12px rgba(40, 82, 168, 0.08);
-  backdrop-filter: blur(12px) saturate(125%);
-  color: rgba(36, 44, 92, 0.88);
-  font-weight: 600;
-  font-size: clamp(0.78rem, 1.3cqw, 1.38rem);
-  letter-spacing: -0.01em;
+  padding: 0.36em 0.96em 0.36em 0.42em;
+  border-radius: 0.62em;
+  border: 1.5px solid rgba(255, 255, 255, 0.74);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: clamp(0.78rem, 1.3cqw, 1.36rem);
+  letter-spacing: -0.012em;
   white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
 }
 
-.role-pill--creator {
-  font-size: clamp(0.72rem, 1.15cqw, 1.22rem);
-  padding: 0.26em 0.86em 0.26em 0.32em;
-  gap: 0.45em;
+.role-tile--editor {
+  background: var(--role-editor-bg);
+  box-shadow: var(--role-editor-shadow);
+  text-shadow: 0 1px 2px rgba(40, 44, 128, 0.34);
+  transform: rotate(-2.2deg);
 }
 
-.role-badge {
+.role-tile--creator {
+  font-size: clamp(0.72rem, 1.15cqw, 1.2rem);
+  padding: 0.34em 0.92em 0.34em 0.4em;
+  gap: 0.48em;
+  background: var(--role-creator-bg);
+  box-shadow: var(--role-creator-shadow);
+  text-shadow: 0 1px 2px rgba(16, 74, 146, 0.30);
+  transform: rotate(2.4deg);
+}
+
+.role-tile-icon {
   display: grid;
   place-items: center;
-  width: 1.35em;
-  height: 1.35em;
-  border-radius: 50%;
+  width: 1.48em;
+  height: 1.48em;
+  border-radius: 0.42em;
+  background: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
 }
 
-.role-badge--editor {
-  background: rgba(99, 102, 241, 0.16);
-  color: #4f46e5;
+.role-tile-icon--editor {
+  box-shadow:
+    inset 0 1px 2px rgba(24, 34, 96, 0.24),
+    0 1px 0 rgba(255, 255, 255, 0.34);
 }
 
-.role-badge--creator {
-  background: rgba(217, 119, 6, 0.14);
-  color: #b46914;
+.role-tile-icon--creator {
+  box-shadow:
+    inset 0 1px 2px rgba(16, 74, 146, 0.24),
+    0 1px 0 rgba(255, 255, 255, 0.36);
 }
 
 .role-play-icon {
@@ -807,6 +823,42 @@ a:focus-visible {
     0 16px 34px rgba(48, 118, 232, 0.42);
 }
 
+.mohair-cta.is-webgl {
+  overflow: visible;
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.mohair-cta.is-webgl:hover,
+.mohair-cta.is-webgl:active {
+  transform: none;
+  box-shadow: none;
+}
+
+.mohair-cta-canvas {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.mohair-cta-sizer {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: inherit;
+  pointer-events: none;
+}
+
+.mohair-cta.is-webgl .mohair-cta-sizer {
+  opacity: 0;
+}
+
 .cta-secondary {
   border: 1.5px solid var(--pearl-border);
   background: var(--cta-secondary-bg);
@@ -884,22 +936,22 @@ a:focus-visible {
   }
 
   .layer-role {
-    left: 64%;
-    top: 46%;
+    left: 68.2%;
+    top: 45%;
   }
 
   .layer-role-secondary {
     right: auto;
-    left: 9%;
-    top: 56%;
+    left: 8%;
+    top: 55.5%;
   }
 
-  .role-pill {
-    font-size: clamp(0.82rem, 1.85vw, 1.12rem);
+  .role-tile {
+    font-size: clamp(0.8rem, 1.8vw, 1.08rem);
   }
 
-  .role-pill--creator {
-    font-size: clamp(0.74rem, 1.6vw, 0.98rem);
+  .role-tile--creator {
+    font-size: clamp(0.74rem, 1.55vw, 0.96rem);
   }
 
   .layer-film {
@@ -1035,11 +1087,11 @@ a:focus-visible {
     display: none;
   }
 
-  /* Compact single-row ambient role annotations centered visually below boots */
+  /* Compact single-row extruded 3D role tiles centered visually below boots */
   .layer-role {
     left: 4%;
-    right: 53.6%;
-    top: 62.2%;
+    right: 53.2%;
+    top: 61.8%;
     display: flex;
     justify-content: flex-end;
   }
@@ -1051,9 +1103,9 @@ a:focus-visible {
   }
 
   .layer-role-secondary {
-    left: 48.6%;
+    left: 49%;
     right: 4%;
-    top: 62.2%;
+    top: 61.8%;
     display: flex;
     justify-content: flex-start;
   }
@@ -1064,11 +1116,33 @@ a:focus-visible {
     width: auto;
   }
 
-  .role-pill,
-  .role-pill--creator {
-    font-size: clamp(0.7rem, 3.1vw, 0.84rem);
-    padding: 0.24em 0.72em 0.24em 0.28em;
+  .role-tile,
+  .role-tile--creator {
+    font-size: clamp(0.7rem, 3.05vw, 0.84rem);
+    padding: 0.3em 0.78em 0.3em 0.34em;
     gap: 0.42em;
+  }
+
+  .role-tile--editor {
+    transform: rotate(-1.6deg);
+    box-shadow:
+      inset 0 1px 1.5px rgba(255, 255, 255, 0.84),
+      -0.6px 1px 0 #5357cf,
+      -1.2px 2px 0 #4a4ec4,
+      -1.8px 3px 0 #4245b8,
+      -2.3px 4px 0 #393ca8,
+      -3px 10px 16px rgba(54, 62, 160, 0.28);
+  }
+
+  .role-tile--creator {
+    transform: rotate(1.6deg);
+    box-shadow:
+      inset 0 1px 1.5px rgba(255, 255, 255, 0.84),
+      -0.6px 1px 0 #2686d8,
+      -1.2px 2px 0 #1f79c8,
+      -1.8px 3px 0 #196cb8,
+      -2.3px 4px 0 #155ea5,
+      -3px 10px 16px rgba(24, 96, 178, 0.26);
   }
 
   .role-sparkles,

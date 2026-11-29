@@ -9,6 +9,7 @@ import {
   PlayTriangle,
   SparkleBurst,
 } from '../shared/Icons'
+import { MohairButton } from './MohairButton'
 import { ParallaxLayer } from './ParallaxLayer'
 import { SpaceParticles } from './SpaceParticles'
 
@@ -371,7 +372,7 @@ export function Hero() {
           <ClapperboardIcon className="clapper-svg" />
         </ParallaxLayer>
 
-        {/* Right ambient role annotation: Video Editor */}
+        {/* Right ambient 3D extruded tile: Video Editor */}
         <ParallaxLayer
           className="layer layer-role"
           pointerX={springX}
@@ -385,8 +386,8 @@ export function Hero() {
           floatDelay={1.1}
         >
           <div className="role-cluster">
-            <p className="role-pill role-pill--editor">
-              <span className="role-badge role-badge--editor" aria-hidden="true">
+            <p className="role-tile role-tile--editor">
+              <span className="role-tile-icon role-tile-icon--editor" aria-hidden="true">
                 <PlayTriangle className="role-play-icon" />
               </span>
               <span className="role-label">Video Editor</span>
@@ -396,7 +397,7 @@ export function Hero() {
           </div>
         </ParallaxLayer>
 
-        {/* Left-counterbalanced ambient role annotation: Content Creator */}
+        {/* Left-counterbalanced 3D extruded tile: Content Creator */}
         <ParallaxLayer
           className="layer layer-role-secondary"
           pointerX={springX}
@@ -409,8 +410,8 @@ export function Hero() {
           floatDuration={8.2}
           floatDelay={2.2}
         >
-          <p className="role-pill role-pill--creator">
-            <span className="role-badge role-badge--creator" aria-hidden="true">
+          <p className="role-tile role-tile--creator">
+            <span className="role-tile-icon role-tile-icon--creator" aria-hidden="true">
               <CreatorSparkIcon className="role-spark-icon" />
             </span>
             <span className="role-label">Content Creator</span>
@@ -501,15 +502,10 @@ export function Hero() {
           <p className="hero-tagline">Video Editing &amp; Motion Graphics</p>
         ) : (
           <>
-            <button
-              type="button"
-              className="cta-button cta-primary"
+            <MohairButton
+              label="View Work"
               onClick={() => scrollTo('projects')}
-            >
-              <span className="cta-glass-sheen" aria-hidden="true" />
-              <PlayTriangle className="cta-icon" />
-              <span>View Work</span>
-            </button>
+            />
             <button
               type="button"
               className="cta-button cta-secondary"
