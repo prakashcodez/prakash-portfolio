@@ -22,31 +22,27 @@ export const WORK_FILTERS: readonly WorkFilterOption[] = [
  */
 export const DEFAULT_SELECTED_WORK: readonly EditingWorkItem[] = [
   {
-    id: 'dynamic-transition-reel',
-    slug: 'dynamic-transition-reel',
-    title: 'Dynamic Transition Reel',
+    id: 'kaaval-ai-2',
+    slug: 'kaaval-ai-2',
+    title: 'KAAVAL AI 2',
     category: 'reels',
     categoryLabel: 'Reels',
     accent: 'violet',
-    durationSeconds: 58,
+    durationSeconds: 33,
     aspectRatio: '9:16',
-    software: ['After Effects', 'Premiere Pro', 'Blender'],
+    software: ['After Effects', 'Premiere Pro'],
     summary:
-      'High-energy vertical & widescreen reel cut built around beat-synced pacing, kinetic callouts, and layered depth transitions.',
-    deliverables: ['Beat-Synced Pacing', 'Speed Ramps', 'Sound Design Sync'],
+      'Promotional event reel for KAAVAL AI (AI-powered traffic violation detection launch in Kanyakumari District), featuring dynamic vertical pacing, motion callouts, and crisp event visuals.',
+    deliverables: ['Event Promo Reel', 'Motion Graphics', '9:16 Vertical Cut'],
     featured: true,
     published: true,
     sortOrder: 1,
     updatedAt: '2026-11-29',
     media: {
-      provider: 'pending',
+      provider: 'youtube',
+      youtubeUrl: 'https://www.youtube.com/shorts/jk1oHy8n3Ck',
       orientation: 'portrait',
-      // YouTube Shorts / Portrait example once links are provided:
-      // provider: 'youtube',
-      // youtubeUrl: 'https://www.youtube.com/shorts/YOUR_VIDEO_ID',
-      // OR Cloudflare Stream / R2:
-      // provider: 'stream', streamUid: 'your-32-char-stream-uid',
-      posterUrl: `${ASSETS}projects/motion-showreel-poster.webp`,
+      posterUrl: `${ASSETS}projects/kaaval-ai-2-poster.webp`,
     },
   },
   {
