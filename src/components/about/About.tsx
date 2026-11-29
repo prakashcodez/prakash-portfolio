@@ -107,12 +107,12 @@ export function About() {
 
   const bgX = useTransform(sceneX, [-1, 1], [-8, 8])
   const bgY = useTransform(sceneY, [-1, 1], [-5, 5])
-  const midX = useTransform(sceneX, [-1, 1], [-17, 17])
-  const midY = useTransform(sceneY, [-1, 1], [-10, 10])
+  const midX = useTransform(sceneX, [-1, 1], [-16, 16])
+  const midY = useTransform(sceneY, [-1, 1], [-9, 9])
   const charX = useTransform(sceneX, [-1, 1], [-22, 22])
   const charY = useTransform(sceneY, [-1, 1], [-12, 12])
-  const fgX = useTransform(sceneX, [-1, 1], [-32, 32])
-  const fgY = useTransform(sceneY, [-1, 1], [-18, 18])
+  const fgX = useTransform(sceneX, [-1, 1], [-34, 34])
+  const fgY = useTransform(sceneY, [-1, 1], [-16, 16])
 
   useEffect(() => {
     const mq = window.matchMedia('(pointer: fine) and (hover: hover)')
@@ -141,9 +141,9 @@ export function About() {
       const fRect = flow.getBoundingClientRect()
       const aRect = aperture.getBoundingClientRect()
       const delta = fRect.top - aRect.top
-      // 480px = exact LCM of 60px dot grid & 480px airy studio icon tile
-      const mod = delta % 480
-      tileLockY.set(mod > 0 ? mod - 480 : mod)
+      // 320px = exact LCM of 40px dot grid & 320px multi-color icon tile
+      const mod = delta % 320
+      tileLockY.set(mod > 0 ? mod - 320 : mod)
 
       if (isInsideRef.current && lastClientRef.current) {
         const { x, y } = lastClientRef.current
@@ -279,7 +279,7 @@ export function About() {
             onPointerMove={handleScenePointerMove}
             onPointerLeave={handleScenePointerLeave}
           >
-            {/* Room backdrop & desk feather smoothly into #f6f8fc on the right so they never cross into copy */}
+            {/* Room backdrop & desk + multi-edge #f6f8fc mist dissolve (behind enlarged astronaut) */}
             <div className="about-scene-backdrop" aria-hidden="true">
               <motion.img
                 src={`${ASSETS}about-scene/wall-and-lighting.webp`}
@@ -297,9 +297,10 @@ export function About() {
                 loading="lazy"
                 decoding="async"
               />
+              <div className="about-scene-dissolve" />
             </div>
 
-            {/* Full, enlarged, unfaded astronaut placed in front of desk & wall */}
+            {/* Full, enlarged, unfaded astronaut GIF as primary subject (behind front foliage) */}
             <motion.div
               className="about-scene-character"
               style={pointerInteractive ? { x: charX, y: charY } : undefined}
@@ -318,16 +319,20 @@ export function About() {
               </picture>
             </motion.div>
 
-            {/* Foreground out-of-focus studio foliage strictly at lower-left */}
-            <motion.img
-              src={`${ASSETS}about-scene/blurred-leaves.webp`}
-              alt=""
+            {/* Enlarged panoramic foreground foliage in front of astronaut, seamlessly bottom-feathered */}
+            <motion.div
+              className="about-scene-fg-wrap"
               aria-hidden="true"
-              className="about-scene-layer about-scene-fg"
               style={pointerInteractive ? { x: fgX, y: fgY } : undefined}
-              loading="lazy"
-              decoding="async"
-            />
+            >
+              <img
+                src={`${ASSETS}about-scene/foreground-leaves.webp`}
+                alt=""
+                className="about-scene-fg-panoramic"
+                loading="lazy"
+                decoding="async"
+              />
+            </motion.div>
           </div>
 
           <motion.div className="about-story-col" {...revealProps}>
