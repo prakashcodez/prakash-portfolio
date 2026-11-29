@@ -291,21 +291,35 @@ export function About() {
                 case studies are lined up as the next milestone once final reels and project credits
                 are added.
               </p>
+              <div className="projects-teaser-action">
+                <a
+                  href="#contact"
+                  className="glass-action-pill"
+                  onClick={(e) => {
+                    e.preventDefault()
+                    document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })
+                  }}
+                >
+                  <span className="glass-action-dot" aria-hidden="true">
+                    <PlayTriangle className="glass-action-play" />
+                  </span>
+                  <span>Request Private Reel</span>
+                </a>
+              </div>
             </div>
-            <div className="projects-teaser-action">
-              <a
-                href="#contact"
-                className="glass-action-pill"
-                onClick={(e) => {
-                  e.preventDefault()
-                  document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })
-                }}
-              >
-                <span className="glass-action-dot" aria-hidden="true">
-                  <PlayTriangle className="glass-action-play" />
-                </span>
-                <span>Request Private Reel</span>
-              </a>
+            <div className="projects-teaser-visual">
+              <picture className="coding-picture">
+                <source
+                  media="(prefers-reduced-motion: reduce)"
+                  srcSet={`${ASSETS}astronaut/astronaut-coding-static.webp`}
+                />
+                <img
+                  src={`${ASSETS}astronaut/astronaut-coding.gif`}
+                  alt="Astronaut working on a laptop atop a lush floating waterfall island"
+                  className="coding-gif"
+                  loading="lazy"
+                />
+              </picture>
             </div>
           </motion.div>
         </div>

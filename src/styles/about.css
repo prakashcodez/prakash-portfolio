@@ -594,7 +594,7 @@
 }
 
 .projects-teaser-copy {
-  max-width: 620px;
+  max-width: 580px;
 }
 
 .projects-teaser-title {
@@ -605,10 +605,34 @@
 }
 
 .projects-teaser-desc {
-  margin: 0;
+  margin: 0 0 1.4rem;
   font-size: 0.96rem;
   line-height: 1.65;
   color: var(--ink-studio-muted);
+}
+
+.projects-teaser-visual {
+  flex-shrink: 0;
+  width: clamp(180px, 22vw, 240px);
+  padding: 0.65rem;
+  border-radius: 1.25rem;
+  border: 1px solid rgba(255, 255, 255, 0.94);
+  background: rgba(255, 255, 255, 0.72);
+  box-shadow: 0 14px 30px rgba(22, 36, 72, 0.06);
+  display: grid;
+  place-items: center;
+}
+
+.coding-picture {
+  display: block;
+  width: 100%;
+}
+
+.coding-gif {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 8px 18px rgba(32, 48, 108, 0.14));
 }
 
 .glass-action-pill {
