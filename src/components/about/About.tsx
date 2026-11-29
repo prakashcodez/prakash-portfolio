@@ -10,6 +10,7 @@ import {
 import { MarkerHighlight } from './MarkerHighlight'
 import { TextRepel } from './TextRepel'
 import { WhatIDoSection } from './WhatIDoSection'
+import { SelectedWorkSection } from '../projects/SelectedWorkSection'
 
 const ASSETS = `${import.meta.env.BASE_URL}assets/`
 
@@ -185,10 +186,14 @@ export function About() {
     sceneRawY.set(0)
   }
 
-  function scrollToId(e: React.MouseEvent<HTMLAnchorElement>, id: string) {
-    e.preventDefault()
+  function navigateToId(id: string) {
     window.dispatchEvent(new CustomEvent('portfolio:nav-target', { detail: id }))
     document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }
+
+  function scrollToId(e: React.MouseEvent<HTMLAnchorElement>, id: string) {
+    e.preventDefault()
+    navigateToId(id)
   }
 
   const revealProps = prefersReducedMotion
@@ -414,49 +419,9 @@ export function About() {
       </section>
 
       {/* =======================================================
-          PROJECTS SECTION (#projects)
+          SELECTED EDITING WORK (#projects)
          ======================================================= */}
-      <section className="projects-section" id="projects" aria-labelledby="projects-heading">
-        <div className="section-container">
-          <motion.div className="projects-editorial-split" {...revealProps}>
-            <div className="projects-copy-col">
-              <p className="studio-kicker">Projects</p>
-              <h2 id="projects-heading" className="studio-section-title">
-                Selected edits &amp; motion work
-              </h2>
-              <p className="studio-section-body">
-                Showreel cuts, motion studies, and visual breakdowns are being compiled and will be
-                published here.
-              </p>
-              <a
-                href="#contact"
-                className="studio-inline-link"
-                onClick={(e) => scrollToId(e, 'contact')}
-              >
-                <span>Availability &amp; contact</span>
-                <span className="studio-link-arrow" aria-hidden="true">→</span>
-              </a>
-            </div>
-
-            <div className="projects-visual-col">
-              <div className="studio-visual-frame studio-visual-frame--coding">
-                <picture className="studio-visual-picture">
-                  <source
-                    media="(prefers-reduced-motion: reduce)"
-                    srcSet={`${ASSETS}astronaut/astronaut-coding-static.webp`}
-                  />
-                  <img
-                    src={`${ASSETS}astronaut/astronaut-coding.gif`}
-                    alt="Astronaut editing on a laptop atop a floating waterfall island"
-                    className="studio-visual-gif studio-visual-gif--coding"
-                    loading="lazy"
-                  />
-                </picture>
-              </div>
-            </div>
-          </motion.div>
-        </div>
-      </section>
+      <SelectedWorkSection onNavigateContact={() => navigateToId('contact')} />
 
       {/* =======================================================
           CONTACT & COLOPHON (#contact)
