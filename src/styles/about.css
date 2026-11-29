@@ -961,8 +961,15 @@
     );
 }
 
+.studio-tools-section {
+  position: relative;
+  z-index: 2;
+  padding: 0 0 56px;
+}
+
 .studio-tools-block {
-  margin-bottom: 24px;
+  padding-top: 48px;
+  border-top: 1px solid var(--studio-hairline);
 }
 
 .tools-index {

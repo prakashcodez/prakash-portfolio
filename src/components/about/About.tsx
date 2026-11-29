@@ -401,9 +401,18 @@ export function About() {
         </div>
 
         <WhatIDoSection pointerInteractive={pointerInteractive} />
+      </section>
 
+      {/* =======================================================
+          SELECTED EDITING WORK (#projects)
+         ======================================================= */}
+      <SelectedWorkSection onNavigateContact={() => navigateToId('contact')} />
+
+      {/* =======================================================
+          TOOLS & PIPELINE INDEX
+         ======================================================= */}
+      <section className="studio-tools-section" aria-label="Tools and software">
         <div className="section-container">
-          {/* 2-Column Typographic Tools Index */}
           <motion.div className="studio-tools-block" {...revealProps}>
             <h3 className="studio-kicker studio-kicker--spaced">Tools</h3>
             <ul className="tools-index">
@@ -417,11 +426,6 @@ export function About() {
           </motion.div>
         </div>
       </section>
-
-      {/* =======================================================
-          SELECTED EDITING WORK (#projects)
-         ======================================================= */}
-      <SelectedWorkSection onNavigateContact={() => navigateToId('contact')} />
 
       {/* =======================================================
           CONTACT & COLOPHON (#contact)

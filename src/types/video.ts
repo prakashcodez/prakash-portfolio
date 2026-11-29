@@ -1,4 +1,4 @@
-export type WorkCategory = 'motion-graphics' | 'personal-edits' | 'talking-head'
+export type WorkCategory = 'reels' | 'talking-head' | 'motion-graphics'
 
 export type CloudflareProvider = 'stream' | 'r2' | 'external' | 'pending'
 

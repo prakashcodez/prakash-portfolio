@@ -1,4 +1,4 @@
-import React, { useMemo, useRef, useState } from 'react'
+import React, { useEffect, useMemo, useRef, useState } from 'react'
 import { motion } from 'motion/react'
 import { formatTimecode, resolveCloudflarePlayback } from '../../lib/cloudflareMedia'
 import type { EditingWorkItem, WorkCategory } from '../../types/video'
@@ -32,10 +32,10 @@ function CategoryBadgeIcon({ category }: { category: WorkCategory }) {
         </svg>
       )
 
-    case 'personal-edits':
+    case 'reels':
       return (
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <rect x="3.5" y="5" width="17" height="14" rx="3" fill="url(#work-badge-personal)" />
+          <rect x="3.5" y="5" width="17" height="14" rx="3" fill="url(#work-badge-reels)" />
           <path
             d="M7.2 5v14M16.8 5v14M3.5 9.5h3.7M3.5 14.5h3.7M16.8 9.5h3.7M16.8 14.5h3.7"
             stroke="#E0F2FE"
@@ -43,7 +43,7 @@ function CategoryBadgeIcon({ category }: { category: WorkCategory }) {
             strokeLinecap="round"
           />
           <defs>
-            <linearGradient id="work-badge-personal" x1="3.5" y1="5" x2="20.5" y2="19" gradientUnits="userSpaceOnUse">
+            <linearGradient id="work-badge-reels" x1="3.5" y1="5" x2="20.5" y2="19" gradientUnits="userSpaceOnUse">
               <stop stopColor="#38BDF8" />
               <stop offset="1" stopColor="#0284C7" />
             </linearGradient>
@@ -83,11 +83,40 @@ export function WorkVideoCard({
   const [isMuted, setIsMuted] = useState(false)
   const [currentTime, setCurrentTime] = useState(0)
   const [duration, setDuration] = useState(item.durationSeconds)
-  const [previewProgress, setPreviewProgress] = useState(28)
+  const [previewProgress, setPreviewProgress] = useState(0)
 
   const playback = useMemo(() => resolveCloudflarePlayback(item.media), [item.media])
-  const isInlineStreamActive = activeId === item.id && playback.kind === 'stream-iframe'
-  const isInlineVideoActive = activeId === item.id && playback.kind === 'html5-video'
+  const isCardActive = activeId === item.id
+  const isInlineStreamActive = isCardActive && playback.kind === 'stream-iframe'
+  const isInlineVideoActive = isCardActive && playback.kind === 'html5-video'
+  const isPendingPlaying = isCardActive && playback.kind === 'pending' && isPlaying
+
+  // Pause HTML5 video smoothly if another card starts playing
+  useEffect(() => {
+    if (!isCardActive) {
+      if (videoRef.current && !videoRef.current.paused) {
+        videoRef.current.pause()
+      }
+      setIsPlaying(false)
+    }
+  }, [isCardActive])
+
+  // Simulated smooth inline scrubber preview when Cloudflare video hasn't been uploaded yet
+  useEffect(() => {
+    if (!isPendingPlaying) return
+    const total = Math.max(1, duration || item.durationSeconds)
+    const tick = window.setInterval(() => {
+      setPreviewProgress((prev) => {
+        const next = prev + (0.25 / total) * 100
+        if (next >= 100) {
+          setIsPlaying(false)
+          return 0
+        }
+        return next
+      })
+    }, 250)
+    return () => window.clearInterval(tick)
+  }, [isPendingPlaying, duration, item.durationSeconds])
 
   const progressPct =
     playback.kind === 'html5-video' && duration > 0
@@ -97,16 +126,25 @@ export function WorkVideoCard({
   const displayTime =
     isInlineVideoActive && currentTime > 0
       ? formatTimecode(currentTime)
-      : formatTimecode(duration || item.durationSeconds)
+      : isPendingPlaying
+        ? formatTimecode((previewProgress / 100) * (duration || item.durationSeconds))
+        : formatTimecode(duration || item.durationSeconds)
 
   function handlePlayToggle() {
     if (playback.kind === 'pending') {
-      onOpenTheater(item)
+      if (isCardActive && isPlaying) {
+        setIsPlaying(false)
+        onActivateInline(null)
+      } else {
+        onActivateInline(item.id)
+        setIsPlaying(true)
+      }
       return
     }
 
     if (playback.kind === 'stream-iframe') {
       onActivateInline(isInlineStreamActive ? null : item.id)
+      setIsPlaying(!isInlineStreamActive)
       return
     }
 
@@ -144,6 +182,9 @@ export function WorkVideoCard({
       videoRef.current.muted = nextMuted
     }
   }
+
+  const showCenterPlay =
+    !isInlineStreamActive && !(isInlineVideoActive && isPlaying) && !isPendingPlaying
 
   return (
     <motion.article
@@ -184,13 +225,21 @@ export function WorkVideoCard({
           <img
             src={playback.poster}
             alt={`${item.title} preview frame`}
-            className="work-card-poster"
+            className={`work-card-poster${isPendingPlaying ? ' is-playing-preview' : ''}`}
             loading="lazy"
             decoding="async"
+            onClick={handlePlayToggle}
           />
         )}
 
-        {!isInlineStreamActive && (!isInlineVideoActive || !isPlaying) && (
+        {isPendingPlaying && (
+          <div className="work-inline-ready-pill" aria-live="polite">
+            <span className="work-inline-ready-dot" aria-hidden="true" />
+            <span>Inline ready · awaiting Cloudflare upload</span>
+          </div>
+        )}
+
+        {showCenterPlay && (
           <button
             type="button"
             className="work-play-btn"
@@ -211,10 +260,12 @@ export function WorkVideoCard({
             <button
               type="button"
               className="work-ctrl-btn"
-              aria-label={isInlineVideoActive && isPlaying ? `Pause ${item.title}` : `Play ${item.title}`}
+              aria-label={
+                isPlaying ? `Pause ${item.title}` : `Play ${item.title}`
+              }
               onClick={handlePlayToggle}
             >
-              {isInlineVideoActive && isPlaying ? (
+              {isPlaying ? (
                 <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
                   <rect x="3.5" y="2.5" width="3" height="11" rx="1" />
                   <rect x="9.5" y="2.5" width="3" height="11" rx="1" />
@@ -264,7 +315,7 @@ export function WorkVideoCard({
             <button
               type="button"
               className="work-ctrl-btn"
-              aria-label={`Expand ${item.title} in theater view`}
+              aria-label={`Open ${item.title} fullscreen view`}
               onClick={() => onOpenTheater(item)}
             >
               <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

@@ -9,8 +9,7 @@ export interface WorkFilterOption {
 
 export const WORK_FILTERS: readonly WorkFilterOption[] = [
   { id: 'all', label: 'All' },
-  { id: 'motion-graphics', label: 'Motion graphics' },
-  { id: 'personal-edits', label: 'Personal edits' },
+  { id: 'reels', label: 'Reels' },
   { id: 'talking-head', label: 'Talking-head' },
 ] as const
 
@@ -23,18 +22,18 @@ export const WORK_FILTERS: readonly WorkFilterOption[] = [
  */
 export const DEFAULT_SELECTED_WORK: readonly EditingWorkItem[] = [
   {
-    id: 'motion-graphics-showreel',
-    slug: 'motion-graphics-showreel',
-    title: 'Motion graphics showreel',
-    category: 'motion-graphics',
-    categoryLabel: 'Motion graphics',
+    id: 'dynamic-transition-reel',
+    slug: 'dynamic-transition-reel',
+    title: 'Dynamic Transition Reel',
+    category: 'reels',
+    categoryLabel: 'Reels',
     accent: 'violet',
     durationSeconds: 58,
     aspectRatio: '16:9',
     software: ['After Effects', 'Premiere Pro', 'Blender'],
     summary:
-      'High-energy title sequences, kinetic typography, smooth speed-ramping, and layered 3D motion composites crafted for creator brands.',
-    deliverables: ['Kinetic Typography', '3D Camera Tracking', 'Sound Design Sync'],
+      'High-energy vertical & widescreen reel cut built around beat-synced pacing, kinetic callouts, and layered depth transitions.',
+    deliverables: ['Beat-Synced Pacing', 'Speed Ramps', 'Sound Design Sync'],
     featured: true,
     published: true,
     sortOrder: 1,
@@ -46,22 +45,22 @@ export const DEFAULT_SELECTED_WORK: readonly EditingWorkItem[] = [
       // streamUid: 'your-32-char-stream-uid',
       // OR for Cloudflare R2:
       // provider: 'r2',
-      // r2Key: 'reels/motion-graphics-showreel.mp4',
+      // r2Key: 'reels/dynamic-transition-reel.mp4',
       posterUrl: `${ASSETS}projects/motion-showreel-poster.webp`,
     },
   },
   {
-    id: 'personal-edits',
-    slug: 'personal-edits',
-    title: 'Personal edits',
-    category: 'personal-edits',
-    categoryLabel: 'Personal edits',
+    id: 'alpine-horizon-cut',
+    slug: 'alpine-horizon-cut',
+    title: 'Alpine Horizon Cut',
+    category: 'reels',
+    categoryLabel: 'Reels',
     accent: 'cyan',
     durationSeconds: 43,
     aspectRatio: '16:9',
     software: ['Premiere Pro', 'DaVinci Resolve', 'After Effects'],
     summary:
-      'Atmospheric travel & cinematic passion cuts focused on pacing, stylized teal-and-amber color grading, and seamless match-cut transitions.',
+      'Atmospheric travel reel cut focused on visual flow, stylized teal-and-amber color grading, and seamless match-cut transitions.',
     deliverables: ['Filmic Color Grade', 'Rhythmic Match Cuts', 'Atmospheric SFX'],
     featured: true,
     published: true,
@@ -73,9 +72,9 @@ export const DEFAULT_SELECTED_WORK: readonly EditingWorkItem[] = [
     },
   },
   {
-    id: 'talking-head-edits',
-    slug: 'talking-head-edits',
-    title: 'Talking-head edits',
+    id: 'studio-creator-edit',
+    slug: 'studio-creator-edit',
+    title: 'Studio Creator Edit',
     category: 'talking-head',
     categoryLabel: 'Talking-head',
     accent: 'lavender',
