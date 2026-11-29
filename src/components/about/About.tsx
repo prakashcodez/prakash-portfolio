@@ -67,15 +67,6 @@ function LayersHighlightIcon() {
   )
 }
 
-function PlayBadgeIcon() {
-  return (
-    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <rect x="2.5" y="4.5" width="15" height="11" rx="3" />
-      <path d="M8.5 7.7L12.7 10L8.5 12.3Z" />
-    </svg>
-  )
-}
-
 export function About() {
   const flowRef = useRef<HTMLDivElement>(null)
   const apertureRef = useRef<HTMLDivElement>(null)
@@ -333,6 +324,8 @@ export function About() {
                 </motion.div>
               </div>
             </div>
+
+            <div className="about-scene-edge-seal" aria-hidden="true" />
           </div>
 
           <motion.div className="about-story-col" {...revealProps}>
@@ -367,8 +360,12 @@ export function About() {
               </div>
 
               <div className="about-highlight-item">
-                <span className="about-highlight-icon" aria-hidden="true">
-                  <PlayBadgeIcon />
+                <span className="about-highlight-icon about-highlight-icon--youtube" aria-hidden="true">
+                  <img
+                    src={`${ASSETS}icons/youtube-logo.webp`}
+                    alt=""
+                    className="about-highlight-yt-img"
+                  />
                 </span>
                 <div className="about-highlight-text">
                   <dd className="about-highlight-value">

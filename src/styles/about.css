@@ -96,11 +96,11 @@
   margin-bottom: 76px;
 }
 
-/* Left-side-only room scene stage: oversized seamless top/bottom/right fades, clipped cleanly */
+/* Left-side-only room scene stage: generous fade margins on bottom/right so zero edge cuts ever appear */
 .about-parallax-stage {
   position: relative;
   width: 100%;
-  height: clamp(540px, 43vw, 640px);
+  height: clamp(575px, 46vw, 675px);
   overflow: hidden;
   isolation: isolate;
 }
@@ -113,7 +113,7 @@
   pointer-events: none;
 }
 
-/* Smooth multi-stop #f6f8fc mist dissolve starting cleanly from Hero's light canvas at top & fading seamlessly on right/bottom */
+/* Multi-stop wide #f6f8fc mist dissolve reaching pure 100% #f6f8fc well inside stage bounds on top/right/bottom */
 .about-scene-dissolve {
   position: absolute;
   inset: 0;
@@ -125,24 +125,26 @@
       var(--canvas-light-bg) 0%,
       rgba(246, 248, 252, 0.96) 5%,
       rgba(246, 248, 252, 0.78) 13%,
-      rgba(246, 248, 252, 0.4) 22%,
-      rgba(246, 248, 252, 0) 34%
+      rgba(246, 248, 252, 0.38) 23%,
+      rgba(246, 248, 252, 0) 35%
     ),
     linear-gradient(
       to left,
       var(--canvas-light-bg) 0%,
-      var(--canvas-light-bg) 4%,
-      rgba(246, 248, 252, 0.88) 12%,
-      rgba(246, 248, 252, 0.44) 24%,
-      rgba(246, 248, 252, 0) 38%
+      var(--canvas-light-bg) 8%,
+      rgba(246, 248, 252, 0.92) 18%,
+      rgba(246, 248, 252, 0.56) 31%,
+      rgba(246, 248, 252, 0.16) 44%,
+      rgba(246, 248, 252, 0) 56%
     ),
     linear-gradient(
       to top,
       var(--canvas-light-bg) 0%,
-      var(--canvas-light-bg) 4.5%,
-      rgba(246, 248, 252, 0.88) 10.5%,
-      rgba(246, 248, 252, 0.35) 17%,
-      rgba(246, 248, 252, 0) 24%
+      var(--canvas-light-bg) 8%,
+      rgba(246, 248, 252, 0.92) 16%,
+      rgba(246, 248, 252, 0.52) 26%,
+      rgba(246, 248, 252, 0.14) 36%,
+      rgba(246, 248, 252, 0) 45%
     );
 }
 
@@ -166,20 +168,20 @@
 
 .about-scene-mid {
   left: -4%;
-  bottom: 5.5%;
+  bottom: 7.5%;
   z-index: 2;
   width: 84%;
   max-width: 580px;
   height: auto;
-  filter: drop-shadow(0 18px 28px rgba(34, 24, 72, 0.15));
+  filter: drop-shadow(0 14px 22px rgba(34, 24, 72, 0.13));
 }
 
-/* Enlarged, unfaded astronaut shifted slightly left so waving Hi! leads cleanly */
+/* Enlarged, unfaded astronaut seated behind solid front leaves that cover his floor tile */
 .about-scene-character {
   position: absolute;
   z-index: 4;
-  right: 11%;
-  bottom: 7%;
+  right: 12.5%;
+  bottom: 6%;
   width: clamp(395px, 34vw, 495px);
   pointer-events: none;
   will-change: transform;
@@ -194,10 +196,11 @@
   display: block;
   width: 100%;
   height: auto;
-  filter: drop-shadow(0 18px 28px rgba(34, 28, 86, 0.24));
+  filter: drop-shadow(0 6px 12px rgba(34, 28, 72, 0.1));
 }
 
-/* Stationary feathered viewport portal: moves leaves safely inside without ever cutting edges on parallax */
+/* Stationary feathered portal: holds foreground foliage 100% solid over the astronaut's podium
+   (0%..78%), then feathers smoothly to complete zero well inside the stage border */
 .about-scene-fg-portal {
   position: absolute;
   inset: 0;
@@ -206,16 +209,22 @@
   -webkit-mask-image: linear-gradient(
     to right,
     #000 0%,
-    #000 72%,
-    rgba(0, 0, 0, 0.52) 86%,
-    transparent 96%
+    #000 78%,
+    rgba(0, 0, 0, 0.88) 83%,
+    rgba(0, 0, 0, 0.58) 88%,
+    rgba(0, 0, 0, 0.24) 93%,
+    rgba(0, 0, 0, 0.05) 97%,
+    transparent 99%
   );
   mask-image: linear-gradient(
     to right,
     #000 0%,
-    #000 72%,
-    rgba(0, 0, 0, 0.52) 86%,
-    transparent 96%
+    #000 78%,
+    rgba(0, 0, 0, 0.88) 83%,
+    rgba(0, 0, 0, 0.58) 88%,
+    rgba(0, 0, 0, 0.24) 93%,
+    rgba(0, 0, 0, 0.05) 97%,
+    transparent 99%
   );
 }
 
@@ -226,24 +235,28 @@
   -webkit-mask-image: linear-gradient(
     to top,
     transparent 0%,
-    transparent 4%,
-    rgba(0, 0, 0, 0.65) 11%,
-    #000 20%
+    rgba(0, 0, 0, 0.04) 1.4%,
+    rgba(0, 0, 0, 0.2) 3.2%,
+    rgba(0, 0, 0, 0.52) 5%,
+    rgba(0, 0, 0, 0.84) 6.6%,
+    #000 8.2%
   );
   mask-image: linear-gradient(
     to top,
     transparent 0%,
-    transparent 4%,
-    rgba(0, 0, 0, 0.65) 11%,
-    #000 20%
+    rgba(0, 0, 0, 0.04) 1.4%,
+    rgba(0, 0, 0, 0.2) 3.2%,
+    rgba(0, 0, 0, 0.52) 5%,
+    rgba(0, 0, 0, 0.84) 6.6%,
+    #000 8.2%
   );
 }
 
 .about-scene-fg-wrap {
   position: absolute;
-  left: -44px;
-  right: -44px;
-  bottom: 18px;
+  left: -52px;
+  right: -36px;
+  bottom: -18px;
   pointer-events: none;
   will-change: transform;
 }
@@ -251,9 +264,40 @@
 .about-scene-fg-panoramic {
   display: block;
   width: 100%;
-  height: auto;
+  height: clamp(315px, 29vw, 418px);
+  object-fit: cover;
+  object-position: center bottom;
   user-select: none;
   -webkit-user-drag: none;
+}
+
+.about-scene-edge-seal {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      to bottom,
+      var(--canvas-light-bg) 0%,
+      rgba(246, 248, 252, 0.72) 2%,
+      rgba(246, 248, 252, 0) 5.5%
+    ),
+    linear-gradient(
+      to left,
+      var(--canvas-light-bg) 0%,
+      var(--canvas-light-bg) 1.5%,
+      rgba(246, 248, 252, 0.85) 3.5%,
+      rgba(246, 248, 252, 0.32) 6%,
+      rgba(246, 248, 252, 0) 8.5%
+    ),
+    linear-gradient(
+      to top,
+      var(--canvas-light-bg) 0%,
+      rgba(246, 248, 252, 0.65) 1.2%,
+      rgba(246, 248, 252, 0.18) 2.6%,
+      rgba(246, 248, 252, 0) 4%
+    );
 }
 
 /* ==========================================================
@@ -397,6 +441,16 @@
 .about-highlight-icon svg {
   width: 17px;
   height: 17px;
+}
+
+.about-highlight-icon--youtube {
+  background: rgba(255, 0, 0, 0.08);
+}
+
+.about-highlight-yt-img {
+  display: block;
+  width: 22px;
+  height: auto;
 }
 
 .about-highlight-text {
@@ -711,7 +765,7 @@
   }
 
   .about-parallax-stage {
-    height: clamp(390px, 72vw, 480px);
+    height: clamp(410px, 74vw, 500px);
   }
 
   .about-scene-dissolve {
@@ -738,21 +792,22 @@
       linear-gradient(
         to top,
         var(--canvas-light-bg) 0%,
-        var(--canvas-light-bg) 4.5%,
-        rgba(246, 248, 252, 0.86) 11%,
-        rgba(246, 248, 252, 0) 24%
+        var(--canvas-light-bg) 7%,
+        rgba(246, 248, 252, 0.88) 15%,
+        rgba(246, 248, 252, 0.4) 26%,
+        rgba(246, 248, 252, 0) 38%
       );
   }
 
   .about-scene-mid {
     width: 78%;
     left: -3%;
-    bottom: 6%;
+    bottom: 7.5%;
   }
 
   .about-scene-character {
-    right: 9%;
-    bottom: 7%;
+    right: 10%;
+    bottom: 6%;
     width: clamp(290px, 49vw, 375px);
   }
 
@@ -760,17 +815,60 @@
     -webkit-mask-image: linear-gradient(
       to right,
       transparent 0%,
-      #000 6%,
-      #000 94%,
+      rgba(0, 0, 0, 0.65) 3.5%,
+      #000 7%,
+      #000 93%,
+      rgba(0, 0, 0, 0.65) 96.5%,
       transparent 100%
     );
     mask-image: linear-gradient(
       to right,
       transparent 0%,
-      #000 6%,
-      #000 94%,
+      rgba(0, 0, 0, 0.65) 3.5%,
+      #000 7%,
+      #000 93%,
+      rgba(0, 0, 0, 0.65) 96.5%,
       transparent 100%
     );
+  }
+
+  .about-scene-fg-wrap {
+    bottom: -14px;
+  }
+
+  .about-scene-fg-panoramic {
+    height: clamp(225px, 42vw, 290px);
+  }
+
+  .about-scene-edge-seal {
+    background:
+      linear-gradient(
+        to bottom,
+        var(--canvas-light-bg) 0%,
+        rgba(246, 248, 252, 0.72) 2%,
+        rgba(246, 248, 252, 0) 5.5%
+      ),
+      linear-gradient(
+        to left,
+        var(--canvas-light-bg) 0%,
+        var(--canvas-light-bg) 1.5%,
+        rgba(246, 248, 252, 0.78) 4%,
+        rgba(246, 248, 252, 0) 7.5%
+      ),
+      linear-gradient(
+        to right,
+        var(--canvas-light-bg) 0%,
+        var(--canvas-light-bg) 1.5%,
+        rgba(246, 248, 252, 0.78) 4%,
+        rgba(246, 248, 252, 0) 7.5%
+      ),
+      linear-gradient(
+        to top,
+        var(--canvas-light-bg) 0%,
+        rgba(246, 248, 252, 0.65) 1.2%,
+        rgba(246, 248, 252, 0.18) 2.6%,
+        rgba(246, 248, 252, 0) 4%
+      );
   }
 
   .about-story-col {
@@ -813,19 +911,23 @@
   }
 
   .about-parallax-stage {
-    height: clamp(320px, 84vw, 390px);
+    height: clamp(340px, 88vw, 410px);
   }
 
   .about-scene-character {
-    right: 7%;
-    bottom: 8.5%;
+    right: 8%;
+    bottom: 6%;
     width: clamp(245px, 60vw, 305px);
   }
 
   .about-scene-fg-wrap {
     left: -28px;
     right: -28px;
-    bottom: 10px;
+    bottom: -14px;
+  }
+
+  .about-scene-fg-panoramic {
+    height: clamp(215px, 55vw, 255px);
   }
 
   .about-headline {
