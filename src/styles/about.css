@@ -82,7 +82,7 @@
    ========================================================== */
 .about-section {
   position: relative;
-  padding: 0 0 84px;
+  padding: 0 0 24px;
 }
 
 .about-hero-band {
@@ -601,7 +601,7 @@
 .what-i-do-band {
   position: relative;
   z-index: 2;
-  padding: 20px 0 76px;
+  padding: 20px 0 28px;
 }
 
 .what-i-do-layout {
@@ -1245,7 +1245,7 @@
   }
 
   .what-i-do-band {
-    padding: 8px 0 60px;
+    padding: 8px 0 20px;
   }
 
   .what-i-do-layout {
@@ -1280,7 +1280,7 @@
   }
 
   .about-section {
-    padding: 0 0 56px;
+    padding: 0 0 16px;
   }
 
   .about-hero-band {
