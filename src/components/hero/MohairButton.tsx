@@ -17,12 +17,12 @@ const HOVER_GROW = 0.065
 const REST_PUFF = 0.8
 const LIGHT_FALLOFF = 0.3
 
-const LOCK_LEN0 = 0.038
-const LOCK_LEN1 = 0.024
-const STRAND_W = 0.9
+const LOCK_LEN0 = 0.049
+const LOCK_LEN1 = 0.031
+const STRAND_W = 1.15
 const STRAND_L = 22
 const CRIMP = 0.5
-const LETTER_FRAY = 0.28
+const LETTER_FRAY = 0.34
 const SWEEP = 0.75
 
 const SWELL_SIGMA = 0.45
@@ -448,9 +448,9 @@ void main() {
         vec2 root = q - nH * dh + tH * (dh * 0.45 + 0.8 * uUcss * sin(dh / uUcss * 0.22));
         vec4 hn = texture(uNoise, root / (uUcss * 1.2) / 256.0 + 0.53);
         float hl = flyReach * (0.15 + 0.85 * hn.g * hn.g);
-        float hair = smoothstep(0.72, 0.88, hn.a) * (1.0 - smoothstep(0.25 * hl, hl, dh));
-        vec3 hc = mix(uFur, uTip, 0.45) * (0.4 + 0.8 * bodyDiff) * illum;
-        acc += vec4(hc * hair, hair) * 0.8 * (1.0 - acc.a);
+        float hair = smoothstep(0.62, 0.84, hn.a) * (1.0 - smoothstep(0.22 * hl, hl, dh));
+        vec3 hc = mix(uFur, uTip, 0.48) * (0.42 + 0.8 * bodyDiff) * illum;
+        acc += vec4(hc * hair, hair) * 0.86 * (1.0 - acc.a);
     }
     float A = acc.a;
     vec3 rgb = toSrgb(A > 1e-4 ? acc.rgb / A : vec3(0.0));
@@ -1078,11 +1078,11 @@ export function MohairButton({
         ? 0
         : (SWAY_REST + (SWAY_ACTIVE - SWAY_REST) * activeMix) * swayScale
 
-      const lockX = 0.026 * (p.lockSize / 4.5)
+      const lockX = 0.035 * (p.lockSize / 4.5)
       const lockY = (LOCK_LEN0 + LOCK_LEN1 * (p.furLength / 4.2))
       const swirlAmp = (p.swirl / 100) * 1.4
       const strandContrast = p.strands / 100
-      const flyReach = 0.038 * (p.flyaways / 4.5)
+      const flyReach = 0.056 * (p.flyaways / 4.5)
       const uScale = 1 + HOVER_GROW * s.hover - PRESS_SQUASH * s.press
       const uInflate = REST_PUFF + (1 - REST_PUFF) * s.hover
 

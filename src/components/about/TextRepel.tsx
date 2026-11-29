@@ -7,7 +7,6 @@ import {
   useTransform,
   type MotionValue,
 } from 'motion/react'
-import { PencilHighlight } from './PencilMark'
 
 type RepelMode = 'repel' | 'attract'
 
@@ -238,17 +237,11 @@ export function TextRepel({
       <h2 id={id} className={className}>
         {words.map((word, wi) => {
           const cleanWord = word.replace(/[.,!?;:]+$/, '')
-          const suffix = word.slice(cleanWord.length)
           const isHighlight = Boolean(normTarget && cleanWord.toLowerCase() === normTarget)
           return (
             <React.Fragment key={wi}>
               {isHighlight ? (
-                <span className="text-repel-word">
-                  <PencilHighlight variant="oval" delay={0.14}>
-                    {cleanWord}
-                  </PencilHighlight>
-                  {suffix}
-                </span>
+                <span className="text-repel-word text-repel-accent">{word}</span>
               ) : (
                 word
               )}
@@ -292,22 +285,12 @@ export function TextRepel({
       >
         {words.map((word, wi) => {
           const cleanWord = word.replace(/[.,!?;:]+$/, '')
-          const suffix = word.slice(cleanWord.length)
           const isHighlight = Boolean(normTarget && cleanWord.toLowerCase() === normTarget)
 
           return (
             <React.Fragment key={wi}>
-              <span className="text-repel-word">
-                {isHighlight ? (
-                  <>
-                    <PencilHighlight variant="oval" delay={0.14}>
-                      {renderLetters(cleanWord, `hw-${wi}`)}
-                    </PencilHighlight>
-                    {renderLetters(suffix, `sf-${wi}`)}
-                  </>
-                ) : (
-                  renderLetters(word, `w-${wi}`)
-                )}
+              <span className={`text-repel-word${isHighlight ? ' text-repel-accent' : ''}`}>
+                {renderLetters(word, `w-${wi}`)}
               </span>
               {wi < words.length - 1 ? ' ' : null}
             </React.Fragment>

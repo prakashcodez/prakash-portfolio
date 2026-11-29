@@ -7,16 +7,10 @@ import {
   useSpring,
   useTransform,
 } from 'motion/react'
-import { PencilHighlight } from './PencilMark'
+import { MarkerHighlight } from './MarkerHighlight'
 import { TextRepel } from './TextRepel'
 
 const ASSETS = `${import.meta.env.BASE_URL}assets/`
-
-const HIGHLIGHTS = [
-  { value: 'Since 2020', label: 'Editing & visuals' },
-  { value: 'After Effects', label: 'Motion graphics' },
-  { value: '18', label: 'Years old' },
-] as const
 
 const DISCIPLINES = [
   {
@@ -54,9 +48,38 @@ const TOOLS = [
   { name: 'Audition', role: 'Sound design & mixing' },
 ] as const
 
+function PenHighlightIcon() {
+  return (
+    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M13.5 3.5l3 3-9 9-4 1 1-4 9-9z" />
+      <path d="M11.5 5.5l3 3" />
+    </svg>
+  )
+}
+
+function LayersHighlightIcon() {
+  return (
+    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M10 3l7 4-7 4-7-4 7-4z" />
+      <path d="M3 10.5l7 4 7-4" />
+      <path d="M3 14l7 4 7-4" />
+    </svg>
+  )
+}
+
+function CalendarHighlightIcon() {
+  return (
+    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <rect x="3" y="4.5" width="14" height="12.5" rx="2.5" />
+      <path d="M6.5 2.5v3M13.5 2.5v3M3 8.5h14" />
+    </svg>
+  )
+}
+
 export function About() {
   const flowRef = useRef<HTMLDivElement>(null)
   const apertureRef = useRef<HTMLDivElement>(null)
+  const sceneStageRef = useRef<HTMLDivElement>(null)
   const isInsideRef = useRef(false)
   const lastClientRef = useRef<{ x: number; y: number } | null>(null)
 
@@ -64,6 +87,7 @@ export function About() {
   const [isFinePointer, setIsFinePointer] = useState(false)
   const pointerInteractive = isFinePointer && !prefersReducedMotion
 
+  // Subtle hover drafting lens over the light editorial studio background
   const rawX = useMotionValue(0)
   const rawY = useMotionValue(0)
   const revealMix = useMotionValue(0)
@@ -72,9 +96,23 @@ export function About() {
   const smoothX = useSpring(rawX, { stiffness: 260, damping: 32, mass: 0.35 })
   const smoothY = useSpring(rawY, { stiffness: 260, damping: 32, mass: 0.35 })
   const smoothMix = useSpring(revealMix, { stiffness: 180, damping: 28, mass: 0.5 })
-  const maskRadius = useTransform(smoothMix, [0, 1], [40, 172])
+  const maskRadius = useTransform(smoothMix, [0, 1], [38, 162])
+  const maskImage = useMotionTemplate`radial-gradient(${maskRadius}px circle at ${smoothX}px ${smoothY}px, #000 0%, #000 42%, rgba(0, 0, 0, 0.56) 72%, transparent 100%)`
 
-  const maskImage = useMotionTemplate`radial-gradient(${maskRadius}px circle at ${smoothX}px ${smoothY}px, #000 0%, #000 46%, rgba(0, 0, 0, 0.6) 72%, transparent 100%)`
+  // Left-side-only 4-layer room parallax (isolated from right-hand About copy)
+  const sceneRawX = useMotionValue(0)
+  const sceneRawY = useMotionValue(0)
+  const sceneX = useSpring(sceneRawX, { stiffness: 130, damping: 22, mass: 0.45 })
+  const sceneY = useSpring(sceneRawY, { stiffness: 130, damping: 22, mass: 0.45 })
+
+  const bgX = useTransform(sceneX, [-1, 1], [-8, 8])
+  const bgY = useTransform(sceneY, [-1, 1], [-5, 5])
+  const midX = useTransform(sceneX, [-1, 1], [-17, 17])
+  const midY = useTransform(sceneY, [-1, 1], [-10, 10])
+  const charX = useTransform(sceneX, [-1, 1], [-22, 22])
+  const charY = useTransform(sceneY, [-1, 1], [-12, 12])
+  const fgX = useTransform(sceneX, [-1, 1], [-32, 32])
+  const fgY = useTransform(sceneY, [-1, 1], [-18, 18])
 
   useEffect(() => {
     const mq = window.matchMedia('(pointer: fine) and (hover: hover)')
@@ -88,6 +126,8 @@ export function About() {
     if (!pointerInteractive) {
       isInsideRef.current = false
       revealMix.set(0)
+      sceneRawX.set(0)
+      sceneRawY.set(0)
       return
     }
 
@@ -101,9 +141,9 @@ export function About() {
       const fRect = flow.getBoundingClientRect()
       const aRect = aperture.getBoundingClientRect()
       const delta = fRect.top - aRect.top
-      // 384px = exact LCM of 24px, 96px, 192px & 384px hover drafting layers
-      const mod = delta % 384
-      tileLockY.set(mod > 0 ? mod - 384 : mod)
+      // 480px = exact LCM of 60px dot grid & 480px airy studio icon tile
+      const mod = delta % 480
+      tileLockY.set(mod > 0 ? mod - 480 : mod)
 
       if (isInsideRef.current && lastClientRef.current) {
         const { x, y } = lastClientRef.current
@@ -131,9 +171,9 @@ export function About() {
       window.removeEventListener('scroll', scheduleSync)
       window.removeEventListener('resize', scheduleSync)
     }
-  }, [pointerInteractive, rawX, rawY, revealMix, tileLockY])
+  }, [pointerInteractive, rawX, rawY, revealMix, tileLockY, sceneRawX, sceneRawY])
 
-  function handlePointerMove(e: React.PointerEvent<HTMLDivElement>) {
+  function handleFlowPointerMove(e: React.PointerEvent<HTMLDivElement>) {
     if (!pointerInteractive) return
     const aperture = apertureRef.current
     if (!aperture) return
@@ -156,9 +196,26 @@ export function About() {
     revealMix.set(1)
   }
 
-  function handlePointerLeave() {
+  function handleFlowPointerLeave() {
     isInsideRef.current = false
     revealMix.set(0)
+  }
+
+  function handleScenePointerMove(e: React.PointerEvent<HTMLDivElement>) {
+    if (!pointerInteractive) return
+    const stage = sceneStageRef.current
+    if (!stage) return
+    const rect = stage.getBoundingClientRect()
+    if (!rect.width || !rect.height) return
+    const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1
+    const ny = ((e.clientY - rect.top) / rect.height) * 2 - 1
+    sceneRawX.set(Math.max(-1, Math.min(1, nx)))
+    sceneRawY.set(Math.max(-1, Math.min(1, ny)))
+  }
+
+  function handleScenePointerLeave() {
+    sceneRawX.set(0)
+    sceneRawY.set(0)
   }
 
   function scrollToId(e: React.MouseEvent<HTMLAnchorElement>, id: string) {
@@ -180,11 +237,11 @@ export function About() {
     <div
       ref={flowRef}
       className="light-portfolio-flow"
-      onPointerEnter={handlePointerMove}
-      onPointerMove={handlePointerMove}
-      onPointerLeave={handlePointerLeave}
+      onPointerEnter={handleFlowPointerMove}
+      onPointerMove={handleFlowPointerMove}
+      onPointerLeave={handleFlowPointerLeave}
     >
-      {/* Ultra-calm resting vellum paper, matte grain & sticky pointer-revealed Optical Drafting Aperture */}
+      {/* Clean resting archival studio paper — zero icons visible at rest */}
       <div className="studio-texture-base" aria-hidden="true" />
       <div className="studio-texture-grain" aria-hidden="true" />
 
@@ -214,107 +271,135 @@ export function About() {
           ABOUT SECTION (#about)
          ======================================================= */}
       <section className="about-section" id="about" aria-labelledby="about-heading">
-        <div className="section-container">
-          <motion.div className="about-hero-split" {...revealProps}>
-            {/* Left column on desktop: astronaut faces & waves "Hi!" toward the copy */}
-            <div className="about-visual-col">
-              <div className="about-mascot-stage">
-                <div className="mascot-env-sky" aria-hidden="true" />
-                <svg
-                  className="mascot-env-contours"
-                  viewBox="0 0 440 400"
-                  fill="none"
-                  aria-hidden="true"
-                >
-                  <path
-                    d="M36 92C116 42 292 38 394 110"
-                    stroke="rgba(166, 184, 248, 0.3)"
-                    strokeWidth="1"
-                  />
-                  <path
-                    d="M14 274C76 238 134 252 198 264C268 276 322 232 426 266V380H14V274Z"
-                    fill="#cadcf9"
-                    fillOpacity="0.22"
-                  />
-                  <path
-                    d="M18 300C92 276 164 294 236 286C310 278 368 262 424 292V386H18V300Z"
-                    fill="#b8cdf2"
-                    fillOpacity="0.2"
-                  />
-                  <path
-                    d="M44 218C92 198 148 206 206 218"
-                    stroke="rgba(255, 255, 255, 0.65)"
-                    strokeWidth="1.5"
-                    strokeLinecap="round"
-                  />
-                  <path
-                    d="M286 196C334 182 378 190 408 208"
-                    stroke="rgba(255, 255, 255, 0.58)"
-                    strokeWidth="1.5"
-                    strokeLinecap="round"
-                  />
-                </svg>
-
-                <picture className="about-mascot-picture">
-                  <source
-                    media="(prefers-reduced-motion: reduce)"
-                    srcSet={`${ASSETS}astronaut/astronaut-hi-static.webp`}
-                  />
-                  <img
-                    src={`${ASSETS}astronaut/astronaut-hi.gif`}
-                    alt="Chibi astronaut mascot smiling and waving Hi from a studio platform"
-                    className="about-mascot-gif"
-                    loading="lazy"
-                  />
-                </picture>
-
-                <div className="mascot-env-mist-fg" aria-hidden="true" />
-              </div>
-            </div>
-
-            <div className="about-story-col">
-              <p className="studio-kicker">About</p>
-
-              <TextRepel
-                id="about-heading"
-                className="about-headline"
-                text="Making every frame count."
-                highlightWord="count"
-                stiffness={260}
-                damping={22}
-                mass={0.45}
-                strength={15}
-                demo={false}
+        <div className="about-hero-band">
+          {/* Left-only 4-layer parallax studio scene: Wall (back), Editing Desk (mid), Unfaded Astronaut (front), Leaves (fg) */}
+          <div
+            ref={sceneStageRef}
+            className="about-parallax-stage"
+            onPointerMove={handleScenePointerMove}
+            onPointerLeave={handleScenePointerLeave}
+          >
+            {/* Room backdrop & desk feather smoothly into #f6f8fc on the right so they never cross into copy */}
+            <div className="about-scene-backdrop" aria-hidden="true">
+              <motion.img
+                src={`${ASSETS}about-scene/wall-and-lighting.webp`}
+                alt=""
+                className="about-scene-layer about-scene-bg"
+                style={pointerInteractive ? { x: bgX, y: bgY } : undefined}
+                loading="lazy"
+                decoding="async"
               />
-
-              <dl className="about-highlights" aria-label="Profile highlights">
-                {HIGHLIGHTS.map((item) => (
-                  <div key={item.label} className="about-highlight-item">
-                    <dt className="about-highlight-label">{item.label}</dt>
-                    <dd className="about-highlight-value">{item.value}</dd>
-                  </div>
-                ))}
-              </dl>
-
-              <p className="about-lead">
-                Hi, I’m Prakash A, a video editor with a passion for motion graphics and visual
-                storytelling. I’ve been editing{' '}
-                <PencilHighlight variant="oval" delay={0.22}>
-                  since 2020
-                </PencilHighlight>
-                , exploring creative techniques to turn raw footage into engaging visuals.
-              </p>
-
-              <p className="about-body">
-                With hands-on experience in{' '}
-                <PencilHighlight variant="underline" delay={0.32}>
-                  After Effects
-                </PencilHighlight>
-                , I’m constantly refining my craft and pushing my creative boundaries.
-              </p>
+              <motion.img
+                src={`${ASSETS}about-scene/editing-desk.webp`}
+                alt=""
+                className="about-scene-layer about-scene-mid"
+                style={pointerInteractive ? { x: midX, y: midY } : undefined}
+                loading="lazy"
+                decoding="async"
+              />
             </div>
-          </motion.div>
 
+            {/* Full, enlarged, unfaded astronaut placed in front of desk & wall */}
+            <motion.div
+              className="about-scene-character"
+              style={pointerInteractive ? { x: charX, y: charY } : undefined}
+            >
+              <picture className="about-mascot-picture">
+                <source
+                  media="(prefers-reduced-motion: reduce)"
+                  srcSet={`${ASSETS}astronaut/astronaut-hi-static.webp`}
+                />
+                <img
+                  src={`${ASSETS}astronaut/astronaut-hi.gif`}
+                  alt="Chibi astronaut mascot smiling and waving Hi inside an editing studio"
+                  className="about-mascot-gif"
+                  loading="lazy"
+                />
+              </picture>
+            </motion.div>
+
+            {/* Foreground out-of-focus studio foliage strictly at lower-left */}
+            <motion.img
+              src={`${ASSETS}about-scene/blurred-leaves.webp`}
+              alt=""
+              aria-hidden="true"
+              className="about-scene-layer about-scene-fg"
+              style={pointerInteractive ? { x: fgX, y: fgY } : undefined}
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+
+          <motion.div className="about-story-col" {...revealProps}>
+            <div className="studio-kicker-row">
+              <p className="studio-kicker">About</p>
+              <span className="studio-kicker-rule" aria-hidden="true" />
+            </div>
+
+            <TextRepel
+              id="about-heading"
+              className="about-headline"
+              text="Making every frame count."
+              highlightWord="count"
+              stiffness={260}
+              damping={22}
+              mass={0.45}
+              strength={15}
+              demo={false}
+            />
+
+            <dl className="about-highlights" aria-label="Profile highlights">
+              <div className="about-highlight-item">
+                <span className="about-highlight-icon" aria-hidden="true">
+                  <PenHighlightIcon />
+                </span>
+                <div className="about-highlight-text">
+                  <dd className="about-highlight-value">
+                    Since <MarkerHighlight>2020</MarkerHighlight>
+                  </dd>
+                  <dt className="about-highlight-label">Editing &amp; Visuals</dt>
+                </div>
+              </div>
+
+              <div className="about-highlight-item">
+                <span className="about-highlight-icon" aria-hidden="true">
+                  <LayersHighlightIcon />
+                </span>
+                <div className="about-highlight-text">
+                  <dd className="about-highlight-value">After Effects</dd>
+                  <dt className="about-highlight-label">Motion Graphics</dt>
+                </div>
+              </div>
+
+              <div className="about-highlight-item">
+                <span className="about-highlight-icon" aria-hidden="true">
+                  <CalendarHighlightIcon />
+                </span>
+                <div className="about-highlight-text">
+                  <dd className="about-highlight-value">6+ Years</dd>
+                  <dt className="about-highlight-label">Creative Editing</dt>
+                </div>
+              </div>
+            </dl>
+
+            <p className="about-lead">
+              Hi, I’m <MarkerHighlight>Prakash A</MarkerHighlight>, a video editor with a passion
+              for motion graphics and visual storytelling. I’ve been editing{' '}
+              <MarkerHighlight tone="soft">since 2020</MarkerHighlight>, exploring creative
+              techniques to turn raw footage into engaging visuals.
+            </p>
+
+            <p className="about-body">
+              With hands-on experience in PC editing tools and After Effects, I shape dynamic
+              cuts, clean motion graphics, and intentional pacing—constantly refining my craft and
+              pushing my creative boundaries.
+            </p>
+
+            <span className="about-story-rule" aria-hidden="true" />
+          </motion.div>
+        </div>
+
+        <div className="section-container">
           {/* Hairline-ruled Disciplines Index */}
           <motion.div className="studio-index-block" {...revealProps}>
             <h3 className="studio-kicker studio-kicker--spaced">Disciplines</h3>
