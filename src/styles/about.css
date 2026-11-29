@@ -809,7 +809,8 @@
 /* Right-side 5-layer Deep Parallax Cloud Stage */
 .what-i-do-cloud-stage {
   position: relative;
-  width: 100%;
+  width: calc(100% + 5vw);
+  margin-right: calc(-5vw);
   height: clamp(420px, 38vw, 520px);
   overflow: hidden;
   isolation: isolate;
@@ -1270,6 +1271,9 @@
   }
 
   .what-i-do-cloud-stage {
+    width: 100vw;
+    margin-left: calc(-50vw + 50%);
+    margin-right: 0;
     height: clamp(340px, 60vw, 430px);
   }
 
@@ -1338,6 +1342,9 @@
   }
 
   .what-i-do-cloud-stage {
+    width: 100vw;
+    margin-left: calc(-50vw + 50%);
+    margin-right: 0;
     height: clamp(290px, 80vw, 355px);
   }
 
