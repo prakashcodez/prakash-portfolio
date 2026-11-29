@@ -67,11 +67,11 @@ function LayersHighlightIcon() {
   )
 }
 
-function CalendarHighlightIcon() {
+function PlayBadgeIcon() {
   return (
     <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <rect x="3" y="4.5" width="14" height="12.5" rx="2.5" />
-      <path d="M6.5 2.5v3M13.5 2.5v3M3 8.5h14" />
+      <rect x="2.5" y="4.5" width="15" height="11" rx="3" />
+      <path d="M8.5 7.7L12.7 10L8.5 12.3Z" />
     </svg>
   )
 }
@@ -105,14 +105,14 @@ export function About() {
   const sceneX = useSpring(sceneRawX, { stiffness: 130, damping: 22, mass: 0.45 })
   const sceneY = useSpring(sceneRawY, { stiffness: 130, damping: 22, mass: 0.45 })
 
-  const bgX = useTransform(sceneX, [-1, 1], [-8, 8])
-  const bgY = useTransform(sceneY, [-1, 1], [-5, 5])
-  const midX = useTransform(sceneX, [-1, 1], [-16, 16])
-  const midY = useTransform(sceneY, [-1, 1], [-9, 9])
-  const charX = useTransform(sceneX, [-1, 1], [-22, 22])
-  const charY = useTransform(sceneY, [-1, 1], [-12, 12])
-  const fgX = useTransform(sceneX, [-1, 1], [-34, 34])
-  const fgY = useTransform(sceneY, [-1, 1], [-16, 16])
+  const bgX = useTransform(sceneX, [-1, 1], [-7, 7])
+  const bgY = useTransform(sceneY, [-1, 1], [-4, 4])
+  const midX = useTransform(sceneX, [-1, 1], [-14, 14])
+  const midY = useTransform(sceneY, [-1, 1], [-7, 7])
+  const charX = useTransform(sceneX, [-1, 1], [-19, 19])
+  const charY = useTransform(sceneY, [-1, 1], [-9, 9])
+  const fgX = useTransform(sceneX, [-1, 1], [-26, 26])
+  const fgY = useTransform(sceneY, [-1, 1], [-10, 10])
 
   useEffect(() => {
     const mq = window.matchMedia('(pointer: fine) and (hover: hover)')
@@ -264,29 +264,26 @@ export function About() {
         </div>
       )}
 
-      {/* Soft mist dissolve bridge from Hero clouds */}
-      <div className="about-cloud-bridge" aria-hidden="true" />
-
       {/* =======================================================
           ABOUT SECTION (#about)
          ======================================================= */}
       <section className="about-section" id="about" aria-labelledby="about-heading">
         <div className="about-hero-band">
-          {/* Left-only 4-layer parallax studio scene: Wall (back), Editing Desk (mid), Unfaded Astronaut (front), Leaves (fg) */}
+          {/* Left-only 4-layer parallax studio scene: Wall (back), Editing Desk (mid), Unfaded Astronaut (mid-front), Panoramic Leaves (front) */}
           <div
             ref={sceneStageRef}
             className="about-parallax-stage"
             onPointerMove={handleScenePointerMove}
             onPointerLeave={handleScenePointerLeave}
           >
-            {/* Room backdrop & desk + multi-edge #f6f8fc mist dissolve (behind enlarged astronaut) */}
+            {/* Room backdrop & desk + tight multi-edge #f6f8fc mist dissolve (behind astronaut) */}
             <div className="about-scene-backdrop" aria-hidden="true">
               <motion.img
                 src={`${ASSETS}about-scene/wall-and-lighting.webp`}
                 alt=""
                 className="about-scene-layer about-scene-bg"
                 style={pointerInteractive ? { x: bgX, y: bgY } : undefined}
-                loading="lazy"
+                loading="eager"
                 decoding="async"
               />
               <motion.img
@@ -294,13 +291,13 @@ export function About() {
                 alt=""
                 className="about-scene-layer about-scene-mid"
                 style={pointerInteractive ? { x: midX, y: midY } : undefined}
-                loading="lazy"
+                loading="eager"
                 decoding="async"
               />
               <div className="about-scene-dissolve" />
             </div>
 
-            {/* Full, enlarged, unfaded astronaut GIF as primary subject (behind front foliage) */}
+            {/* Full, enlarged, unfaded astronaut GIF shifted subtly left so waving Hi! leads the stage */}
             <motion.div
               className="about-scene-character"
               style={pointerInteractive ? { x: charX, y: charY } : undefined}
@@ -314,25 +311,28 @@ export function About() {
                   src={`${ASSETS}astronaut/astronaut-hi.gif`}
                   alt="Chibi astronaut mascot smiling and waving Hi inside an editing studio"
                   className="about-mascot-gif"
-                  loading="lazy"
+                  loading="eager"
                 />
               </picture>
             </motion.div>
 
-            {/* Enlarged panoramic foreground foliage in front of astronaut, seamlessly bottom-feathered */}
-            <motion.div
-              className="about-scene-fg-wrap"
-              aria-hidden="true"
-              style={pointerInteractive ? { x: fgX, y: fgY } : undefined}
-            >
-              <img
-                src={`${ASSETS}about-scene/foreground-leaves.webp`}
-                alt=""
-                className="about-scene-fg-panoramic"
-                loading="lazy"
-                decoding="async"
-              />
-            </motion.div>
+            {/* Stationary feathered portal keeps moving front leaves from ever cutting on borders */}
+            <div className="about-scene-fg-portal" aria-hidden="true">
+              <div className="about-scene-fg-bottom-mask">
+                <motion.div
+                  className="about-scene-fg-wrap"
+                  style={pointerInteractive ? { x: fgX, y: fgY } : undefined}
+                >
+                  <img
+                    src={`${ASSETS}about-scene/foreground-leaves.webp`}
+                    alt=""
+                    className="about-scene-fg-panoramic"
+                    loading="eager"
+                    decoding="async"
+                  />
+                </motion.div>
+              </div>
+            </div>
           </div>
 
           <motion.div className="about-story-col" {...revealProps}>
@@ -362,7 +362,19 @@ export function About() {
                   <dd className="about-highlight-value">
                     Since <MarkerHighlight>2020</MarkerHighlight>
                   </dd>
-                  <dt className="about-highlight-label">Editing &amp; Visuals</dt>
+                  <dt className="about-highlight-label">Creative Journey</dt>
+                </div>
+              </div>
+
+              <div className="about-highlight-item">
+                <span className="about-highlight-icon" aria-hidden="true">
+                  <PlayBadgeIcon />
+                </span>
+                <div className="about-highlight-text">
+                  <dd className="about-highlight-value">
+                    <MarkerHighlight>30K+</MarkerHighlight>
+                  </dd>
+                  <dt className="about-highlight-label">YouTube Subscribers</dt>
                 </div>
               </div>
 
@@ -371,18 +383,8 @@ export function About() {
                   <LayersHighlightIcon />
                 </span>
                 <div className="about-highlight-text">
-                  <dd className="about-highlight-value">After Effects</dd>
-                  <dt className="about-highlight-label">Motion Graphics</dt>
-                </div>
-              </div>
-
-              <div className="about-highlight-item">
-                <span className="about-highlight-icon" aria-hidden="true">
-                  <CalendarHighlightIcon />
-                </span>
-                <div className="about-highlight-text">
-                  <dd className="about-highlight-value">6+ Years</dd>
-                  <dt className="about-highlight-label">Creative Editing</dt>
+                  <dd className="about-highlight-value">Motion &amp; Visuals</dd>
+                  <dt className="about-highlight-label">Creative Focus</dt>
                 </div>
               </div>
             </dl>

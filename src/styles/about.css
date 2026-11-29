@@ -64,20 +64,6 @@
   will-change: transform;
 }
 
-/* Soft cloud mist dissolve bridge at the top boundary */
-.about-cloud-bridge {
-  position: relative;
-  z-index: 2;
-  height: 44px;
-  background: linear-gradient(
-    to bottom,
-    var(--canvas-light-bg) 0%,
-    rgba(246, 248, 252, 0.56) 65%,
-    transparent 100%
-  );
-  pointer-events: none;
-}
-
 .section-container {
   position: relative;
   z-index: 2;
@@ -96,12 +82,13 @@
    ========================================================== */
 .about-section {
   position: relative;
-  padding: 20px 0 84px;
+  padding: 0 0 84px;
 }
 
 .about-hero-band {
   position: relative;
   z-index: 2;
+  margin-top: -54px;
   display: grid;
   grid-template-columns: minmax(430px, 48.5vw) minmax(0, 1fr);
   align-items: center;
@@ -109,16 +96,16 @@
   margin-bottom: 76px;
 }
 
-/* Left-side-only room scene stage: clipped cleanly on left, zero leakage behind right copy */
+/* Left-side-only room scene stage: oversized seamless top/bottom/right fades, clipped cleanly */
 .about-parallax-stage {
   position: relative;
   width: 100%;
-  height: clamp(510px, 41vw, 610px);
+  height: clamp(550px, 44vw, 650px);
   overflow: hidden;
   isolation: isolate;
 }
 
-/* Studio room backdrop container (wall + desk behind the primary astronaut) */
+/* Studio room backdrop container (wall + desk behind the astronaut) */
 .about-scene-backdrop {
   position: absolute;
   inset: 0;
@@ -126,7 +113,7 @@
   pointer-events: none;
 }
 
-/* Seamless cross-browser #f6f8fc mist dissolve along top, right & bottom outer bounds (zero mask-composite lines) */
+/* Tight smooth edge melts (merges top into Hero clouds & bottom/right cleanly without washing out leaves/desk) */
 .about-scene-dissolve {
   position: absolute;
   inset: 0;
@@ -136,28 +123,25 @@
     linear-gradient(
       to bottom,
       var(--canvas-light-bg) 0%,
-      rgba(246, 248, 252, 0.94) 5%,
-      rgba(246, 248, 252, 0.65) 14%,
-      rgba(246, 248, 252, 0.22) 26%,
-      rgba(246, 248, 252, 0) 40%
+      rgba(246, 248, 252, 0.88) 3%,
+      rgba(246, 248, 252, 0.4) 9%,
+      rgba(246, 248, 252, 0) 16%
     ),
     linear-gradient(
       to left,
       var(--canvas-light-bg) 0%,
-      var(--canvas-light-bg) 6%,
-      rgba(246, 248, 252, 0.92) 16%,
-      rgba(246, 248, 252, 0.6) 29%,
-      rgba(246, 248, 252, 0.18) 43%,
-      rgba(246, 248, 252, 0) 56%
+      var(--canvas-light-bg) 4%,
+      rgba(246, 248, 252, 0.88) 12%,
+      rgba(246, 248, 252, 0.44) 24%,
+      rgba(246, 248, 252, 0) 38%
     ),
     linear-gradient(
       to top,
       var(--canvas-light-bg) 0%,
-      var(--canvas-light-bg) 7%,
-      rgba(246, 248, 252, 0.94) 16%,
-      rgba(246, 248, 252, 0.62) 28%,
-      rgba(246, 248, 252, 0.18) 41%,
-      rgba(246, 248, 252, 0) 53%
+      var(--canvas-light-bg) 4.5%,
+      rgba(246, 248, 252, 0.88) 10.5%,
+      rgba(246, 248, 252, 0.35) 17%,
+      rgba(246, 248, 252, 0) 24%
     );
 }
 
@@ -180,22 +164,22 @@
 }
 
 .about-scene-mid {
-  left: -3%;
-  bottom: 5%;
+  left: -4%;
+  bottom: 5.5%;
   z-index: 2;
-  width: 86%;
-  max-width: 590px;
+  width: 84%;
+  max-width: 580px;
   height: auto;
   filter: drop-shadow(0 18px 28px rgba(34, 24, 72, 0.15));
 }
 
-/* Main focal subject: enlarged, crisp, 100% unfaded astronaut GIF behind foreground leaves */
+/* Enlarged, unfaded astronaut shifted slightly left so waving Hi! leads cleanly */
 .about-scene-character {
   position: absolute;
   z-index: 4;
-  right: 4%;
-  bottom: 7.5%;
-  width: clamp(355px, 31vw, 445px);
+  right: 11%;
+  bottom: 7%;
+  width: clamp(395px, 34vw, 495px);
   pointer-events: none;
   will-change: transform;
 }
@@ -212,29 +196,55 @@
   filter: drop-shadow(0 18px 28px rgba(34, 28, 86, 0.24));
 }
 
-/* Panoramic foreground foliage at front (z-index 5) with clean dual-single-axis feathering to zero bottom line */
-.about-scene-fg-wrap {
+/* Stationary feathered viewport portal: moves leaves safely inside without ever cutting edges on parallax */
+.about-scene-fg-portal {
   position: absolute;
+  inset: 0;
   z-index: 5;
-  left: -5%;
-  right: -2%;
-  bottom: 0;
   pointer-events: none;
-  will-change: transform;
   -webkit-mask-image: linear-gradient(
     to right,
     #000 0%,
     #000 72%,
-    rgba(0, 0, 0, 0.5) 88%,
-    transparent 100%
+    rgba(0, 0, 0, 0.52) 86%,
+    transparent 96%
   );
   mask-image: linear-gradient(
     to right,
     #000 0%,
     #000 72%,
-    rgba(0, 0, 0, 0.5) 88%,
-    transparent 100%
+    rgba(0, 0, 0, 0.52) 86%,
+    transparent 96%
   );
+}
+
+.about-scene-fg-bottom-mask {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(
+    to top,
+    transparent 0%,
+    transparent 2.5%,
+    rgba(0, 0, 0, 0.68) 9%,
+    #000 18%
+  );
+  mask-image: linear-gradient(
+    to top,
+    transparent 0%,
+    transparent 2.5%,
+    rgba(0, 0, 0, 0.68) 9%,
+    #000 18%
+  );
+}
+
+.about-scene-fg-wrap {
+  position: absolute;
+  left: -44px;
+  right: -44px;
+  bottom: -14px;
+  pointer-events: none;
+  will-change: transform;
 }
 
 .about-scene-fg-panoramic {
@@ -243,22 +253,6 @@
   height: auto;
   user-select: none;
   -webkit-user-drag: none;
-  -webkit-mask-image: linear-gradient(
-    to top,
-    transparent 0%,
-    transparent 6%,
-    rgba(0, 0, 0, 0.48) 17%,
-    rgba(0, 0, 0, 0.88) 30%,
-    #000 44%
-  );
-  mask-image: linear-gradient(
-    to top,
-    transparent 0%,
-    transparent 6%,
-    rgba(0, 0, 0, 0.48) 17%,
-    rgba(0, 0, 0, 0.88) 30%,
-    #000 44%
-  );
 }
 
 /* ==========================================================
@@ -267,6 +261,7 @@
 .about-story-col {
   width: 100%;
   max-width: 610px;
+  padding-top: 72px;
   padding-right: clamp(20px, 5vw, 72px);
 }
 
@@ -708,8 +703,9 @@
    ========================================================== */
 @media (max-width: 960px) {
   .about-hero-band {
+    margin-top: -22px;
     grid-template-columns: 1fr;
-    gap: 28px;
+    gap: 24px;
     margin-bottom: 60px;
   }
 
@@ -722,56 +718,64 @@
       linear-gradient(
         to bottom,
         var(--canvas-light-bg) 0%,
-        rgba(246, 248, 252, 0.92) 4%,
-        rgba(246, 248, 252, 0.52) 14%,
-        rgba(246, 248, 252, 0) 32%
+        rgba(246, 248, 252, 0.85) 3.5%,
+        rgba(246, 248, 252, 0) 18%
       ),
       linear-gradient(
         to left,
         var(--canvas-light-bg) 0%,
-        rgba(246, 248, 252, 0.65) 8%,
-        rgba(246, 248, 252, 0) 24%
+        rgba(246, 248, 252, 0.65) 6%,
+        rgba(246, 248, 252, 0) 20%
       ),
       linear-gradient(
         to right,
         var(--canvas-light-bg) 0%,
-        rgba(246, 248, 252, 0.65) 8%,
-        rgba(246, 248, 252, 0) 24%
+        rgba(246, 248, 252, 0.65) 6%,
+        rgba(246, 248, 252, 0) 20%
       ),
       linear-gradient(
         to top,
         var(--canvas-light-bg) 0%,
-        var(--canvas-light-bg) 7%,
-        rgba(246, 248, 252, 0.9) 18%,
-        rgba(246, 248, 252, 0.45) 32%,
-        rgba(246, 248, 252, 0) 48%
+        var(--canvas-light-bg) 4.5%,
+        rgba(246, 248, 252, 0.86) 11%,
+        rgba(246, 248, 252, 0) 24%
       );
   }
 
   .about-scene-mid {
     width: 78%;
-    left: -2%;
+    left: -3%;
     bottom: 6%;
   }
 
   .about-scene-character {
-    right: 6%;
+    right: 9%;
     bottom: 7%;
-    width: clamp(275px, 46vw, 355px);
+    width: clamp(290px, 49vw, 375px);
   }
 
-  .about-scene-fg-wrap {
-    left: -4%;
-    right: -4%;
-    bottom: 0;
-    -webkit-mask-image: none;
-    mask-image: none;
+  .about-scene-fg-portal {
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent 0%,
+      #000 6%,
+      #000 94%,
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      to right,
+      transparent 0%,
+      #000 6%,
+      #000 94%,
+      transparent 100%
+    );
   }
 
   .about-story-col {
     width: min(90vw, 1160px);
     max-width: none;
     margin: 0 auto;
+    padding-top: 0;
     padding-right: 0;
   }
 
@@ -799,23 +803,27 @@
   }
 
   .about-section {
-    padding: 8px 0 56px;
+    padding: 0 0 56px;
+  }
+
+  .about-hero-band {
+    margin-top: -16px;
   }
 
   .about-parallax-stage {
-    height: clamp(310px, 82vw, 380px);
+    height: clamp(320px, 84vw, 390px);
   }
 
   .about-scene-character {
-    right: 3%;
-    bottom: 8%;
-    width: clamp(230px, 56vw, 290px);
+    right: 7%;
+    bottom: 7.5%;
+    width: clamp(245px, 60vw, 305px);
   }
 
   .about-scene-fg-wrap {
-    left: -6%;
-    right: -6%;
-    bottom: 0;
+    left: -28px;
+    right: -28px;
+    bottom: -10px;
   }
 
   .about-headline {
