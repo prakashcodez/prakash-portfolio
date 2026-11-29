@@ -1,12 +1,18 @@
 export type WorkCategory = 'reels' | 'talking-head' | 'motion-graphics'
 
-export type CloudflareProvider = 'stream' | 'r2' | 'external' | 'pending'
+export type CloudflareProvider = 'youtube' | 'stream' | 'r2' | 'external' | 'pending'
+
+export type VideoOrientation = 'landscape' | 'portrait'
 
 export type WorkCardAccent = 'violet' | 'cyan' | 'lavender'
 
 export interface CloudflareMediaSource {
-  /** Playback backend managed locally or via the future Admin Control */
+  /** Playback backend managed locally, via YouTube links, or via future Admin Control */
   provider: CloudflareProvider
+  /** Any YouTube link (watch?v=..., youtu.be/..., or youtube.com/shorts/...) */
+  youtubeUrl?: string
+  /** Optional explicit player orientation when embedded/expanded */
+  orientation?: VideoOrientation
   /** Cloudflare Stream video UID (32-char hex ID) */
   streamUid?: string
   /** Optional override for Cloudflare Stream customer subdomain (e.g. customer-xyz.cloudflarestream.com) */
@@ -15,7 +21,7 @@ export interface CloudflareMediaSource {
   r2Key?: string
   /** Direct HTTPS MP4/WebM/HLS URL when already resolved by Admin API or CDN */
   directUrl?: string
-  /** Local optimized WebP poster or remote Cloudflare thumbnail URL */
+  /** Local optimized WebP poster (16:9 card thumbnail) or remote thumbnail URL */
   posterUrl: string
 }
 
@@ -27,7 +33,8 @@ export interface EditingWorkItem {
   categoryLabel: string
   accent: WorkCardAccent
   durationSeconds: number
-  aspectRatio: '16:9'
+  /** Fullscreen/inline playback aspect ratio ('16:9' landscape or '9:16' portrait/Shorts) */
+  aspectRatio: '16:9' | '9:16'
   software: string[]
   summary: string
   deliverables: string[]

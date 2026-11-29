@@ -29,7 +29,7 @@ export const DEFAULT_SELECTED_WORK: readonly EditingWorkItem[] = [
     categoryLabel: 'Reels',
     accent: 'violet',
     durationSeconds: 58,
-    aspectRatio: '16:9',
+    aspectRatio: '9:16',
     software: ['After Effects', 'Premiere Pro', 'Blender'],
     summary:
       'High-energy vertical & widescreen reel cut built around beat-synced pacing, kinetic callouts, and layered depth transitions.',
@@ -40,12 +40,12 @@ export const DEFAULT_SELECTED_WORK: readonly EditingWorkItem[] = [
     updatedAt: '2026-11-29',
     media: {
       provider: 'pending',
-      // Example once uploaded to Cloudflare Stream or R2:
-      // provider: 'stream',
-      // streamUid: 'your-32-char-stream-uid',
-      // OR for Cloudflare R2:
-      // provider: 'r2',
-      // r2Key: 'reels/dynamic-transition-reel.mp4',
+      orientation: 'portrait',
+      // YouTube Shorts / Portrait example once links are provided:
+      // provider: 'youtube',
+      // youtubeUrl: 'https://www.youtube.com/shorts/YOUR_VIDEO_ID',
+      // OR Cloudflare Stream / R2:
+      // provider: 'stream', streamUid: 'your-32-char-stream-uid',
       posterUrl: `${ASSETS}projects/motion-showreel-poster.webp`,
     },
   },
@@ -79,7 +79,7 @@ export const DEFAULT_SELECTED_WORK: readonly EditingWorkItem[] = [
     categoryLabel: 'Talking-head',
     accent: 'lavender',
     durationSeconds: 37,
-    aspectRatio: '16:9',
+    aspectRatio: '9:16',
     software: ['Premiere Pro', 'After Effects', 'Audition'],
     summary:
       'Retention-focused YouTube and short-form talking-head storytelling featuring clean B-roll callouts, animated captions, and crisp voice cleanup.',
@@ -90,6 +90,7 @@ export const DEFAULT_SELECTED_WORK: readonly EditingWorkItem[] = [
     updatedAt: '2026-11-29',
     media: {
       provider: 'pending',
+      orientation: 'portrait',
       posterUrl: `${ASSETS}projects/talking-head-poster.webp`,
     },
   },

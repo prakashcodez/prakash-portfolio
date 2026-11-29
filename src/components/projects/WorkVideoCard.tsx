@@ -85,13 +85,18 @@ export function WorkVideoCard({
   const [duration, setDuration] = useState(item.durationSeconds)
   const [previewProgress, setPreviewProgress] = useState(0)
 
-  const playback = useMemo(() => resolveCloudflarePlayback(item.media), [item.media])
+  const playback = useMemo(
+    () => resolveCloudflarePlayback(item.media, item.aspectRatio),
+    [item.media, item.aspectRatio],
+  )
   const isCardActive = activeId === item.id
-  const isInlineStreamActive = isCardActive && playback.kind === 'stream-iframe'
+  const isInlineIframeActive =
+    isCardActive && (playback.kind === 'youtube-iframe' || playback.kind === 'stream-iframe')
   const isInlineVideoActive = isCardActive && playback.kind === 'html5-video'
   const isPendingPlaying = isCardActive && playback.kind === 'pending' && isPlaying
+  const isPortrait = playback.orientation === 'portrait'
 
-  // Pause HTML5 video smoothly if another card starts playing
+  // Pause video cleanly when another card becomes active
   useEffect(() => {
     if (!isCardActive) {
       if (videoRef.current && !videoRef.current.paused) {
@@ -101,7 +106,7 @@ export function WorkVideoCard({
     }
   }, [isCardActive])
 
-  // Simulated smooth inline scrubber preview when Cloudflare video hasn't been uploaded yet
+  // Simulated inline scrubber preview until a YouTube/Cloudflare video link is supplied
   useEffect(() => {
     if (!isPendingPlaying) return
     const total = Math.max(1, duration || item.durationSeconds)
@@ -142,9 +147,9 @@ export function WorkVideoCard({
       return
     }
 
-    if (playback.kind === 'stream-iframe') {
-      onActivateInline(isInlineStreamActive ? null : item.id)
-      setIsPlaying(!isInlineStreamActive)
+    if (playback.kind === 'youtube-iframe' || playback.kind === 'stream-iframe') {
+      onActivateInline(isInlineIframeActive ? null : item.id)
+      setIsPlaying(!isInlineIframeActive)
       return
     }
 
@@ -184,7 +189,7 @@ export function WorkVideoCard({
   }
 
   const showCenterPlay =
-    !isInlineStreamActive && !(isInlineVideoActive && isPlaying) && !isPendingPlaying
+    !isInlineIframeActive && !(isInlineVideoActive && isPlaying) && !isPendingPlaying
 
   return (
     <motion.article
@@ -195,15 +200,18 @@ export function WorkVideoCard({
       transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
       className={`work-card work-card--${item.accent}`}
     >
-      <div className="work-card-media">
-        {isInlineStreamActive && playback.embedUrl ? (
-          <iframe
-            src={playback.embedUrl}
-            title={item.title}
-            className="work-card-iframe"
-            allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture"
-            allowFullScreen
-          />
+      <div className={`work-card-media${isInlineIframeActive && isPortrait ? ' is-portrait-backdrop' : ''}`}>
+        {isInlineIframeActive && playback.embedUrl ? (
+          <div className={isPortrait ? 'work-card-portrait-stage' : 'work-card-landscape-stage'}>
+            <iframe
+              src={playback.embedUrl}
+              title={item.title}
+              className="work-card-iframe"
+              allow="accelerometer; gyroscope; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerPolicy="strict-origin-when-cross-origin"
+              allowFullScreen
+            />
+          </div>
         ) : isInlineVideoActive && playback.src ? (
           <video
             ref={videoRef}
@@ -212,7 +220,7 @@ export function WorkVideoCard({
             muted={isMuted}
             playsInline
             preload="metadata"
-            className="work-card-video"
+            className={`work-card-video${isPortrait ? ' is-portrait-video' : ''}`}
             onLoadedMetadata={(e) => {
               const d = e.currentTarget.duration
               if (Number.isFinite(d) && d > 0) setDuration(d)
@@ -232,10 +240,46 @@ export function WorkVideoCard({
           />
         )}
 
+        {isInlineIframeActive && (
+          <div className="work-iframe-actions">
+            {playback.watchUrl && (
+              <a
+                href={playback.watchUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="work-iframe-action-btn"
+                title="Open in YouTube"
+              >
+                <span>YouTube</span>
+                <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M4 10 10 4M5.2 4H10v4.8" />
+                </svg>
+              </a>
+            )}
+            <button
+              type="button"
+              className="work-iframe-action-btn"
+              aria-label={`Open ${item.title} fullscreen view`}
+              onClick={() => {
+                onActivateInline(null)
+                onOpenTheater(item)
+              }}
+            >
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M2.5 6V3.2A.7.7 0 0 1 3.2 2.5H6M10 2.5h2.8a.7.7 0 0 1 .7.7V6M13.5 10v2.8a.7.7 0 0 1-.7.7H10M6 13.5H3.2a.7.7 0 0 1-.7-.7V10" />
+              </svg>
+            </button>
+          </div>
+        )}
+
         {isPendingPlaying && (
           <div className="work-inline-ready-pill" aria-live="polite">
             <span className="work-inline-ready-dot" aria-hidden="true" />
-            <span>Inline ready · awaiting Cloudflare upload</span>
+            <span>
+              {isPortrait
+                ? 'Portrait (9:16) ready · add YouTube link'
+                : 'Inline ready · add YouTube link'}
+            </span>
           </div>
         )}
 
@@ -255,7 +299,7 @@ export function WorkVideoCard({
           </button>
         )}
 
-        {!isInlineStreamActive && (
+        {!isInlineIframeActive && (
           <div className="work-controls-bar">
             <button
               type="button"
@@ -332,6 +376,22 @@ export function WorkVideoCard({
         </span>
 
         <h3 className="work-card-title">{item.title}</h3>
+
+        {playback.watchUrl && (
+          <a
+            href={playback.watchUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="work-card-yt-link"
+            aria-label={`Watch ${item.title} on YouTube`}
+            title="Watch on YouTube"
+          >
+            <svg viewBox="0 0 20 14" fill="none" aria-hidden="true">
+              <rect width="20" height="14" rx="4" fill="#FF0033" />
+              <path d="M8.1 4.2 13.2 7l-5.1 2.8V4.2Z" fill="#fff" />
+            </svg>
+          </a>
+        )}
 
         <button
           type="button"

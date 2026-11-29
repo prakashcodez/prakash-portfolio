@@ -1,4 +1,8 @@
 :root {
+  color-scheme: light;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(59, 130, 246, 0.36) #eef3fb;
+
   /* Typography */
   --font-ui: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
 
@@ -153,4 +157,28 @@
   --z-front-clouds: 13;
   --z-ui: 15;
   --z-nav: 60;
+}
+
+/* Light sky/porcelain custom scrollbar matching the site theme */
+html::-webkit-scrollbar,
+.work-modal-shell::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+html::-webkit-scrollbar-track,
+.work-modal-shell::-webkit-scrollbar-track {
+  background: #edf3fb;
+}
+
+html::-webkit-scrollbar-thumb,
+.work-modal-shell::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  border: 2px solid #edf3fb;
+  background: linear-gradient(180deg, rgba(96, 165, 250, 0.72), rgba(59, 130, 246, 0.72));
+}
+
+html::-webkit-scrollbar-thumb:hover,
+.work-modal-shell::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, rgba(59, 130, 246, 0.9), rgba(37, 99, 235, 0.9));
 }
