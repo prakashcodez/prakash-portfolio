@@ -9,35 +9,9 @@ import {
 } from 'motion/react'
 import { MarkerHighlight } from './MarkerHighlight'
 import { TextRepel } from './TextRepel'
+import { WhatIDoSection } from './WhatIDoSection'
 
 const ASSETS = `${import.meta.env.BASE_URL}assets/`
-
-const DISCIPLINES = [
-  {
-    number: '01',
-    title: 'Video Editing',
-    description:
-      'Pacing, rhythmic cuts, and sound-timed edits turning raw footage into engaging visuals.',
-  },
-  {
-    number: '02',
-    title: 'Motion Graphics',
-    description:
-      'Kinetic typography, title treatments, and expressive motion design in After Effects.',
-  },
-  {
-    number: '03',
-    title: 'Visual Storytelling',
-    description:
-      'Thoughtful shot flow, timing, and atmospheric mood built around narrative and rhythm.',
-  },
-  {
-    number: '04',
-    title: 'Compositing & Look Dev',
-    description:
-      'Multi-layer compositing, color finishing, lighting integration, and 3D visual craft.',
-  },
-] as const
 
 const TOOLS = [
   { name: 'After Effects', role: 'Motion graphics & compositing' },
@@ -104,6 +78,8 @@ export function About() {
   const charY = useTransform(sceneY, [-1, 1], [-9, 9])
   const fgX = useTransform(sceneX, [-1, 1], [-26, 26])
   const fgY = useTransform(sceneY, [-1, 1], [-10, 10])
+  const vineX = useTransform(sceneX, [-1, 1], [-32, 32])
+  const vineY = useTransform(sceneY, [-1, 1], [-12, 12])
 
   useEffect(() => {
     const mq = window.matchMedia('(pointer: fine) and (hover: hover)')
@@ -326,6 +302,22 @@ export function About() {
             </div>
 
             <div className="about-scene-edge-seal" aria-hidden="true" />
+
+            {/* Organic trailing vine border frames the bottom boundary naturally above the canvas */}
+            <div className="about-scene-vine-portal" aria-hidden="true">
+              <motion.div
+                className="about-scene-vine-wrap"
+                style={pointerInteractive ? { x: vineX, y: vineY } : undefined}
+              >
+                <img
+                  src={`${ASSETS}about-scene/vine-border.webp`}
+                  alt=""
+                  className="about-scene-vine"
+                  loading="eager"
+                  decoding="async"
+                />
+              </motion.div>
+            </div>
           </div>
 
           <motion.div className="about-story-col" {...revealProps}>
@@ -403,21 +395,9 @@ export function About() {
           </motion.div>
         </div>
 
-        <div className="section-container">
-          {/* Hairline-ruled Disciplines Index */}
-          <motion.div className="studio-index-block" {...revealProps}>
-            <h3 className="studio-kicker studio-kicker--spaced">Disciplines</h3>
-            <ol className="disciplines-index">
-              {DISCIPLINES.map((item) => (
-                <li key={item.number} className="discipline-row">
-                  <span className="discipline-index-num">{item.number}</span>
-                  <h4 className="discipline-index-title">{item.title}</h4>
-                  <p className="discipline-index-desc">{item.description}</p>
-                </li>
-              ))}
-            </ol>
-          </motion.div>
+        <WhatIDoSection pointerInteractive={pointerInteractive} />
 
+        <div className="section-container">
           {/* 2-Column Typographic Tools Index */}
           <motion.div className="studio-tools-block" {...revealProps}>
             <h3 className="studio-kicker studio-kicker--spaced">Tools</h3>
