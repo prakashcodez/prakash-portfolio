@@ -9,14 +9,12 @@
   --sun-warm: #fff3d6;
   --sun-peach: #ffd2b4;
 
-  /* Multi-color studio discipline accents */
-  --studio-ruby: #e11d48;
-  --studio-ruby-bright: #ff4d6d;
-  --studio-amber: #d97706;
-  --studio-amber-bright: #ffb703;
-  --studio-teal: #0d9488;
-  --studio-teal-bright: #14b8a6;
-  --studio-indigo: #3b5bdb;
+  /* Unified daylight studio accent & hairlines */
+  --studio-cobalt: #2563eb;
+  --studio-cobalt-deep: #1d4ed8;
+  --studio-cobalt-soft: rgba(37, 99, 235, 0.08);
+  --studio-hairline: rgba(20, 32, 60, 0.08);
+  --studio-hairline-strong: rgba(20, 32, 60, 0.14);
 
   /* Ink & brand accents */
   --ink-primary: #272b5c;
@@ -33,7 +31,7 @@
   --canvas-light-hover: rgba(255, 255, 255, 0.94);
   --canvas-light-border: rgba(20, 32, 60, 0.08);
   --ink-studio: #141c33;
-  --ink-studio-body: #3e4a66;
+  --ink-studio-body: #3a4663;
   --ink-studio-muted: #64728e;
 
   /* Hero glassmorphism navbar (sky mode) */
@@ -70,7 +68,7 @@
     158deg,
     rgba(255, 255, 255, 0.94) 0%,
     rgba(244, 248, 255, 0.88) 54%,
-    rgba(255, 244, 248, 0.9) 100%
+    rgba(242, 238, 255, 0.9) 100%
   );
   --pearl-border: rgba(255, 255, 255, 0.95);
   --pearl-shadow:
@@ -78,41 +76,41 @@
     inset 0 -2px 6px rgba(180, 194, 232, 0.22),
     0 10px 26px rgba(42, 62, 118, 0.18);
 
-  /* Primary Hero CTA — Luminous Cinema Ruby-Coral Prism Glass (non-generic) */
+  /* Primary Hero CTA — Serene Sky-Azure to Periwinkle Refractive Glass (heroref.png) */
   --cta-primary-bg: linear-gradient(
-    115deg,
-    rgba(255, 72, 108, 0.95) 0%,
-    rgba(235, 36, 79, 0.94) 52%,
-    rgba(249, 115, 22, 0.95) 100%
+    108deg,
+    rgba(38, 206, 255, 0.92) 0%,
+    rgba(68, 138, 255, 0.92) 52%,
+    rgba(124, 98, 255, 0.94) 100%
   );
   --cta-primary-shadow:
-    inset 0 1.5px 2px rgba(255, 255, 255, 0.72),
-    inset 0 -2px 6px rgba(159, 18, 57, 0.28),
-    0 12px 28px rgba(225, 29, 72, 0.3);
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.78),
+    inset 0 -2px 6px rgba(58, 72, 184, 0.24),
+    0 12px 28px rgba(48, 118, 232, 0.34);
 
   /* Secondary Hero CTA — Quartz Crystal Frosted Glass */
   --cta-secondary-bg: linear-gradient(
     145deg,
     rgba(255, 255, 255, 0.9) 0%,
     rgba(240, 249, 255, 0.82) 55%,
-    rgba(255, 248, 240, 0.84) 100%
+    rgba(244, 236, 255, 0.84) 100%
   );
   --cta-secondary-shadow:
     inset 0 2px 4px rgba(255, 255, 255, 0.98),
-    inset 0 -2px 6px rgba(56, 189, 248, 0.14),
+    inset 0 -2px 6px rgba(124, 152, 248, 0.14),
     0 10px 26px rgba(32, 68, 130, 0.18);
 
-  /* Multi-hue frosted glass tile */
+  /* Ice-azure & periwinkle frosted glass tile */
   --glass-tile-bg: linear-gradient(
     145deg,
-    rgba(255, 255, 255, 0.74) 0%,
-    rgba(220, 252, 248, 0.48) 55%,
-    rgba(224, 242, 254, 0.62) 100%
+    rgba(255, 255, 255, 0.72) 0%,
+    rgba(226, 242, 255, 0.52) 55%,
+    rgba(235, 228, 255, 0.62) 100%
   );
   --glass-tile-shadow:
     inset 0 1.5px 3px rgba(255, 255, 255, 0.92),
-    inset 0 -2px 8px rgba(13, 148, 136, 0.2),
-    0 14px 28px rgba(14, 116, 144, 0.22);
+    inset 0 -2px 8px rgba(96, 126, 240, 0.18),
+    0 14px 28px rgba(64, 98, 204, 0.2);
 
   /* Radii & blur */
   --radius-pill: 999px;

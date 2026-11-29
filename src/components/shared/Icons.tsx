@@ -21,8 +21,8 @@ export function BrandP({ className }: { className?: string }) {
           <stop offset="100%" stopColor="#948dff" />
         </linearGradient>
         <linearGradient id="brand-p-dot" x1="8" y1="18" x2="20" y2="25" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#ff4d6d" />
-          <stop offset="100%" stopColor="#ff94aa" />
+          <stop offset="0%" stopColor="#ff6b8b" />
+          <stop offset="100%" stopColor="#ffa4ba" />
         </linearGradient>
         <filter id="brand-p-glow" x="-30%" y="-30%" width="160%" height="160%">
           <feDropShadow dx="0" dy="2" stdDeviation="2.2" floodColor="#23549e" floodOpacity="0.28" />
@@ -72,7 +72,7 @@ export function MailOutline({ className }: { className?: string }) {
   )
 }
 
-/** Warm four-point star sparkle for Content Creator badge */
+/** Subtle four-point star icon for Content Creator tag */
 export function CreatorSparkIcon({ className }: { className?: string }) {
   return (
     <svg className={className} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -81,19 +81,46 @@ export function CreatorSparkIcon({ className }: { className?: string }) {
   )
 }
 
-/** Multi-color kinetic burst dashes beside Video Editor capsule */
+/** Soft pearlescent kinetic burst dashes beside Video Editor tag */
 export function SparkleBurst({ className }: { className?: string }) {
   return (
     <svg className={className} viewBox="0 0 36 46" fill="none" aria-hidden="true">
-      <line x1="6" y1="15" x2="21" y2="5" stroke="#ff5c77" strokeWidth="4.2" strokeLinecap="round" />
-      <line x1="8" y1="23.5" x2="29" y2="23.5" stroke="#ffb703" strokeWidth="4.2" strokeLinecap="round" />
-      <line x1="6" y1="32" x2="21" y2="42" stroke="#14b8a6" strokeWidth="4.2" strokeLinecap="round" />
+      <line
+        x1="6"
+        y1="15"
+        x2="21"
+        y2="5"
+        stroke="#ffffff"
+        strokeOpacity="0.82"
+        strokeWidth="2.8"
+        strokeLinecap="round"
+      />
+      <line
+        x1="8"
+        y1="23.5"
+        x2="29"
+        y2="23.5"
+        stroke="#c6c2ff"
+        strokeOpacity="0.82"
+        strokeWidth="2.8"
+        strokeLinecap="round"
+      />
+      <line
+        x1="6"
+        y1="32"
+        x2="21"
+        y2="42"
+        stroke="#9ddcff"
+        strokeOpacity="0.82"
+        strokeWidth="2.8"
+        strokeLinecap="round"
+      />
     </svg>
   )
 }
 
 /**
- * 3D beveled Cinema Ruby & Slate Clapperboard.
+ * 3D beveled Periwinkle-Indigo & Slate Clapperboard matching heroref.png.
  * Expanded viewBox (180x180) and generous filter region ensure zero edge/shadow clipping.
  */
 export function ClapperboardIcon({ className }: { className?: string }) {
@@ -101,17 +128,17 @@ export function ClapperboardIcon({ className }: { className?: string }) {
     <svg className={className} viewBox="0 0 180 180" fill="none" aria-hidden="true">
       <defs>
         <linearGradient id="clap-body" x1="16" y1="42" x2="108" y2="108" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#ff4d6d" />
-          <stop offset="50%" stopColor="#f43f5e" />
-          <stop offset="100%" stopColor="#c81e4a" />
+          <stop offset="0%" stopColor="#8a90ff" />
+          <stop offset="50%" stopColor="#696fe6" />
+          <stop offset="100%" stopColor="#5256c8" />
         </linearGradient>
         <linearGradient id="clap-top-rim" x1="16" y1="42" x2="108" y2="60" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#ffe5ec" stopOpacity="0.9" />
+          <stop offset="0%" stopColor="#eef0ff" stopOpacity="0.9" />
           <stop offset="100%" stopColor="#ffffff" stopOpacity="0.35" />
         </linearGradient>
         <linearGradient id="clap-hinge" x1="10" y1="34" x2="36" y2="56" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#353d63" />
-          <stop offset="100%" stopColor="#1e2340" />
+          <stop offset="0%" stopColor="#252a5c" />
+          <stop offset="100%" stopColor="#1d214a" />
         </linearGradient>
         <clipPath id="clap-stick-top">
           <rect x="14" y="19" width="88" height="17" rx="5.5" />
@@ -120,7 +147,7 @@ export function ClapperboardIcon({ className }: { className?: string }) {
           <rect x="18" y="38" width="88" height="15" rx="4" />
         </clipPath>
         <filter id="clap-shadow" x="-45%" y="-45%" width="190%" height="190%">
-          <feDropShadow dx="0" dy="8" stdDeviation="6.5" floodColor="#991b3a" floodOpacity="0.32" />
+          <feDropShadow dx="0" dy="8" stdDeviation="6.5" floodColor="#363ea0" floodOpacity="0.28" />
         </filter>
       </defs>
 
@@ -138,10 +165,10 @@ export function ClapperboardIcon({ className }: { className?: string }) {
           />
           <g clipPath="url(#clap-stick-bottom)">
             <rect x="16" y="36" width="94" height="18" fill="#ffffff" />
-            <path d="M18 54L30 36H42L30 54H18Z" fill="#293052" />
-            <path d="M42 54L54 36H66L54 54H42Z" fill="#ff4d6d" />
-            <path d="M66 54L78 36H90L78 54H66Z" fill="#293052" />
-            <path d="M90 54L102 36H114L102 54H90Z" fill="#ff4d6d" />
+            <path d="M18 54L30 36H42L30 54H18Z" fill="#2a3166" />
+            <path d="M42 54L54 36H66L54 54H42Z" fill="#2a3166" />
+            <path d="M66 54L78 36H90L78 54H66Z" fill="#2a3166" />
+            <path d="M90 54L102 36H114L102 54H90Z" fill="#2a3166" />
           </g>
           <path
             d="M52.5 64.5C50.6 63.4 48.2 64.8 48.2 67V85.5C48.2 87.7 50.6 89.1 52.5 88L68.8 78.7C70.7 77.6 70.7 74.9 68.8 73.8L52.5 64.5Z"
@@ -152,10 +179,10 @@ export function ClapperboardIcon({ className }: { className?: string }) {
         <g transform="rotate(-26 22 42)">
           <g clipPath="url(#clap-stick-top)">
             <rect x="12" y="18" width="92" height="20" fill="#ffffff" />
-            <path d="M18 38L30 18H42L30 38H18Z" fill="#293052" />
-            <path d="M42 38L54 18H66L54 38H42Z" fill="#ff4d6d" />
-            <path d="M66 38L78 18H90L78 38H66Z" fill="#293052" />
-            <path d="M90 38L102 18H114L102 38H90Z" fill="#ff6b85" />
+            <path d="M18 38L30 18H42L30 38H18Z" fill="#2a3166" />
+            <path d="M42 38L54 18H66L54 38H42Z" fill="#2a3166" />
+            <path d="M66 38L78 18H90L78 38H66Z" fill="#2a3166" />
+            <path d="M90 38L102 18H114L102 38H90Z" fill="#2a3166" />
           </g>
           <rect x="14.5" y="19.5" width="87" height="16" rx="5" stroke="#ffffff" strokeOpacity="0.6" strokeWidth="1.4" />
         </g>
@@ -174,19 +201,19 @@ export function ClapperboardIcon({ className }: { className?: string }) {
   )
 }
 
-/** Emerald-Teal inner film strip inside the translucent glass tile */
+/** Ice-azure & periwinkle inner film strip inside the translucent glass tile */
 export function FilmStripInner({ className }: { className?: string }) {
   return (
     <svg className={className} viewBox="0 0 84 84" fill="none" aria-hidden="true">
       <defs>
         <linearGradient id="film-frame-grad" x1="10" y1="10" x2="72" y2="72" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#06b6d4" />
-          <stop offset="52%" stopColor="#10b981" />
-          <stop offset="100%" stopColor="#0ea5e9" />
+          <stop offset="0%" stopColor="#72b6ff" />
+          <stop offset="52%" stopColor="#8a82ff" />
+          <stop offset="100%" stopColor="#639bff" />
         </linearGradient>
         <linearGradient id="film-center-grad" x1="22" y1="22" x2="58" y2="58" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#22d3ee" stopOpacity="0.72" />
-          <stop offset="100%" stopColor="#34d399" stopOpacity="0.58" />
+          <stop offset="0%" stopColor="#9ed0ff" stopOpacity="0.72" />
+          <stop offset="100%" stopColor="#b4b0ff" stopOpacity="0.58" />
         </linearGradient>
       </defs>
       <g transform="translate(2, 2)">
@@ -196,14 +223,14 @@ export function FilmStripInner({ className }: { className?: string }) {
         <circle cx="67" cy="12.5" r="2.1" fill="#ffffff" fillOpacity="0.95" />
         <circle cx="13" cy="67.5" r="2.1" fill="#ffffff" fillOpacity="0.95" />
         <circle cx="67" cy="67.5" r="2.1" fill="#ffffff" fillOpacity="0.95" />
-        <rect x="10.2" y="21" width="5.6" height="6.8" rx="1.6" fill="#ecfeff" />
-        <rect x="10.2" y="31.5" width="5.6" height="6.8" rx="1.6" fill="#ecfeff" />
-        <rect x="10.2" y="42" width="5.6" height="6.8" rx="1.6" fill="#ecfeff" />
-        <rect x="10.2" y="52.5" width="5.6" height="6.8" rx="1.6" fill="#ecfeff" />
-        <rect x="64.2" y="21" width="5.6" height="6.8" rx="1.6" fill="#ecfeff" />
-        <rect x="64.2" y="31.5" width="5.6" height="6.8" rx="1.6" fill="#ecfeff" />
-        <rect x="64.2" y="42" width="5.6" height="6.8" rx="1.6" fill="#ecfeff" />
-        <rect x="64.2" y="52.5" width="5.6" height="6.8" rx="1.6" fill="#ecfeff" />
+        <rect x="10.2" y="21" width="5.6" height="6.8" rx="1.6" fill="#eef5ff" />
+        <rect x="10.2" y="31.5" width="5.6" height="6.8" rx="1.6" fill="#eef5ff" />
+        <rect x="10.2" y="42" width="5.6" height="6.8" rx="1.6" fill="#eef5ff" />
+        <rect x="10.2" y="52.5" width="5.6" height="6.8" rx="1.6" fill="#eef5ff" />
+        <rect x="64.2" y="21" width="5.6" height="6.8" rx="1.6" fill="#eef5ff" />
+        <rect x="64.2" y="31.5" width="5.6" height="6.8" rx="1.6" fill="#eef5ff" />
+        <rect x="64.2" y="42" width="5.6" height="6.8" rx="1.6" fill="#eef5ff" />
+        <rect x="64.2" y="52.5" width="5.6" height="6.8" rx="1.6" fill="#eef5ff" />
         <path
           d="M35.2 29.8C33.4 28.7 31 30 31 32.1V47.9C31 50 33.4 51.3 35.2 50.2L49.4 42.3C51.3 41.2 51.3 38.8 49.4 37.7L35.2 29.8Z"
           fill="#ffffff"
@@ -279,55 +306,6 @@ export function CloseIcon({ className }: { className?: string }) {
     <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
       <line x1="6" y1="6" x2="18" y2="18" />
       <line x1="18" y1="6" x2="6" y2="18" />
-    </svg>
-  )
-}
-
-export function ArrowDownIcon({ className }: { className?: string }) {
-  return (
-    <svg className={className} viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M10 4v11" />
-      <path d="m5.5 10.5 4.5 4.5 4.5-4.5" />
-    </svg>
-  )
-}
-
-/* Crisp Studio Icons for About Disciplines */
-export function FilmCutIcon({ className }: { className?: string }) {
-  return (
-    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <rect x="3" y="4" width="18" height="16" rx="3" />
-      <path d="M7 4v16M17 4v16M3 9h4M17 9h4M3 15h4M17 15h4" />
-      <path d="M10.5 9.8l4 2.2-4 2.2V9.8z" fill="currentColor" stroke="none" />
-    </svg>
-  )
-}
-
-export function MotionKeyframeIcon({ className }: { className?: string }) {
-  return (
-    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M12 3l6.5 9L12 21 5.5 12 12 3z" />
-      <circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none" />
-    </svg>
-  )
-}
-
-export function CompositingLayerIcon({ className }: { className?: string }) {
-  return (
-    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="m12 3 9 4.5-9 4.5-9-4.5L12 3z" />
-      <path d="m3 12 9 4.5 9-4.5" />
-      <path d="m3 16.5 9 4.5 9-4.5" />
-    </svg>
-  )
-}
-
-export function CreativeTechIcon({ className }: { className?: string }) {
-  return (
-    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M8 9 4 12l4 3" />
-      <path d="m16 9 4 3-4 3" />
-      <path d="m13.2 6.5-2.4 11" />
     </svg>
   )
 }

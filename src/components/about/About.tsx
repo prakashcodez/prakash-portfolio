@@ -1,274 +1,317 @@
-import React from 'react'
-import { motion, useReducedMotion } from 'motion/react'
+import React, { useEffect, useRef, useState } from 'react'
 import {
-  CompositingLayerIcon,
-  CreativeTechIcon,
-  CreatorSparkIcon,
-  FilmCutIcon,
-  MailOutline,
-  MotionKeyframeIcon,
-  PlayTriangle,
-} from '../shared/Icons'
+  motion,
+  useMotionTemplate,
+  useMotionValue,
+  useReducedMotion,
+  useSpring,
+  useTransform,
+} from 'motion/react'
 
 const ASSETS = `${import.meta.env.BASE_URL}assets/`
 
-interface DisciplineCard {
-  id: string
-  number: string
-  title: string
-  tag: string
-  description: string
-  accent: string
-  bgTint: string
-  Icon: React.ComponentType<{ className?: string }>
-}
-
-const DISCIPLINES: readonly DisciplineCard[] = [
+const DISCIPLINES = [
   {
-    id: 'editing',
     number: '01',
     title: 'Video Editing',
-    tag: 'Story & Pacing',
     description:
-      'Sharp narrative cuts, sonic rhythm, retention-driven structure, and expressive storytelling crafted frame by frame.',
-    accent: '#e11d48',
-    bgTint: 'rgba(225, 29, 72, 0.08)',
-    Icon: FilmCutIcon,
+      'Narrative assembly, pacing, and sound-synced cuts for short- and long-form work.',
   },
   {
-    id: 'motion',
     number: '02',
     title: 'Motion Graphics',
-    tag: '2D & 3D Kinetic',
     description:
-      'Kinetic typography, title sequences, dimensional UI overlays, and cohesive visual motion languages built for impact.',
-    accent: '#d97706',
-    bgTint: 'rgba(217, 119, 6, 0.09)',
-    Icon: MotionKeyframeIcon,
+      'Title sequences, kinetic typography, and 2D/3D graphic systems.',
   },
   {
-    id: 'visual-design',
     number: '03',
-    title: 'Visual Design & VFX',
-    tag: 'Look & Compositing',
+    title: 'Visual Design & Compositing',
     description:
-      'Atmospheric compositing, multiplane lighting integration, balanced color grading, and polished key visuals.',
-    accent: '#0d9488',
-    bgTint: 'rgba(13, 148, 136, 0.08)',
-    Icon: CompositingLayerIcon,
+      'Multi-layer compositing, lighting integration, color grading, and key art.',
   },
   {
-    id: 'creative-tech',
     number: '04',
     title: 'Creative Technology',
-    tag: 'Interactive Pipelines',
     description:
-      'Bridging Blender, After Effects, and interactive web engineering to turn static frames into living digital experiences.',
-    accent: '#3b5bdb',
-    bgTint: 'rgba(59, 91, 219, 0.08)',
-    Icon: CreativeTechIcon,
+      'Interactive web layouts and real-time motion connecting 3D tools with code.',
   },
-]
-
-const PROCESS_STEPS = [
-  { step: '01', label: 'Concept & Script', color: '#e11d48' },
-  { step: '02', label: 'Assembly & Rhythm', color: '#d97706' },
-  { step: '03', label: 'Motion & Compositing', color: '#0d9488' },
-  { step: '04', label: 'Color & Final Mix', color: '#3b5bdb' },
 ] as const
 
-const TOOLKIT = [
-  { name: 'After Effects', role: 'Compositing & Motion', color: '#3b5bdb' },
-  { name: 'Premiere Pro', role: 'Editorial Cutting', color: '#e11d48' },
-  { name: 'DaVinci Resolve', role: 'Color & Finishing', color: '#0d9488' },
-  { name: 'Blender', role: '3D Assets & Lighting', color: '#d97706' },
-  { name: 'Photoshop', role: 'Key Art & Matting', color: '#0284c7' },
-  { name: 'Figma', role: 'UI & Layout Systems', color: '#ec4899' },
+const TOOLS = [
+  { name: 'Premiere Pro', role: 'Editing' },
+  { name: 'After Effects', role: 'Motion & compositing' },
+  { name: 'DaVinci Resolve', role: 'Color & finishing' },
+  { name: 'Blender', role: '3D & lighting' },
+  { name: 'Photoshop', role: 'Key art & stills' },
+  { name: 'Figma', role: 'Layout & UI' },
 ] as const
 
 export function About() {
+  const flowRef = useRef<HTMLDivElement>(null)
+  const apertureRef = useRef<HTMLDivElement>(null)
+  const isInsideRef = useRef(false)
+  const lastClientRef = useRef<{ x: number; y: number } | null>(null)
+
   const prefersReducedMotion = useReducedMotion()
+  const [isFinePointer, setIsFinePointer] = useState(false)
+  const pointerInteractive = isFinePointer && !prefersReducedMotion
+
+  const rawX = useMotionValue(0)
+  const rawY = useMotionValue(0)
+  const revealMix = useMotionValue(0)
+  const tileLockY = useMotionValue(0)
+
+  const smoothX = useSpring(rawX, { stiffness: 260, damping: 32, mass: 0.35 })
+  const smoothY = useSpring(rawY, { stiffness: 260, damping: 32, mass: 0.35 })
+  const smoothMix = useSpring(revealMix, { stiffness: 180, damping: 28, mass: 0.5 })
+  const maskRadius = useTransform(smoothMix, [0, 1], [150, 340])
+
+  const maskImage = useMotionTemplate`radial-gradient(${maskRadius}px circle at ${smoothX}px ${smoothY}px, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.52) 38%, rgba(0, 0, 0, 0.14) 68%, transparent 100%)`
+
+  useEffect(() => {
+    const mq = window.matchMedia('(pointer: fine) and (hover: hover)')
+    const syncPointerMode = () => setIsFinePointer(mq.matches)
+    syncPointerMode()
+    mq.addEventListener('change', syncPointerMode)
+    return () => mq.removeEventListener('change', syncPointerMode)
+  }, [])
+
+  useEffect(() => {
+    if (!pointerInteractive) {
+      isInsideRef.current = false
+      revealMix.set(0)
+      return
+    }
+
+    let raf = 0
+    const syncScroll = () => {
+      raf = 0
+      const flow = flowRef.current
+      const aperture = apertureRef.current
+      if (!flow || !aperture) return
+
+      const fRect = flow.getBoundingClientRect()
+      const aRect = aperture.getBoundingClientRect()
+      const delta = fRect.top - aRect.top
+      const mod = delta % 96
+      tileLockY.set(mod > 0 ? mod - 96 : mod)
+
+      if (isInsideRef.current && lastClientRef.current) {
+        const { x, y } = lastClientRef.current
+        const inside =
+          x >= fRect.left && x <= fRect.right && y >= fRect.top && y <= fRect.bottom
+        if (inside) {
+          rawX.set(x - aRect.left)
+          rawY.set(y - aRect.top)
+        } else {
+          isInsideRef.current = false
+          revealMix.set(0)
+        }
+      }
+    }
+
+    const scheduleSync = () => {
+      if (!raf) raf = window.requestAnimationFrame(syncScroll)
+    }
+
+    syncScroll()
+    window.addEventListener('scroll', scheduleSync, { passive: true })
+    window.addEventListener('resize', scheduleSync, { passive: true })
+    return () => {
+      if (raf) window.cancelAnimationFrame(raf)
+      window.removeEventListener('scroll', scheduleSync)
+      window.removeEventListener('resize', scheduleSync)
+    }
+  }, [pointerInteractive, rawX, rawY, revealMix, tileLockY])
+
+  function handlePointerMove(e: React.PointerEvent<HTMLDivElement>) {
+    if (!pointerInteractive) return
+    const aperture = apertureRef.current
+    if (!aperture) return
+
+    const aRect = aperture.getBoundingClientRect()
+    const nextX = e.clientX - aRect.left
+    const nextY = e.clientY - aRect.top
+    lastClientRef.current = { x: e.clientX, y: e.clientY }
+
+    if (!isInsideRef.current) {
+      isInsideRef.current = true
+      rawX.jump(nextX)
+      rawY.jump(nextY)
+      smoothX.jump(nextX)
+      smoothY.jump(nextY)
+    } else {
+      rawX.set(nextX)
+      rawY.set(nextY)
+    }
+    revealMix.set(1)
+  }
+
+  function handlePointerLeave() {
+    isInsideRef.current = false
+    revealMix.set(0)
+  }
+
+  function scrollToId(e: React.MouseEvent<HTMLAnchorElement>, id: string) {
+    e.preventDefault()
+    window.dispatchEvent(new CustomEvent('portfolio:nav-target', { detail: id }))
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }
 
   const revealProps = prefersReducedMotion
     ? {}
     : {
-        initial: { opacity: 0, y: 24 },
+        initial: { opacity: 0, y: 20 },
         whileInView: { opacity: 1, y: 0 },
         viewport: { once: true, amount: 0.16 },
-        transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] as const },
+        transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] as const },
       }
 
   return (
-    <div className="light-portfolio-flow">
-      {/* Tactile light-mode paper noise + subtle woven grid textures */}
-      <div className="textured-web-canvas" aria-hidden="true" />
-      <div className="textured-paper-grain" aria-hidden="true" />
-      <div className="ambient-pastel-wash ambient-pastel-wash--warm" aria-hidden="true" />
-      <div className="ambient-pastel-wash ambient-pastel-wash--cool" aria-hidden="true" />
+    <div
+      ref={flowRef}
+      className="light-portfolio-flow"
+      onPointerEnter={handlePointerMove}
+      onPointerMove={handlePointerMove}
+      onPointerLeave={handlePointerLeave}
+    >
+      {/* Whisper-quiet vellum base grid, matte grain & sticky Optical Drafting Aperture */}
+      <div className="studio-texture-base" aria-hidden="true" />
+      <div className="studio-texture-grain" aria-hidden="true" />
 
-      {/* Smooth feathering cloud mist dissolve bridge between Hero and About */}
+      {pointerInteractive && (
+        <div className="studio-texture-aperture-wrap" aria-hidden="true">
+          <motion.div
+            ref={apertureRef}
+            className="studio-texture-aperture"
+            style={{
+              opacity: smoothMix,
+              WebkitMaskImage: maskImage,
+              maskImage,
+            }}
+          >
+            <motion.div
+              className="studio-texture-blueprint"
+              style={{ y: tileLockY }}
+            />
+          </motion.div>
+        </div>
+      )}
+
+      {/* Soft mist dissolve bridge from Hero clouds */}
       <div className="about-cloud-bridge" aria-hidden="true" />
 
       {/* =======================================================
-          ABOUT SECTION (Light Theme Textured Editorial Canvas)
+          ABOUT SECTION (#about)
          ======================================================= */}
       <section className="about-section" id="about" aria-labelledby="about-heading">
         <div className="section-container">
           <motion.div className="about-hero-split" {...revealProps}>
-            {/* Left column: Narrative & Craft Focus */}
             <div className="about-story-col">
-              <div className="studio-eyebrow">
-                <span className="studio-eyebrow-dot" aria-hidden="true" />
-                <span>About Prakash A · Creative Studio</span>
-              </div>
+              <p className="studio-kicker">About</p>
 
               <h2 id="about-heading" className="about-headline">
-                Turning raw frames into{' '}
-                <span className="about-headline-accent">expressive visual stories.</span>
+                Editorial cuts, motion design, and interactive visual work
               </h2>
 
               <p className="about-lead">
-                I’m <strong>Prakash A</strong> — a Video Editor, Motion Designer, and Creative
-                Technologist crafting high-retention edits, kinetic typography, and atmospheric visual
-                worlds. Every cut, camera easing curve, and sound hit is shaped to keep viewers
-                immersed from the opening frame.
+                I’m Prakash A, a video editor, motion designer, and creative technologist. I cut
+                short- and long-form video, build 2D and 3D motion graphics, composite scenes, and
+                design interactive web layouts.
               </p>
 
               <p className="about-body">
-                Blending post-production discipline with modern creative technology, I work across
-                editorial storytelling, 2D/3D motion graphics, clean compositing, and interactive web
-                experiences — giving creators and brands a distinct, tactile visual signature rather
-                than off-the-shelf templates.
+                My work bridges the edit timeline, look development, and front-end code—taking
+                projects from assembly cut and color pass through to finished visuals.
               </p>
-
-              <div className="about-focus-tags" aria-label="Core focus areas">
-                <span className="focus-tag focus-tag--ruby">Short &amp; Long-Form Edits</span>
-                <span className="focus-tag focus-tag--amber">Kinetic Motion Design</span>
-                <span className="focus-tag focus-tag--teal">Compositing &amp; Color</span>
-                <span className="focus-tag focus-tag--indigo">Creative Web Tech</span>
-              </div>
             </div>
 
-            {/* Right column: Supplied Celebration GIF inside refractive frosted glass stage */}
-            <motion.div
-              className="about-visual-col"
-              whileHover={prefersReducedMotion ? undefined : { y: -5 }}
-              transition={{ type: 'spring', stiffness: 260, damping: 22 }}
-            >
-              <div className="celebration-glass-card">
-                <div className="celebration-sun-halo" aria-hidden="true" />
-                <div className="celebration-frame">
-                  <picture className="celebration-picture">
-                    <source
-                      media="(prefers-reduced-motion: reduce)"
-                      srcSet={`${ASSETS}astronaut/astronaut-celebration-static.webp`}
-                    />
-                    <img
-                      src={`${ASSETS}astronaut/astronaut-celebration.gif`}
-                      alt="Prakash A's astronaut working on a laptop atop a cloud with a bright idea lightbulb"
-                      className="celebration-gif"
-                      loading="lazy"
-                    />
-                  </picture>
-                </div>
-
-                <div className="celebration-card-footer">
-                  <div className="celebration-status">
-                    <span className="celebration-spark-badge" aria-hidden="true">
-                      <CreatorSparkIcon className="celebration-spark-svg" />
-                    </span>
-                    <div>
-                      <span className="celebration-title">Idea to Final Render</span>
-                      <span className="celebration-sub">Story-driven post-production</span>
-                    </div>
-                  </div>
-                  <span className="celebration-fps-chip">24 / 60 FPS</span>
-                </div>
+            <div className="about-visual-col">
+              <div className="studio-visual-frame studio-visual-frame--celebration">
+                <picture className="studio-visual-picture">
+                  <source
+                    media="(prefers-reduced-motion: reduce)"
+                    srcSet={`${ASSETS}astronaut/astronaut-celebration-static.webp`}
+                  />
+                  <img
+                    src={`${ASSETS}astronaut/astronaut-celebration.gif`}
+                    alt="Astronaut working on a laptop atop a cloud with a bright idea lightbulb"
+                    className="studio-visual-gif studio-visual-gif--celebration"
+                    loading="lazy"
+                  />
+                </picture>
               </div>
-            </motion.div>
+            </div>
           </motion.div>
 
-          {/* 4 Studio Disciplines Bento */}
-          <div className="about-disciplines-block">
-            <div className="block-header">
-              <span className="block-kicker">Core Craft</span>
-              <h3 className="block-title">What goes into every timeline</h3>
+          {/* Hairline-ruled Disciplines Index */}
+          <motion.div className="studio-index-block" {...revealProps}>
+            <h3 className="studio-kicker studio-kicker--spaced">Disciplines</h3>
+            <ol className="disciplines-index">
+              {DISCIPLINES.map((item) => (
+                <li key={item.number} className="discipline-row">
+                  <span className="discipline-index-num">{item.number}</span>
+                  <h4 className="discipline-index-title">{item.title}</h4>
+                  <p className="discipline-index-desc">{item.description}</p>
+                </li>
+              ))}
+            </ol>
+          </motion.div>
+
+          {/* 2-Column Typographic Tools Index */}
+          <motion.div className="studio-tools-block" {...revealProps}>
+            <h3 className="studio-kicker studio-kicker--spaced">Tools</h3>
+            <ul className="tools-index">
+              {TOOLS.map((tool) => (
+                <li key={tool.name} className="tool-row">
+                  <span className="tool-row-name">{tool.name}</span>
+                  <span className="tool-row-role">{tool.role}</span>
+                </li>
+              ))}
+            </ul>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* =======================================================
+          PROJECTS SECTION (#projects)
+         ======================================================= */}
+      <section className="projects-section" id="projects" aria-labelledby="projects-heading">
+        <div className="section-container">
+          <motion.div className="projects-editorial-split" {...revealProps}>
+            <div className="projects-copy-col">
+              <p className="studio-kicker">Projects</p>
+              <h2 id="projects-heading" className="studio-section-title">
+                Selected edits and motion work
+              </h2>
+              <p className="studio-section-body">
+                Showreel cuts, motion breakdowns, and case studies are being prepared and will be
+                published here.
+              </p>
+              <a
+                href="#contact"
+                className="studio-inline-link"
+                onClick={(e) => scrollToId(e, 'contact')}
+              >
+                <span>Availability &amp; contact</span>
+                <span className="studio-link-arrow" aria-hidden="true">→</span>
+              </a>
             </div>
 
-            <div className="disciplines-grid">
-              {DISCIPLINES.map((item, idx) => {
-                const Icon = item.Icon
-                return (
-                  <motion.article
-                    key={item.id}
-                    className="discipline-card"
-                    style={
-                      {
-                        '--card-accent': item.accent,
-                        '--card-tint': item.bgTint,
-                      } as React.CSSProperties
-                    }
-                    initial={prefersReducedMotion ? undefined : { opacity: 0, y: 20 }}
-                    whileInView={prefersReducedMotion ? undefined : { opacity: 1, y: 0 }}
-                    viewport={{ once: true, amount: 0.18 }}
-                    transition={{
-                      duration: 0.5,
-                      delay: idx * 0.08,
-                      ease: [0.22, 1, 0.36, 1],
-                    }}
-                  >
-                    <div className="discipline-card-top">
-                      <div className="discipline-icon-box" aria-hidden="true">
-                        <Icon className="discipline-svg" />
-                      </div>
-                      <span className="discipline-num">{item.number}</span>
-                    </div>
-                    <span className="discipline-tag">{item.tag}</span>
-                    <h4 className="discipline-title">{item.title}</h4>
-                    <p className="discipline-desc">{item.description}</p>
-                  </motion.article>
-                )
-              })}
-            </div>
-          </div>
-
-          {/* Workflow Strip + Creative Toolkit */}
-          <motion.div className="about-pipeline-grid" {...revealProps}>
-            <div className="pipeline-panel">
-              <span className="block-kicker">Creative Pipeline</span>
-              <h3 className="pipeline-heading">From spark to frame-accurate master</h3>
-              <ol className="pipeline-steps">
-                {PROCESS_STEPS.map((s) => (
-                  <li key={s.step} className="pipeline-step">
-                    <span
-                      className="pipeline-dot"
-                      style={{ backgroundColor: s.color }}
-                      aria-hidden="true"
-                    />
-                    <span className="pipeline-step-num">{s.step}</span>
-                    <span className="pipeline-step-label">{s.label}</span>
-                  </li>
-                ))}
-              </ol>
-            </div>
-
-            <div className="toolkit-panel">
-              <span className="block-kicker">Software &amp; Stack</span>
-              <h3 className="pipeline-heading">Production toolset</h3>
-              <div className="toolkit-chips">
-                {TOOLKIT.map((tool) => (
-                  <div key={tool.name} className="tool-glass-chip">
-                    <span
-                      className="tool-color-dot"
-                      style={{ backgroundColor: tool.color }}
-                      aria-hidden="true"
-                    />
-                    <div className="tool-chip-text">
-                      <span className="tool-chip-name">{tool.name}</span>
-                      <span className="tool-chip-role">{tool.role}</span>
-                    </div>
-                  </div>
-                ))}
+            <div className="projects-visual-col">
+              <div className="studio-visual-frame studio-visual-frame--coding">
+                <picture className="studio-visual-picture">
+                  <source
+                    media="(prefers-reduced-motion: reduce)"
+                    srcSet={`${ASSETS}astronaut/astronaut-coding-static.webp`}
+                  />
+                  <img
+                    src={`${ASSETS}astronaut/astronaut-coding.gif`}
+                    alt="Astronaut working on a laptop atop a floating waterfall island"
+                    className="studio-visual-gif studio-visual-gif--coding"
+                    loading="lazy"
+                  />
+                </picture>
               </div>
             </div>
           </motion.div>
@@ -276,94 +319,37 @@ export function About() {
       </section>
 
       {/* =======================================================
-          PROJECTS PREVIEW ANCHOR (#projects) — Next Milestone Slot
+          CONTACT & COLOPHON (#contact)
          ======================================================= */}
-      <section className="projects-preview-section" id="projects" aria-labelledby="projects-heading">
+      <footer className="contact-section" id="contact" aria-labelledby="contact-heading">
         <div className="section-container">
-          <motion.div className="projects-teaser-card" {...revealProps}>
-            <div className="projects-teaser-copy">
-              <span className="block-kicker">Projects &amp; Reels</span>
-              <h2 id="projects-heading" className="projects-teaser-title">
-                Selected Edits &amp; Motion Breakdowns
+          <motion.div className="contact-editorial-row" {...revealProps}>
+            <div className="contact-copy-col">
+              <p className="studio-kicker">Contact</p>
+              <h2 id="contact-heading" className="studio-section-title">
+                Available for select editing and motion work
               </h2>
-              <p className="projects-teaser-desc">
-                The interactive showreel theater, layered timeline breakdowns, and featured project
-                case studies are lined up as the next milestone once final reels and project credits
-                are added.
-              </p>
-              <div className="projects-teaser-action">
-                <a
-                  href="#contact"
-                  className="glass-action-pill"
-                  onClick={(e) => {
-                    e.preventDefault()
-                    document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })
-                  }}
-                >
-                  <span className="glass-action-dot" aria-hidden="true">
-                    <PlayTriangle className="glass-action-play" />
-                  </span>
-                  <span>Request Private Reel</span>
-                </a>
-              </div>
-            </div>
-            <div className="projects-teaser-visual">
-              <picture className="coding-picture">
-                <source
-                  media="(prefers-reduced-motion: reduce)"
-                  srcSet={`${ASSETS}astronaut/astronaut-coding-static.webp`}
-                />
-                <img
-                  src={`${ASSETS}astronaut/astronaut-coding.gif`}
-                  alt="Astronaut working on a laptop atop a lush floating waterfall island"
-                  className="coding-gif"
-                  loading="lazy"
-                />
-              </picture>
-            </div>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* =======================================================
-          CONTACT ANCHOR (#contact) — Light Glass Studio Footer
-         ======================================================= */}
-      <footer className="contact-footer-section" id="contact" aria-labelledby="contact-heading">
-        <div className="section-container">
-          <motion.div className="contact-glass-banner" {...revealProps}>
-            <div className="contact-copy">
-              <span className="block-kicker">Collaborate</span>
-              <h2 id="contact-heading" className="contact-title">
-                Let’s build your next visual story.
-              </h2>
-              <p className="contact-desc">
-                Open for video editing, motion graphics, brand visual design, and creative
-                post-production collaborations. Direct email and social handles will connect right
-                here once finalized.
+              <p className="studio-section-body">
+                Open for video editing, motion graphics, visual design, and creative front-end
+                collaborations.
               </p>
             </div>
 
-            <div className="contact-actions">
-              <span className="contact-status-pill">
-                <MailOutline className="contact-mail-svg" />
-                <span>Direct Contact Channels · Coming Soon</span>
-              </span>
+            <div className="contact-meta-col">
+              <span className="contact-pending-note">Direct contact links to be added</span>
               <a
                 href="#home"
-                className="back-to-sky-link"
-                onClick={(e) => {
-                  e.preventDefault()
-                  document.getElementById('home')?.scrollIntoView({ behavior: 'smooth' })
-                }}
+                className="studio-back-link"
+                onClick={(e) => scrollToId(e, 'home')}
               >
-                Back to Top
+                Back to top
               </a>
             </div>
           </motion.div>
 
           <div className="site-colophon">
-            <span>PRAKASH A · Video Editor &amp; Motion Designer</span>
-            <span>Cosmic Creative Portfolio</span>
+            <span>Prakash A</span>
+            <span>Video Editor &amp; Motion Designer</span>
           </div>
         </div>
       </footer>

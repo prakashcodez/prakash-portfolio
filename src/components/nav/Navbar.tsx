@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { BrandP, CloseIcon, MenuIcon } from '../shared/Icons'
 
 const OWNER_NAME = 'PRAKASH A'
@@ -16,6 +16,8 @@ export function Navbar() {
   const [activeId, setActiveId] = useState<NavId>('home')
   const [overLightSurface, setOverLightSurface] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
+  const pinnedTargetRef = useRef<NavId | null>(null)
+  const lastScrollYRef = useRef(0)
 
   useEffect(() => {
     const sections = NAV_ITEMS.map((item) => document.getElementById(item.id)).filter(
@@ -23,9 +25,22 @@ export function Navbar() {
     )
 
     const updateOnScroll = () => {
+      const currentY = window.scrollY
+      const scrolledUp = currentY < lastScrollYRef.current - 12
+      lastScrollYRef.current = currentY
+
       const hero = document.getElementById('home')
       const heroBottom = hero ? hero.getBoundingClientRect().bottom : 0
       setOverLightSurface(heroBottom < 260)
+
+      if (pinnedTargetRef.current === 'contact') {
+        if (scrolledUp) {
+          pinnedTargetRef.current = null
+        } else {
+          setActiveId('contact')
+          return
+        }
+      }
 
       const probeY = window.innerHeight * 0.36
       let matched: NavId = 'home'
@@ -35,24 +50,52 @@ export function Navbar() {
           matched = sec.id as NavId
         }
       }
-      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24) {
+
+      // Only promote the final section at scroll bottom once the previous section has cleared the header
+      if (window.innerHeight + currentY >= document.documentElement.scrollHeight - 24) {
         const last = sections[sections.length - 1]
-        if (last) matched = last.id as NavId
+        const prev = sections[sections.length - 2]
+        const prevCleared = !prev || prev.getBoundingClientRect().top < 110
+        if (last && prevCleared) {
+          matched = last.id as NavId
+        }
       }
       setActiveId(matched)
     }
 
+    const clearPinnedOnUserInput = () => {
+      if (pinnedTargetRef.current) {
+        pinnedTargetRef.current = null
+        updateOnScroll()
+      }
+    }
+
+    const handleNavTarget = (e: Event) => {
+      const targetId = (e as CustomEvent<NavId>).detail
+      if (!targetId) return
+      pinnedTargetRef.current = targetId === 'contact' ? 'contact' : null
+      setActiveId(targetId)
+    }
+
+    lastScrollYRef.current = window.scrollY
     updateOnScroll()
     window.addEventListener('scroll', updateOnScroll, { passive: true })
     window.addEventListener('resize', updateOnScroll, { passive: true })
+    window.addEventListener('wheel', clearPinnedOnUserInput, { passive: true })
+    window.addEventListener('touchstart', clearPinnedOnUserInput, { passive: true })
+    window.addEventListener('portfolio:nav-target', handleNavTarget)
     return () => {
       window.removeEventListener('scroll', updateOnScroll)
       window.removeEventListener('resize', updateOnScroll)
+      window.removeEventListener('wheel', clearPinnedOnUserInput)
+      window.removeEventListener('touchstart', clearPinnedOnUserInput)
+      window.removeEventListener('portfolio:nav-target', handleNavTarget)
     }
   }, [])
 
   function scrollToSection(id: NavId) {
     setMenuOpen(false)
+    pinnedTargetRef.current = id === 'contact' ? 'contact' : null
     setActiveId(id)
     const target = document.getElementById(id)
     if (target) {

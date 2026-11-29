@@ -22,6 +22,9 @@ export const heroOptions: { bottomContent: 'buttons' | 'tagline' } = {
 
 export function Hero() {
   const heroRef = useRef<HTMLElement>(null)
+  const stageRef = useRef<HTMLDivElement>(null)
+  const stageAspectRef = useRef(1.78)
+
   const [isFinePointer, setIsFinePointer] = useState(false)
   const [isVisible, setIsVisible] = useState(true)
   const prefersReducedMotion = useReducedMotion()
@@ -30,6 +33,14 @@ export function Hero() {
   const rawY = useMotionValue(0)
   const springX = useSpring(rawX, { stiffness: 75, damping: 20, mass: 0.8 })
   const springY = useSpring(rawY, { stiffness: 75, damping: 20, mass: 0.8 })
+
+  // Stage-normalized dual springs for micro-particle repulsion & orbit wake
+  const rawStageX = useMotionValue(0)
+  const rawStageY = useMotionValue(0)
+  const stageFastX = useSpring(rawStageX, { stiffness: 210, damping: 24, mass: 0.35 })
+  const stageFastY = useSpring(rawStageY, { stiffness: 210, damping: 24, mass: 0.35 })
+  const stageTrailX = useSpring(rawStageX, { stiffness: 68, damping: 22, mass: 0.95 })
+  const stageTrailY = useSpring(rawStageY, { stiffness: 68, damping: 22, mass: 0.95 })
 
   const { scrollYProgress } = useScroll({
     target: heroRef,
@@ -47,6 +58,21 @@ export function Hero() {
     syncPointerMode()
     mq.addEventListener('change', syncPointerMode)
     return () => mq.removeEventListener('change', syncPointerMode)
+  }, [])
+
+  useEffect(() => {
+    const stageEl = stageRef.current
+    if (!stageEl) return
+    const syncAspect = () => {
+      const rect = stageEl.getBoundingClientRect()
+      if (rect.width && rect.height) {
+        stageAspectRef.current = rect.width / rect.height
+      }
+    }
+    syncAspect()
+    const ro = new ResizeObserver(syncAspect)
+    ro.observe(stageEl)
+    return () => ro.disconnect()
   }, [])
 
   useEffect(() => {
@@ -68,14 +94,26 @@ export function Hero() {
     const ny = ((e.clientY - rect.top) / rect.height) * 2 - 1
     rawX.set(Math.max(-1, Math.min(1, nx)))
     rawY.set(Math.max(-1, Math.min(1, ny)))
+
+    const stageRect = stageRef.current?.getBoundingClientRect()
+    if (stageRect && stageRect.width && stageRect.height) {
+      stageAspectRef.current = stageRect.width / stageRect.height
+      const sx = ((e.clientX - stageRect.left) / stageRect.width) * 2 - 1
+      const sy = ((e.clientY - stageRect.top) / stageRect.height) * 2 - 1
+      rawStageX.set(Math.max(-1.2, Math.min(1.2, sx)))
+      rawStageY.set(Math.max(-1.2, Math.min(1.2, sy)))
+    }
   }
 
   function handlePointerLeave() {
     rawX.set(0)
     rawY.set(0)
+    rawStageX.set(0)
+    rawStageY.set(0)
   }
 
   function scrollTo(id: string) {
+    window.dispatchEvent(new CustomEvent('portfolio:nav-target', { detail: id }))
     const target = document.getElementById(id)
     if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' })
   }
@@ -133,7 +171,7 @@ export function Hero() {
       </ParallaxLayer>
 
       {/* Art-directed composition stage preserving heroref.png proportions */}
-      <div className="hero-stage">
+      <div ref={stageRef} className="hero-stage">
         {/* 3. Far-right distant mountain peak */}
         <ParallaxLayer
           className="layer layer-far-mountain"
@@ -279,10 +317,13 @@ export function Hero() {
           <OrbitTrail className="orbit-svg" />
         </ParallaxLayer>
 
-        {/* 8b. Interactive 3D Colored Particles surrounding the astronaut */}
+        {/* 8b. Luminous micro-particles surrounding the astronaut */}
         <SpaceParticles
-          pointerX={springX}
-          pointerY={springY}
+          stageFastX={stageFastX}
+          stageFastY={stageFastY}
+          stageTrailX={stageTrailX}
+          stageTrailY={stageTrailY}
+          stageAspectRef={stageAspectRef}
           interactive={pointerInteractive}
           isActive={ambientActive}
         />
@@ -313,7 +354,7 @@ export function Hero() {
           </picture>
         </ParallaxLayer>
 
-        {/* 10. Multi-color Decorative 3D Props & Craft Capsules */}
+        {/* 10. Decorative 3D Props & Ambient Role Tags */}
         <ParallaxLayer
           className="layer layer-clapper"
           pointerX={springX}
@@ -330,7 +371,7 @@ export function Hero() {
           <ClapperboardIcon className="clapper-svg" />
         </ParallaxLayer>
 
-        {/* Primary craft pill: Video Editor (Glowing Ruby-Red Cinema badge) */}
+        {/* Right ambient role annotation: Video Editor */}
         <ParallaxLayer
           className="layer layer-role"
           pointerX={springX}
@@ -344,8 +385,8 @@ export function Hero() {
           floatDelay={1.1}
         >
           <div className="role-cluster">
-            <p className="role-pill role-pill--crimson">
-              <span className="role-badge role-badge--crimson" aria-hidden="true">
+            <p className="role-pill role-pill--editor">
+              <span className="role-badge role-badge--editor" aria-hidden="true">
                 <PlayTriangle className="role-play-icon" />
               </span>
               <span className="role-label">Video Editor</span>
@@ -355,7 +396,7 @@ export function Hero() {
           </div>
         </ParallaxLayer>
 
-        {/* Secondary craft pill: Content Creator (Warm Amber-Gold star badge) */}
+        {/* Left-counterbalanced ambient role annotation: Content Creator */}
         <ParallaxLayer
           className="layer layer-role-secondary"
           pointerX={springX}
@@ -368,15 +409,15 @@ export function Hero() {
           floatDuration={8.2}
           floatDelay={2.2}
         >
-          <p className="role-pill role-pill--amber">
-            <span className="role-badge role-badge--amber" aria-hidden="true">
+          <p className="role-pill role-pill--creator">
+            <span className="role-badge role-badge--creator" aria-hidden="true">
               <CreatorSparkIcon className="role-spark-icon" />
             </span>
             <span className="role-label">Content Creator</span>
           </p>
         </ParallaxLayer>
 
-        {/* Emerald-Teal frosted glass film tile */}
+        {/* Ice-azure & periwinkle frosted glass film tile */}
         <ParallaxLayer
           className="layer layer-film"
           pointerX={springX}
@@ -466,9 +507,7 @@ export function Hero() {
               onClick={() => scrollTo('projects')}
             >
               <span className="cta-glass-sheen" aria-hidden="true" />
-              <span className="cta-badge-dot" aria-hidden="true">
-                <PlayTriangle className="cta-icon" />
-              </span>
+              <PlayTriangle className="cta-icon" />
               <span>View Work</span>
             </button>
             <button

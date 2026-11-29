@@ -1,279 +1,415 @@
 import React from 'react'
-import { motion, type MotionValue, useReducedMotion, useTransform } from 'motion/react'
+import { motion, type MotionValue, useReducedMotion, useSpring, useTransform } from 'motion/react'
 
 interface SpaceParticlesProps {
-  pointerX: MotionValue<number>
-  pointerY: MotionValue<number>
+  stageFastX: MotionValue<number>
+  stageFastY: MotionValue<number>
+  stageTrailX: MotionValue<number>
+  stageTrailY: MotionValue<number>
+  stageAspectRef: React.RefObject<number>
   interactive: boolean
   isActive: boolean
 }
+
+type ParticleShape = 'mote' | 'pearl' | 'glint'
+type ParticleTint = 'pearl' | 'sky' | 'gold' | 'lavender'
 
 interface ParticleSpec {
   id: string
-  /** Left position inside hero-stage (%) */
+  /** Desktop left position inside hero-stage (%) */
   left: number
-  /** Top position inside hero-stage (%) */
+  /** Desktop top position inside hero-stage (%) */
   top: number
-  /** Diameter in px */
+  /** Optional mobile (<=640px) left override (%) */
+  mobileLeft?: number
+  /** Optional mobile (<=640px) top override (%) */
+  mobileTop?: number
+  /** Diameter in px (2.5 - 6px) */
   size: number
   /** Parallax depth scalar */
   depth: number
-  /** 3D glossy sphere vs diamond crystal vs 4-point star sparkle */
-  shape: 'orb' | 'spark' | 'diamond'
-  /** Radial 3D studio palette stops: [specular, core, edgeGlow] */
-  colors: readonly [string, string, string]
+  /** Max radial pointer repulsion offset in px */
+  repelPx: number
+  shape: ParticleShape
+  tint: ParticleTint
   duration: number
   delay: number
-  drift: number
+  driftX: number
+  driftY: number
   mobileVisible?: boolean
 }
 
+const TINTS: Record<ParticleTint, readonly [string, string, string]> = {
+  pearl: ['#ffffff', 'rgba(248, 251, 255, 0.92)', 'rgba(255, 255, 255, 0.52)'],
+  sky: ['#ffffff', '#d8f3ff', 'rgba(164, 224, 255, 0.42)'],
+  gold: ['#fffdf5', '#ffefc8', 'rgba(253, 214, 130, 0.34)'],
+  lavender: ['#fbf6ff', 'rgba(212, 198, 255, 0.78)', 'rgba(196, 181, 253, 0.32)'],
+}
+
 /**
- * Curated orbital coordinates surrounding the astronaut and orbit ring,
- * deliberately keeping PRAKASH A letterforms, visor, palm, and pills unobstructed.
+ * 16 delicate micro-particles (3-5.5px) anchored along the orbital corridor,
+ * strictly clear of PRAKASH A, astronaut visor/body, props, role tags, and islands.
+ * 9 mobile-visible particles sit cleanly in outer sky pockets on <=640px.
  */
 const PARTICLES: readonly ParticleSpec[] = [
-  // Glowing ruby crimson motes along outer orbit
   {
-    id: 'p-ruby-left',
-    left: 24.8,
-    top: 47.2,
-    size: 12,
-    depth: 26,
-    shape: 'orb',
-    colors: ['#ffd6df', '#ff3b5c', 'rgba(255, 59, 92, 0.5)'],
-    duration: 5.4,
-    delay: 0.2,
-    drift: 7,
-    mobileVisible: true,
-  },
-  {
-    id: 'p-ruby-upper-right',
-    left: 63.2,
-    top: 39.2,
-    size: 10,
-    depth: 22,
-    shape: 'diamond',
-    colors: ['#ffe2e8', '#f43f5e', 'rgba(244, 63, 94, 0.44)'],
-    duration: 6.2,
-    delay: 1.4,
-    drift: 6,
-    mobileVisible: true,
-  },
-  {
-    id: 'p-coral-low',
-    left: 33.4,
-    top: 67.2,
-    size: 11,
-    depth: 29,
-    shape: 'orb',
-    colors: ['#ffe8df', '#ff5b49', 'rgba(255, 91, 73, 0.48)'],
-    duration: 5.9,
-    delay: 0.9,
-    drift: 8,
-  },
-
-  // Warm sunlit amber / gold motes
-  {
-    id: 'p-amber-left-mid',
-    left: 29.8,
-    top: 58.2,
-    size: 13,
-    depth: 20,
-    shape: 'spark',
-    colors: ['#fffbeb', '#ffb703', 'rgba(255, 183, 3, 0.52)'],
-    duration: 6.6,
-    delay: 0.5,
-    drift: 5,
-    mobileVisible: true,
-  },
-  {
-    id: 'p-amber-mid-right',
-    left: 63.6,
-    top: 57.5,
-    size: 12,
-    depth: 27,
-    shape: 'orb',
-    colors: ['#fff6d6', '#ffa200', 'rgba(255, 162, 0, 0.46)'],
-    duration: 5.8,
-    delay: 1.9,
-    drift: 7,
-    mobileVisible: true,
-  },
-  {
-    id: 'p-amber-low-left',
-    left: 21.5,
-    top: 56.2,
-    size: 9,
+    id: 'm-orbit-ul-1',
+    left: 27.4,
+    top: 41.2,
+    size: 3.5,
     depth: 18,
-    shape: 'orb',
-    colors: ['#fff7db', '#fbbf24', 'rgba(251, 191, 36, 0.42)'],
-    duration: 7.0,
-    delay: 2.3,
-    drift: 6,
+    repelPx: 18,
+    shape: 'mote',
+    tint: 'pearl',
+    duration: 8.2,
+    delay: -1.2,
+    driftX: 3,
+    driftY: -4,
   },
-
-  // Oceanic teal & cyan motes
   {
-    id: 'p-teal-center-top',
-    left: 34.8,
-    top: 39.0,
-    size: 11,
-    depth: 23,
-    shape: 'orb',
-    colors: ['#e0fdfa', '#14b8a6', 'rgba(20, 184, 166, 0.48)'],
-    duration: 6.1,
-    delay: 0.7,
-    drift: 6,
+    id: 'm-orbit-ul-2',
+    left: 31.2,
+    top: 43.8,
+    mobileLeft: 8.5,
+    mobileTop: 27.5,
+    size: 5.0,
+    depth: 22,
+    repelPx: 22,
+    shape: 'glint',
+    tint: 'gold',
+    duration: 9.4,
+    delay: -3.1,
+    driftX: 2.5,
+    driftY: -3.5,
     mobileVisible: true,
   },
   {
-    id: 'p-teal-left',
-    left: 27.6,
-    top: 51.4,
-    size: 13,
-    depth: 31,
-    shape: 'diamond',
-    colors: ['#ecfeff', '#06b6d4', 'rgba(6, 182, 212, 0.5)'],
-    duration: 6.8,
-    delay: 1.6,
-    drift: 8,
-    mobileVisible: true,
-  },
-  {
-    id: 'p-cyan-bottom',
-    left: 55.2,
-    top: 74.2,
-    size: 10,
+    id: 'm-orbit-ml-1',
+    left: 26.2,
+    top: 49.5,
+    mobileLeft: 6.8,
+    mobileTop: 46.5,
+    size: 4.0,
     depth: 24,
-    shape: 'orb',
-    colors: ['#effbff', '#0ea5e9', 'rgba(14, 165, 233, 0.46)'],
-    duration: 5.5,
-    delay: 2.8,
-    drift: 6,
+    repelPx: 20,
+    shape: 'pearl',
+    tint: 'sky',
+    duration: 8.8,
+    delay: -0.7,
+    driftX: 3.5,
+    driftY: -3,
+    mobileVisible: true,
   },
-
-  // Pearlescent white & rose-magenta celestial glints
   {
-    id: 'p-rose-left-orbit',
-    left: 31.8,
-    top: 43.2,
-    size: 11,
+    id: 'm-orbit-ml-2',
+    left: 28.2,
+    top: 54.2,
+    mobileLeft: 10.2,
+    mobileTop: 52.8,
+    size: 3.0,
+    depth: 17,
+    repelPx: 16,
+    shape: 'mote',
+    tint: 'lavender',
+    duration: 10.1,
+    delay: -4.4,
+    driftX: 2.5,
+    driftY: -3,
+    mobileVisible: true,
+  },
+  {
+    id: 'm-orbit-ll-1',
+    left: 36.5,
+    top: 68.8,
+    size: 4.5,
     depth: 23,
-    shape: 'spark',
-    colors: ['#fff5fb', '#ff70c6', 'rgba(255, 112, 198, 0.48)'],
-    duration: 5.2,
-    delay: 1.1,
-    drift: 5,
+    repelPx: 21,
+    shape: 'pearl',
+    tint: 'pearl',
+    duration: 9.1,
+    delay: -2.5,
+    driftX: 3,
+    driftY: -4,
   },
   {
-    id: 'p-pearl-right',
-    left: 60.4,
-    top: 32.8,
-    size: 10,
-    depth: 19,
-    shape: 'orb',
-    colors: ['#ffffff', '#dbeafe', 'rgba(255, 255, 255, 0.62)'],
-    duration: 6.4,
-    delay: 2.1,
-    drift: 5,
+    id: 'm-orbit-ll-2',
+    left: 37.4,
+    top: 72.2,
+    mobileLeft: 49.5,
+    mobileTop: 72.8,
+    size: 5.0,
+    depth: 25,
+    repelPx: 22,
+    shape: 'glint',
+    tint: 'sky',
+    duration: 8.5,
+    delay: -5.2,
+    driftX: 2.5,
+    driftY: -3.5,
+    mobileVisible: true,
   },
   {
-    id: 'p-rose-bottom',
+    id: 'm-trough-1',
     left: 41.8,
-    top: 76.5,
-    size: 10,
-    depth: 28,
-    shape: 'orb',
-    colors: ['#fff0f7', '#fb7185', 'rgba(251, 113, 133, 0.44)'],
-    duration: 6.0,
-    delay: 0.4,
-    drift: 6,
+    top: 76.8,
+    size: 3.5,
+    depth: 21,
+    repelPx: 19,
+    shape: 'mote',
+    tint: 'lavender',
+    duration: 9.8,
+    delay: -1.9,
+    driftX: 3,
+    driftY: -3,
   },
   {
-    id: 'p-teal-far-right',
-    left: 74.5,
-    top: 50.8,
-    size: 11,
-    depth: 32,
-    shape: 'spark',
-    colors: ['#ecfeff', '#2dd4bf', 'rgba(45, 212, 191, 0.5)'],
-    duration: 6.9,
-    delay: 1.2,
-    drift: 7,
+    id: 'm-trough-2',
+    left: 48.6,
+    top: 78.2,
+    mobileLeft: 55.8,
+    mobileTop: 70.6,
+    size: 4.0,
+    depth: 24,
+    repelPx: 20,
+    shape: 'pearl',
+    tint: 'pearl',
+    duration: 8.6,
+    delay: -3.8,
+    driftX: 2.5,
+    driftY: -4,
+    mobileVisible: true,
+  },
+  {
+    id: 'm-trough-3',
+    left: 54.8,
+    top: 76.2,
+    size: 3.0,
+    depth: 19,
+    repelPx: 17,
+    shape: 'mote',
+    tint: 'sky',
+    duration: 10.6,
+    delay: -0.4,
+    driftX: 3,
+    driftY: -3,
+  },
+  {
+    id: 'm-orbit-lr-1',
+    left: 61.4,
+    top: 66.2,
+    mobileLeft: 78.5,
+    mobileTop: 70.8,
+    size: 4.0,
+    depth: 22,
+    repelPx: 20,
+    shape: 'pearl',
+    tint: 'pearl',
+    duration: 9.0,
+    delay: -2.1,
+    driftX: -3,
+    driftY: -3.5,
+    mobileVisible: true,
+  },
+  {
+    id: 'm-orbit-mr-1',
+    left: 61.8,
+    top: 52.8,
+    mobileLeft: 90.5,
+    mobileTop: 58.2,
+    size: 4.5,
+    depth: 23,
+    repelPx: 21,
+    shape: 'pearl',
+    tint: 'gold',
+    duration: 8.9,
+    delay: -4.9,
+    driftX: -3,
+    driftY: -3.5,
+    mobileVisible: true,
+  },
+  {
+    id: 'm-orbit-mr-2',
+    left: 65.4,
+    top: 57.2,
+    size: 3.0,
+    depth: 18,
+    repelPx: 17,
+    shape: 'mote',
+    tint: 'sky',
+    duration: 10.2,
+    delay: -1.5,
+    driftX: -2.5,
+    driftY: -3,
+  },
+  {
+    id: 'm-orbit-mr-3',
+    left: 71.2,
+    top: 54.4,
+    mobileLeft: 92.5,
+    mobileTop: 36.5,
+    size: 5.5,
+    depth: 26,
+    repelPx: 24,
+    shape: 'glint',
+    tint: 'pearl',
+    duration: 8.0,
+    delay: -6.0,
+    driftX: -2.5,
+    driftY: -4,
+    mobileVisible: true,
+  },
+  {
+    id: 'm-orbit-mr-4',
+    left: 69.8,
+    top: 61.8,
+    size: 3.5,
+    depth: 20,
+    repelPx: 18,
+    shape: 'mote',
+    tint: 'lavender',
+    duration: 9.5,
+    delay: -2.8,
+    driftX: -3,
+    driftY: -3,
+  },
+  {
+    id: 'm-sky-high-l',
+    left: 35.6,
+    top: 36.8,
+    size: 3.0,
+    depth: 15,
+    repelPx: 15,
+    shape: 'mote',
+    tint: 'sky',
+    duration: 10.8,
+    delay: -3.4,
+    driftX: 2.5,
+    driftY: -2.5,
+  },
+  {
+    id: 'm-sky-high-r',
+    left: 60.6,
+    top: 35.4,
+    mobileLeft: 91.0,
+    mobileTop: 27.2,
+    size: 4.0,
+    depth: 16,
+    repelPx: 16,
+    shape: 'pearl',
+    tint: 'gold',
+    duration: 9.7,
+    delay: -5.5,
+    driftX: -2.5,
+    driftY: -3,
+    mobileVisible: true,
   },
 ]
 
+function computeFieldVector(
+  px: number,
+  py: number,
+  tx: number,
+  ty: number,
+  nx: number,
+  ny: number,
+  tanX: number,
+  tanY: number,
+  aspect: number,
+  spec: ParticleSpec,
+) {
+  const dx = (nx - px) * aspect
+  const dy = ny - py
+  const dist = Math.hypot(dx, dy)
+  const radius = 0.30
+  const parX = px * spec.depth
+  const parY = py * spec.depth * 0.85
+
+  if (dist >= radius) {
+    return { x: parX, y: parY, s: 1 }
+  }
+
+  const t = 1 - dist / radius
+  const falloff = t * t * (3 - 2 * t)
+  const softDist = Math.hypot(dx, dy, 0.055)
+  const wx = px - tx
+  const wy = py - ty
+  const tanProj = wx * tanX + wy * tanY
+
+  return {
+    x: parX + (dx / softDist) * falloff * spec.repelPx + (wx * 40 + tanX * tanProj * 34) * falloff,
+    y: parY + (dy / softDist) * falloff * spec.repelPx + (wy * 40 + tanY * tanProj * 34) * falloff,
+    s: 1 + falloff * 0.28,
+  }
+}
+
 function ParticleNode({
   spec,
-  pointerX,
-  pointerY,
+  stageFastX,
+  stageFastY,
+  stageTrailX,
+  stageTrailY,
+  stageAspectRef,
   interactive,
-  isActive,
 }: {
   spec: ParticleSpec
-  pointerX: MotionValue<number>
-  pointerY: MotionValue<number>
+  stageFastX: MotionValue<number>
+  stageFastY: MotionValue<number>
+  stageTrailX: MotionValue<number>
+  stageTrailY: MotionValue<number>
+  stageAspectRef: React.RefObject<number>
   interactive: boolean
-  isActive: boolean
 }) {
   const prefersReducedMotion = useReducedMotion()
 
-  const normX = (spec.left / 100) * 2 - 1
-  const normY = (spec.top / 100) * 2 - 1
+  const nx = spec.left / 50 - 1
+  const ny = spec.top / 50 - 1
+  const ox = nx
+  const oy = (ny - 0.14) * 1.8
+  const oLen = Math.hypot(ox, oy) || 1
+  const tanX = -oy / oLen
+  const tanY = ox / oLen
 
-  const x = useTransform([pointerX, pointerY], ([px, py]: number[]) => {
+  const targetX = useTransform([stageFastX, stageFastY, stageTrailX, stageTrailY], ([px, py, tx, ty]: number[]) => {
     if (!interactive || prefersReducedMotion) return 0
-    const parallax = px * spec.depth
-    const dx = px - normX
-    const dy = py - normY
-    const dist = Math.hypot(dx * 1.35, dy)
-    const radius = 0.34
-    if (dist < radius && dist > 0.001) {
-      const force = Math.pow(1 - dist / radius, 2)
-      return parallax - (dx / dist) * force * 34
-    }
-    return parallax
+    return computeFieldVector(px, py, tx, ty, nx, ny, tanX, tanY, stageAspectRef.current || 1.78, spec).x
   })
 
-  const y = useTransform([pointerX, pointerY], ([px, py]: number[]) => {
+  const targetY = useTransform([stageFastX, stageFastY, stageTrailX, stageTrailY], ([px, py, tx, ty]: number[]) => {
     if (!interactive || prefersReducedMotion) return 0
-    const parallax = py * spec.depth * 0.85
-    const dx = px - normX
-    const dy = py - normY
-    const dist = Math.hypot(dx * 1.35, dy)
-    const radius = 0.34
-    if (dist < radius && dist > 0.001) {
-      const force = Math.pow(1 - dist / radius, 2)
-      return parallax - (dy / dist) * force * 34
-    }
-    return parallax
+    return computeFieldVector(px, py, tx, ty, nx, ny, tanX, tanY, stageAspectRef.current || 1.78, spec).y
   })
 
-  const scale = useTransform([pointerX, pointerY], ([px, py]: number[]) => {
+  const targetScale = useTransform([stageFastX, stageFastY, stageTrailX, stageTrailY], ([px, py, tx, ty]: number[]) => {
     if (!interactive || prefersReducedMotion) return 1
-    const dx = px - normX
-    const dy = py - normY
-    const dist = Math.hypot(dx * 1.35, dy)
-    const radius = 0.34
-    if (dist < radius) {
-      const proximity = 1 - dist / radius
-      return 1 + proximity * 0.58
-    }
-    return 1
+    return computeFieldVector(px, py, tx, ty, nx, ny, tanX, tanY, stageAspectRef.current || 1.78, spec).s
   })
 
-  const shouldFloat = isActive && !prefersReducedMotion
-  const [highlight, core, glow] = spec.colors
+  const tier = Math.min(1, Math.max(0, (spec.depth - 15) / 12))
+  const posSpring = {
+    stiffness: Math.round(135 + tier * 60),
+    damping: Math.round(18 + tier * 6),
+    mass: Number((0.85 - tier * 0.4).toFixed(2)),
+  }
+
+  const x = useSpring(targetX, posSpring)
+  const y = useSpring(targetY, posSpring)
+  const scale = useSpring(targetScale, { stiffness: 200, damping: 22, mass: 0.4 })
+
+  const [highlight, core, glow] = TINTS[spec.tint]
 
   const particleStyle = {
-    left: `${spec.left}%`,
-    top: `${spec.top}%`,
-    width: `${spec.size}px`,
-    height: `${spec.size}px`,
+    '--p-left': `${spec.left}%`,
+    '--p-top': `${spec.top}%`,
+    ...(spec.mobileLeft !== undefined ? { '--p-left-m': `${spec.mobileLeft}%` } : {}),
+    ...(spec.mobileTop !== undefined ? { '--p-top-m': `${spec.mobileTop}%` } : {}),
+    '--p-size': `${spec.size}px`,
     '--p-hi': highlight,
     '--p-core': core,
     '--p-glow': glow,
+    '--p-drift-x': `${spec.driftX}px`,
+    '--p-drift-y': `${spec.driftY}px`,
+    '--p-dur': `${spec.duration}s`,
+    '--p-delay': `${spec.delay}s`,
   } as React.CSSProperties
 
   return (
@@ -281,48 +417,45 @@ function ParticleNode({
       className={`space-particle space-particle--${spec.shape}${spec.mobileVisible ? ' is-mobile-visible' : ''}`}
       style={{ ...particleStyle, x, y, scale }}
     >
-      <motion.div
-        className="space-particle-inner"
-        animate={
-          shouldFloat
-            ? {
-                y: [0, -spec.drift, 0, spec.drift * 0.6, 0],
-                x: [0, spec.drift * 0.45, 0, -spec.drift * 0.45, 0],
-                rotate: spec.shape !== 'orb' ? [0, 12, 0, -10, 0] : 0,
-              }
-            : undefined
-        }
-        transition={{
-          duration: spec.duration,
-          repeat: Infinity,
-          ease: 'easeInOut',
-          delay: spec.delay,
-        }}
-        whileHover={
-          interactive && !prefersReducedMotion
-            ? {
-                scale: 1.45,
-                filter: 'brightness(1.2)',
-                transition: { type: 'spring', stiffness: 360, damping: 18 },
-              }
-            : undefined
-        }
-      />
+      <div className="space-particle-inner">
+        {spec.shape === 'glint' && (
+          <svg className="space-glint-svg" viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M12 1C12.9 8.2 15.8 11.1 23 12C15.8 12.9 12.9 15.8 12 23C11.1 15.8 8.2 12.9 1 12C8.2 11.1 11.1 8.2 12 1Z"
+              fill={highlight}
+            />
+            <circle cx="12" cy="12" r="2.6" fill={core} />
+          </svg>
+        )}
+      </div>
     </motion.div>
   )
 }
 
-export function SpaceParticles({ pointerX, pointerY, interactive, isActive }: SpaceParticlesProps) {
+export function SpaceParticles({
+  stageFastX,
+  stageFastY,
+  stageTrailX,
+  stageTrailY,
+  stageAspectRef,
+  interactive,
+  isActive,
+}: SpaceParticlesProps) {
+  const prefersReducedMotion = useReducedMotion()
+  const paused = !isActive || Boolean(prefersReducedMotion)
+
   return (
-    <div className="layer layer-particles" aria-hidden="true">
+    <div className={`layer layer-particles${paused ? ' is-paused' : ''}`} aria-hidden="true">
       {PARTICLES.map((p) => (
         <ParticleNode
           key={p.id}
           spec={p}
-          pointerX={pointerX}
-          pointerY={pointerY}
+          stageFastX={stageFastX}
+          stageFastY={stageFastY}
+          stageTrailX={stageTrailX}
+          stageTrailY={stageTrailY}
+          stageAspectRef={stageAspectRef}
           interactive={interactive}
-          isActive={isActive}
         />
       ))}
     </div>
