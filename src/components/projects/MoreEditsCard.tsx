@@ -27,9 +27,9 @@ export function MoreEditsCard({
       <div className="work-more-stage">
         <PearlSpume
           background="transparent"
-          scale={layoutVariant === 'full' ? 84 : 74}
+          scale={layoutVariant === 'full' ? 88 : 82}
           count={1500}
-          dissolve={45}
+          dissolve={42}
           hover={100}
           dragSens={89}
           speed={100}
@@ -40,9 +40,7 @@ export function MoreEditsCard({
             height: '100%',
             aspectRatio: 'auto',
           }}
-        />
-
-        <div className="work-more-overlay">
+        >
           <div className="work-more-pill-wrap">
             <button
               type="button"
@@ -84,7 +82,7 @@ export function MoreEditsCard({
               />
             </svg>
           </div>
-        </div>
+        </PearlSpume>
       </div>
 
       <div className="work-card-footer work-more-footer">
@@ -106,7 +104,7 @@ export function MoreEditsCard({
           </svg>
         </span>
         <span className="work-card-title">Upcoming reels &amp; motion cuts</span>
-        <span className="work-more-hint">Hover &amp; drag sphere</span>
+        <span className="work-more-hint">Hover sphere to reveal · drag to spin</span>
       </div>
     </motion.div>
   )

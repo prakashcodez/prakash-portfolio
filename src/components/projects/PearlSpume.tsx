@@ -96,6 +96,8 @@ export interface PearlSpumeProps {
   speed?: number
   advanced?: Partial<Advanced>
   style?: React.CSSProperties
+  /** Optional content rendered physically inside the center (z = 0) of the sphere */
+  children?: React.ReactNode
 }
 
 type RGB = [number, number, number]
@@ -571,12 +573,17 @@ function PearlSpumeBase(rawProps: PearlSpumeProps) {
     speed = 50,
     advanced,
     style,
+    children,
   } = props
   const adv: Advanced = { ...ADVANCED_DEFAULTS, ...(advanced ?? {}) }
   const place: Placement = { ...DEFAULT_PLACEMENT, ...(placement ?? {}) }
 
   const rootRef = useRef<HTMLDivElement>(null)
+  const backCanvasRef = useRef<HTMLCanvasElement>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
+  const hasInnerSlot = Boolean(children)
+  const hasInnerRef = useRef(hasInnerSlot)
+  hasInnerRef.current = hasInnerSlot
   const touchRef = useRef<HTMLDivElement>(null)
   const grainRef = useRef<HTMLDivElement>(null)
   const liveRef = useRef<Live | null>(null)
@@ -604,7 +611,9 @@ function PearlSpumeBase(rawProps: PearlSpumeProps) {
   useEffect(() => {
     const root = rootRef.current
     const canvas = canvasRef.current
+    const backCanvas = backCanvasRef.current
     if (!root || !canvas) return
+    const backCtx = backCanvas ? backCanvas.getContext('2d') : null
     const touch = touchRef.current
     const grainEl = grainRef.current
 
@@ -720,6 +729,8 @@ function PearlSpumeBase(rawProps: PearlSpumeProps) {
     }
     const onDown = (e: PointerEvent) => {
       onMove(e)
+      // Preserve interactive clicks on buttons/links seated inside the sphere
+      if ((e.target as HTMLElement | null)?.closest('button, a')) return
       ptr.down = true
       const L = liveRef.current
       if (L && Math.max(0, L.dragSens) > 0) {
@@ -1009,6 +1020,10 @@ function PearlSpumeBase(rawProps: PearlSpumeProps) {
         const bh = Math.max(1, Math.round(h * s))
         if (canvas.width !== bw) canvas.width = bw
         if (canvas.height !== bh) canvas.height = bh
+        if (backCanvas) {
+          if (backCanvas.width !== bw) backCanvas.width = bw
+          if (backCanvas.height !== bh) backCanvas.height = bh
+        }
       }
       if (ptr.moved && rect && rect.width > 0 && rect.height > 0) {
         ptr.u = (ptr.cx - rect.left) / rect.width
@@ -1176,9 +1191,9 @@ function PearlSpumeBase(rawProps: PearlSpumeProps) {
       const glowScale = 1 + Math.max(0, adv.glowSize) / 100
       const blurK = (Math.max(0, adv.depthBlur) / 100) * 0.03 * R
       const press = 1 + ep.d * hk * 0.8
-      const rr0 = 0.4 * (1 + 0.35 * ep.d)
+      const rr0 = (hasInnerRef.current ? 0.54 : 0.4) * (1 + 0.35 * ep.d)
       const rrInv = 1 / (rr0 * rr0)
-      const repK = 0.35 * pow * (1 + 0.6 * ep.d)
+      const repK = (hasInnerRef.current ? 0.54 : 0.35) * pow * (1 + 0.6 * ep.d)
       const margin = Math.max(glowScale, 1.2)
 
       const X = B.X
@@ -1337,14 +1352,17 @@ function PearlSpumeBase(rawProps: PearlSpumeProps) {
       const rows = Math.max(1, Math.ceil(N / PER_ROW))
       if (data.length < rows * TEX_W * 4) data = new Float32Array(rows * TEX_W * 4)
       let m = 0
+      let split = 0
       let x0 = w
       let y0 = h
       let x1b = 0
       let y1b = 0
       for (let a = 0; a < N; a++) {
-        const o = order[a] * FLOATS
+        const idx = order[a]
+        const o = idx * FLOATS
         const sr = rec[o + 2]
         if (sr <= 0) continue
+        if (zA[idx] <= 0) split = m + 1
         const q = m * FLOATS
         for (let c = 0; c < FLOATS; c++) data[q + c] = rec[o + c]
         const e = sr * glowScale + 2
@@ -1423,6 +1441,7 @@ function PearlSpumeBase(rawProps: PearlSpumeProps) {
       g.disable(g.SCISSOR_TEST)
       g.clearColor(0, 0, 0, 0)
       g.clear(g.COLOR_BUFFER_BIT)
+      const splitPasses = hasInnerRef.current && backCtx !== null
       if (m > 0) {
         if (glowReady) {
           const sx0 = Math.max(0, Math.floor(x0 * pxs))
@@ -1450,7 +1469,26 @@ function PearlSpumeBase(rawProps: PearlSpumeProps) {
         u2(g, G.bead, 'uBuf', bw, bh)
         u1(g, G.bead, 'uBloom', glowReady ? BLOOM_OVER : 0)
         u2(g, G.bead, 'uLight', BEAD_LIGHT_X * cr - BEAD_LIGHT_Y * srl, BEAD_LIGHT_X * srl + BEAD_LIGHT_Y * cr)
-        g.drawArrays(g.TRIANGLES, 0, m * 6)
+
+        if (splitPasses) {
+          // Pass A: back-wall beads (z <= 0) + bloom copied behind the inner slot
+          if (split > 0) {
+            g.drawArrays(g.TRIANGLES, 0, split * 6)
+          }
+          backCtx.globalCompositeOperation = 'copy'
+          backCtx.drawImage(canvas, 0, 0)
+
+          // Pass B: front-wall beads (z > 0) rendered in front of the inner slot
+          g.clear(g.COLOR_BUFFER_BIT)
+          const frontCount = m - split
+          if (frontCount > 0) {
+            g.drawArrays(g.TRIANGLES, split * 6, frontCount * 6)
+          }
+        } else {
+          g.drawArrays(g.TRIANGLES, 0, m * 6)
+        }
+      } else if (splitPasses) {
+        backCtx.clearRect(0, 0, bw, bh)
       }
 
       const easing =
@@ -1504,6 +1542,33 @@ function PearlSpumeBase(rawProps: PearlSpumeProps) {
       }}
     >
       <canvas
+        ref={backCanvasRef}
+        style={{
+          position: 'absolute',
+          left: 0,
+          top: 0,
+          width: '100%',
+          height: '100%',
+          display: hasInnerSlot ? 'block' : 'none',
+          zIndex: 1,
+          pointerEvents: 'none',
+        }}
+      />
+      {children && (
+        <div
+          style={{
+            position: 'absolute',
+            inset: 0,
+            zIndex: 2,
+            display: 'grid',
+            placeItems: 'center',
+            pointerEvents: 'none',
+          }}
+        >
+          {children}
+        </div>
+      )}
+      <canvas
         ref={canvasRef}
         style={{
           position: 'absolute',
@@ -1512,6 +1577,8 @@ function PearlSpumeBase(rawProps: PearlSpumeProps) {
           width: '100%',
           height: '100%',
           display: 'block',
+          zIndex: 3,
+          pointerEvents: 'none',
         }}
       />
       <div
