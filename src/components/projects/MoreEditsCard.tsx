@@ -5,15 +5,11 @@ import { PearlSpume } from './PearlSpume'
 interface MoreEditsCardProps {
   layoutVariant: 'span2' | 'span1' | 'full'
   reducedMotion: boolean
-  onAction: () => void
-  actionLabel: string
 }
 
 export function MoreEditsCard({
   layoutVariant,
   reducedMotion,
-  onAction,
-  actionLabel,
 }: MoreEditsCardProps) {
   return (
     <motion.div
@@ -27,7 +23,7 @@ export function MoreEditsCard({
       <div className="work-more-stage">
         <PearlSpume
           background="transparent"
-          scale={layoutVariant === 'full' ? 88 : 82}
+          scale={88}
           count={1500}
           dissolve={42}
           hover={100}
@@ -42,12 +38,7 @@ export function MoreEditsCard({
           }}
         >
           <div className="work-more-pill-wrap">
-            <button
-              type="button"
-              className="work-more-pill"
-              onClick={onAction}
-              aria-label={actionLabel}
-            >
+            <div className="work-more-pill" role="status" aria-live="polite">
               <span className="work-more-pill-socket" aria-hidden="true">
                 <svg className="work-more-spinner" viewBox="0 0 20 20" fill="none">
                   <circle
@@ -65,22 +56,8 @@ export function MoreEditsCard({
                   />
                 </svg>
               </span>
-              <span className="work-more-pill-text">More edits loading...</span>
-            </button>
-
-            <svg
-              className="work-more-sparkles"
-              viewBox="0 0 20 28"
-              fill="none"
-              aria-hidden="true"
-            >
-              <path
-                d="M3 7 14 2M4 14h12M3 21l11 5"
-                stroke="#C7D2FE"
-                strokeWidth="1.9"
-                strokeLinecap="round"
-              />
-            </svg>
+              <span className="work-more-pill-text">More loading...</span>
+            </div>
           </div>
         </PearlSpume>
       </div>

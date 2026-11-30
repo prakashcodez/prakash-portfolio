@@ -44,14 +44,20 @@ export function BrandP({ className }: { className?: string }) {
   )
 }
 
+export const PLAY_TRIANGLE_PATH =
+  'M7.6 4.8C6.3 4.05 4.7 4.98 4.7 6.48V17.52C4.7 19.02 6.3 19.95 7.6 19.2L17.4 13.68C18.72 12.93 18.72 11.07 17.4 10.32L7.6 4.8Z'
+
 /** Smooth rounded play triangle */
 export function PlayTriangle({ className }: { className?: string }) {
   return (
     <svg className={className} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-      <path d="M7.6 4.8C6.3 4.05 4.7 4.98 4.7 6.48V17.52C4.7 19.02 6.3 19.95 7.6 19.2L17.4 13.68C18.72 12.93 18.72 11.07 17.4 10.32L7.6 4.8Z" />
+      <path d={PLAY_TRIANGLE_PATH} />
     </svg>
   )
 }
+
+export const RESUME_DOWNLOAD_PATH =
+  'M6.4 2.6h7.4l4.8 4.8v12.2a2 2 0 0 1-2 2H6.4a2 2 0 0 1-2-2V4.6a2 2 0 0 1 2-2Zm4.1 6.7a.8.8 0 0 0-.8.8v3.7H7.8a.6.6 0 0 0-.45 1l3.65 4.05a.7.7 0 0 0 1 0l3.65-4.05a.6.6 0 0 0-.45-1h-1.9v-3.7a.8.8 0 0 0-.8-.8h-2Z'
 
 /** Crisp solid resume document with downward arrow cutout for Mohair CTA */
 export function DownloadIcon({ className }: { className?: string }) {
@@ -62,11 +68,19 @@ export function DownloadIcon({ className }: { className?: string }) {
       fill="currentColor"
       aria-hidden="true"
     >
-      <path
-        fillRule="evenodd"
-        clipRule="evenodd"
-        d="M6.4 2.6h7.4l4.8 4.8v12.2a2 2 0 0 1-2 2H6.4a2 2 0 0 1-2-2V4.6a2 2 0 0 1 2-2Zm4.1 6.7a.8.8 0 0 0-.8.8v3.7H7.8a.6.6 0 0 0-.45 1l3.65 4.05a.7.7 0 0 0 1 0l3.65-4.05a.6.6 0 0 0-.45-1h-1.9v-3.7a.8.8 0 0 0-.8-.8h-2Z"
-      />
+      <path fillRule="evenodd" clipRule="evenodd" d={RESUME_DOWNLOAD_PATH} />
+    </svg>
+  )
+}
+
+export const GITHUB_MARK_PATH =
+  'M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2Z'
+
+/** GitHub Octocat mark */
+export function GitHubIcon({ className }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d={GITHUB_MARK_PATH} />
     </svg>
   )
 }

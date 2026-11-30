@@ -1,6 +1,6 @@
 /* ==========================================================
    COSMIC CUTZ SHOWCASE (#cosmic-cutz)
-   Soft right-side faded autumn tree backdrop + 3D left-tilted dashboard + floating parallax pills
+   3D left-tilted dashboard + tightly docked floating parallax pills on studio canvas
    ========================================================== */
 
 .cosmic-cutz-section {
@@ -9,112 +9,6 @@
   padding: 36px 0 72px;
   overflow: hidden;
   scroll-margin-top: 88px;
-}
-
-/* Right-side only ambient autumn tree landscape — zero bleed into left copy column, seamless outer fades */
-.cc-tree-backdrop {
-  position: absolute;
-  top: 18px;
-  right: 0;
-  bottom: 18px;
-  left: 46%;
-  pointer-events: none;
-  z-index: 0;
-}
-
-.cc-tree-portal {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-  -webkit-mask-image:
-    linear-gradient(
-      to right,
-      transparent 0%,
-      transparent 10%,
-      rgba(0, 0, 0, 0.35) 26%,
-      rgba(0, 0, 0, 0.92) 54%,
-      #000 76%,
-      rgba(0, 0, 0, 0.65) 90%,
-      transparent 100%
-    ),
-    linear-gradient(
-      to bottom,
-      transparent 0%,
-      transparent 10%,
-      rgba(0, 0, 0, 0.72) 28%,
-      #000 54%,
-      rgba(0, 0, 0, 0.72) 76%,
-      transparent 94%,
-      transparent 100%
-    );
-  mask-image:
-    linear-gradient(
-      to right,
-      transparent 0%,
-      transparent 10%,
-      rgba(0, 0, 0, 0.35) 26%,
-      rgba(0, 0, 0, 0.92) 54%,
-      #000 76%,
-      rgba(0, 0, 0, 0.65) 90%,
-      transparent 100%
-    ),
-    linear-gradient(
-      to bottom,
-      transparent 0%,
-      transparent 10%,
-      rgba(0, 0, 0, 0.72) 28%,
-      #000 54%,
-      rgba(0, 0, 0, 0.72) 76%,
-      transparent 94%,
-      transparent 100%
-    );
-  -webkit-mask-composite: source-in;
-  mask-composite: intersect;
-}
-
-.cc-tree-img {
-  width: 106%;
-  height: 106%;
-  margin: -3% 0 0 -3%;
-  display: block;
-  object-fit: cover;
-  object-position: right center;
-  opacity: 0.54;
-  filter: contrast(1.18) saturate(1.1);
-  will-change: transform;
-}
-
-/* Stationary soft vignette guarantees zero harsh edges even at max parallax travel */
-.cc-tree-edge-seal {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background:
-    linear-gradient(
-      to bottom,
-      var(--canvas-light-bg) 0%,
-      rgba(246, 248, 252, 0.86) 8%,
-      rgba(246, 248, 252, 0) 26%
-    ),
-    linear-gradient(
-      to top,
-      var(--canvas-light-bg) 0%,
-      rgba(246, 248, 252, 0.88) 9%,
-      rgba(246, 248, 252, 0) 28%
-    ),
-    linear-gradient(
-      to right,
-      var(--canvas-light-bg) 0%,
-      rgba(246, 248, 252, 0.85) 14%,
-      rgba(246, 248, 252, 0) 38%
-    ),
-    linear-gradient(
-      to left,
-      var(--canvas-light-bg) 0%,
-      rgba(246, 248, 252, 0.75) 6%,
-      rgba(246, 248, 252, 0) 18%
-    );
 }
 
 .cc-layout {
@@ -198,92 +92,20 @@
 .cc-actions-row {
   display: flex;
   align-items: center;
+  overflow: visible;
+  padding-top: 4px;
 }
 
-/* GitHub Explore CTA matching studio frosted launch aesthetic — zero play button or flat generic arrow */
-.cc-explore-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 10px 11px 10px 15px;
-  border-radius: 999px;
-  border: 1px solid rgba(147, 197, 253, 0.58);
-  background: rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  box-shadow:
-    inset 0 1px 1px rgba(255, 255, 255, 0.96),
-    0 10px 24px rgba(37, 99, 235, 0.1);
-  font-family: inherit;
-  font-size: 0.92rem;
-  font-weight: 600;
-  color: var(--ink-studio);
-  text-decoration: none;
-  cursor: pointer;
-  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease, color 180ms ease;
+.cc-explore-mohair {
+  font-size: clamp(0.92rem, 1.05vw, 1.02rem);
+  min-width: auto;
+  padding: 0.68em 1.55em;
 }
 
-.cc-explore-gh {
-  display: inline-grid;
-  place-items: center;
-  width: 20px;
-  height: 20px;
-  color: #0d172a;
-  flex: 0 0 auto;
-  transition: color 180ms ease, transform 180ms ease;
-}
-
-.cc-explore-gh svg {
-  width: 19px;
-  height: 19px;
-  display: block;
-}
-
-.cc-explore-launch {
-  width: 28px;
-  height: 28px;
-  border-radius: 999px;
-  background: rgba(20, 119, 245, 0.12);
-  color: #1477f5;
-  display: grid;
-  place-items: center;
-  flex: 0 0 auto;
-  transition: background-color 180ms ease, color 180ms ease;
-}
-
-.cc-explore-launch svg {
-  width: 14px;
-  height: 14px;
-  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.cc-explore-link:hover {
-  transform: translateY(-2px);
-  border-color: rgba(37, 99, 235, 0.48);
-  color: var(--studio-cobalt-deep);
-  box-shadow:
-    inset 0 1px 1px #ffffff,
-    0 14px 30px rgba(37, 99, 235, 0.16);
-}
-
-.cc-explore-link:hover .cc-explore-gh {
-  color: #1477f5;
-  transform: scale(1.06);
-}
-
-.cc-explore-link:hover .cc-explore-launch {
-  background: #1477f5;
-  color: #ffffff;
-}
-
-.cc-explore-link:hover .cc-explore-launch svg {
-  transform: translate(2px, -2px);
-}
-
-/* Right Stage: Left-tilted 3D UI Window + Staggered Floating Pills */
+/* Right Stage: Left-tilted 3D UI Window + 4 Docked Floating Pills */
 .cc-stage {
   position: relative;
-  padding: 28px 14px 36px 24px;
+  padding: 20px 12px 24px 16px;
   perspective: 1200px;
 }
 
@@ -308,7 +130,7 @@
   height: auto;
 }
 
-/* Staggered asymmetric left-tilted 3D floating UI pills */
+/* Staggered asymmetric left-tilted 3D floating UI pills docking closely to dashboard edges */
 .cc-float-pill {
   position: absolute;
   z-index: 4;
@@ -319,34 +141,45 @@
 .cc-float-pill-inner {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  padding: 10px 16px 10px 12px;
-  border-radius: 16px;
+  gap: 9px;
+  padding: 9px 14px 9px 11px;
+  border-radius: 15px;
   border: 1px solid rgba(255, 255, 255, 0.94);
-  background: rgba(255, 255, 255, 0.92);
+  background: rgba(255, 255, 255, 0.94);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   box-shadow:
     inset 0 1.5px 1px #ffffff,
     0 16px 34px rgba(15, 23, 42, 0.14),
-    0 4px 10px rgba(37, 99, 235, 0.07);
+    0 4px 10px rgba(37, 99, 235, 0.08);
 }
 
 .cc-float-pill--autoclip {
-  top: 4px;
-  left: 8%;
+  top: 8px;
+  left: 5%;
   animation: cc-pill-float-a 5.8s ease-in-out infinite;
 }
 
 .cc-float-pill--autoclip .cc-float-pill-inner {
   transform: rotate(-3deg);
-  border-color: rgba(196, 181, 253, 0.75);
+  border-color: rgba(196, 181, 253, 0.78);
+}
+
+.cc-float-pill--captions {
+  top: 18px;
+  right: 2%;
+  animation: cc-pill-float-b 6.2s ease-in-out infinite;
+}
+
+.cc-float-pill--captions .cc-float-pill-inner {
+  transform: rotate(-2.2deg);
+  border-color: rgba(147, 197, 253, 0.85);
 }
 
 .cc-float-pill--editclip {
-  top: 46%;
-  right: -4px;
-  animation: cc-pill-float-b 6.4s ease-in-out infinite;
+  bottom: 54px;
+  right: 1%;
+  animation: cc-pill-float-c 6.4s ease-in-out infinite;
 }
 
 .cc-float-pill--editclip .cc-float-pill-inner {
@@ -355,9 +188,9 @@
 }
 
 .cc-float-pill--export {
-  bottom: 10px;
-  left: 12%;
-  animation: cc-pill-float-c 6.9s ease-in-out infinite;
+  bottom: 12px;
+  left: 7%;
+  animation: cc-pill-float-a 6.9s ease-in-out infinite reverse;
 }
 
 .cc-float-pill--export .cc-float-pill-inner {
@@ -366,8 +199,8 @@
 }
 
 .cc-float-badge {
-  width: 30px;
-  height: 30px;
+  width: 28px;
+  height: 28px;
   border-radius: 9px;
   display: grid;
   place-items: center;
@@ -375,13 +208,18 @@
 }
 
 .cc-float-badge svg {
-  width: 17px;
-  height: 17px;
+  width: 16px;
+  height: 16px;
 }
 
 .cc-float-badge--violet {
   background: linear-gradient(145deg, #f3e8ff, #ddd6fe);
   color: #6d28d9;
+}
+
+.cc-float-badge--cobalt {
+  background: linear-gradient(145deg, #eff6ff, #bfdbfe);
+  color: #2563eb;
 }
 
 .cc-float-badge--emerald {
@@ -438,14 +276,8 @@
     gap: 32px;
   }
 
-  .cc-tree-backdrop {
-    left: 16%;
-    top: 48%;
-    bottom: 12px;
-  }
-
   .cc-stage {
-    padding: 20px 10px 30px;
+    padding: 18px 10px 26px;
   }
 }
 
@@ -457,12 +289,6 @@
   .cc-whatido-grid {
     grid-template-columns: 1fr;
     gap: 12px;
-  }
-
-  .cc-tree-backdrop {
-    left: 8%;
-    top: 60%;
-    bottom: 8px;
   }
 
   .cc-float-pill-inner {
@@ -491,7 +317,13 @@
     left: 4%;
   }
 
+  .cc-float-pill--captions {
+    top: 8px;
+    right: 2px;
+  }
+
   .cc-float-pill--editclip {
+    bottom: 42px;
     right: 0;
   }
 
@@ -502,14 +334,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .cc-explore-link,
-  .cc-explore-gh,
-  .cc-explore-launch,
-  .cc-explore-launch svg {
-    transition: none;
-  }
-
   .cc-float-pill--autoclip,
+  .cc-float-pill--captions,
   .cc-float-pill--editclip,
   .cc-float-pill--export {
     animation: none;

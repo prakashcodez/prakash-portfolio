@@ -1,6 +1,13 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { useReducedMotion } from 'motion/react'
-import { DownloadIcon, PlayTriangle } from '../shared/Icons'
+import {
+  DownloadIcon,
+  GITHUB_MARK_PATH,
+  GitHubIcon,
+  PLAY_TRIANGLE_PATH,
+  PlayTriangle,
+  RESUME_DOWNLOAD_PATH,
+} from '../shared/Icons'
 
 const MAX_DPR = 1.5
 const PIXEL_CAP = 2.6e6
@@ -48,17 +55,14 @@ const BRUSH_SIGMA = 0.3
 const BRUSH_GAIN = 0.55
 const BRUSH_MAX = 1.6
 
-const PLAY_TRIANGLE_PATH =
-  'M7.6 4.8C6.3 4.05 4.7 4.98 4.7 6.48V17.52C4.7 19.02 6.3 19.95 7.6 19.2L17.4 13.68C18.72 12.93 18.72 11.07 17.4 10.32L7.6 4.8Z'
-
-const RESUME_DOWNLOAD_PATH =
-  'M6.4 2.6h7.4l4.8 4.8v12.2a2 2 0 0 1-2 2H6.4a2 2 0 0 1-2-2V4.6a2 2 0 0 1 2-2Zm4.1 6.7a.8.8 0 0 0-.8.8v3.7H7.8a.6.6 0 0 0-.45 1l3.65 4.05a.7.7 0 0 0 1 0l3.65-4.05a.6.6 0 0 0-.45-1h-1.9v-3.7a.8.8 0 0 0-.8-.8h-2Z'
-
 export interface MohairButtonProps {
   label?: string
-  icon?: 'play' | 'download'
+  icon?: 'play' | 'download' | 'github'
   variant?: 'primary' | 'secondary'
-  onClick: () => void
+  onClick?: () => void
+  href?: string
+  target?: string
+  rel?: string
   className?: string
   furColor?: string
   tipColor?: string
@@ -727,6 +731,9 @@ export function MohairButton({
   icon = 'play',
   variant = 'primary',
   onClick,
+  href,
+  target,
+  rel,
   className = '',
   furColor = '#3B78F2',
   tipColor = '#B8E4FF',
@@ -743,7 +750,7 @@ export function MohairButton({
   glow = 26,
   ambient = 0.4,
 }: MohairButtonProps) {
-  const buttonRef = useRef<HTMLButtonElement>(null)
+  const buttonRef = useRef<HTMLElement | null>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const labelTextRef = useRef<HTMLSpanElement>(null)
   const prefersReducedMotion = useReducedMotion()
@@ -1000,6 +1007,14 @@ export function MohairButton({
         } else {
           labelCtx.fillRect(5, 3, 14, 18)
         }
+      } else if (propsRef.current.icon === 'github') {
+        if (typeof Path2D !== 'undefined') {
+          labelCtx.fill(new Path2D(GITHUB_MARK_PATH))
+        } else {
+          labelCtx.beginPath()
+          labelCtx.arc(12, 12, 9, 0, Math.PI * 2)
+          labelCtx.fill()
+        }
       } else if (typeof Path2D !== 'undefined') {
         labelCtx.fill(new Path2D(PLAY_TRIANGLE_PATH))
       } else {
@@ -1253,7 +1268,7 @@ export function MohairButton({
     }
   }, [label, icon, isWebglReady])
 
-  function updatePointerFromEvent(e: React.PointerEvent<HTMLButtonElement>) {
+  function updatePointerFromEvent(e: React.PointerEvent<HTMLElement>) {
     if (prefersReducedMotion || e.pointerType === 'touch') return
     const rect = e.currentTarget.getBoundingClientRect()
     if (!rect.width || !rect.height) return
@@ -1281,7 +1296,7 @@ export function MohairButton({
     s.activeDirty = true
   }
 
-  function handlePointerDown(e: React.PointerEvent<HTMLButtonElement>) {
+  function handlePointerDown(e: React.PointerEvent<HTMLElement>) {
     if (prefersReducedMotion) return
     updatePointerFromEvent(e)
     simRef.current.pressTarget = 1
@@ -1293,22 +1308,22 @@ export function MohairButton({
     simRef.current.activeDirty = true
   }
 
-  return (
-    <button
-      ref={buttonRef}
-      type="button"
-      onClick={onClick}
-      onPointerEnter={updatePointerFromEvent}
-      onPointerMove={updatePointerFromEvent}
-      onPointerLeave={handlePointerLeave}
-      onPointerDown={handlePointerDown}
-      onPointerUp={handlePointerUp}
-      onPointerCancel={handlePointerLeave}
-      className={`cta-button cta-${variant} mohair-cta${isWebglReady ? ' is-webgl' : ''}${
-        className ? ` ${className}` : ''
-      }`}
-      aria-label={label}
-    >
+  const sharedProps = {
+    onClick,
+    onPointerEnter: updatePointerFromEvent,
+    onPointerMove: updatePointerFromEvent,
+    onPointerLeave: handlePointerLeave,
+    onPointerDown: handlePointerDown,
+    onPointerUp: handlePointerUp,
+    onPointerCancel: handlePointerLeave,
+    className: `cta-button cta-${variant} mohair-cta${isWebglReady ? ' is-webgl' : ''}${
+      className ? ` ${className}` : ''
+    }`,
+    'aria-label': label,
+  }
+
+  const innerContent = (
+    <>
       {!isWebglReady && <span className="cta-glass-sheen" aria-hidden="true" />}
       {isWebglReady && (
         <canvas ref={canvasRef} className="mohair-cta-canvas" aria-hidden="true" />
@@ -1316,11 +1331,41 @@ export function MohairButton({
       <span className="mohair-cta-sizer" aria-hidden="true">
         {icon === 'download' ? (
           <DownloadIcon className="cta-icon cta-icon-download" />
+        ) : icon === 'github' ? (
+          <GitHubIcon className="cta-icon" />
         ) : (
           <PlayTriangle className="cta-icon" />
         )}
         <span ref={labelTextRef}>{label}</span>
       </span>
+    </>
+  )
+
+  if (href) {
+    return (
+      <a
+        ref={(node) => {
+          buttonRef.current = node
+        }}
+        href={href}
+        target={target}
+        rel={rel}
+        {...sharedProps}
+      >
+        {innerContent}
+      </a>
+    )
+  }
+
+  return (
+    <button
+      ref={(node) => {
+        buttonRef.current = node
+      }}
+      type="button"
+      {...sharedProps}
+    >
+      {innerContent}
     </button>
   )
 }

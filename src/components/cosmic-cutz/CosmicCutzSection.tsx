@@ -8,6 +8,7 @@ import {
   useTransform,
 } from 'motion/react'
 import { TextRepel } from '../about/TextRepel'
+import { MohairButton } from '../hero/MohairButton'
 
 const CC_ASSETS = `${import.meta.env.BASE_URL}assets/cosmic-cutz/`
 const COSMIC_CUTZ_GITHUB_URL =
@@ -115,14 +116,6 @@ export function CosmicCutzSection() {
     offset: ['start end', 'end start'],
   })
 
-  // Layer 0 (Right-side autumn tree landscape): deepest backdrop plane
-  const treeX = useTransform(springX, [-1, 1], [-10, 10])
-  const treePtrY = useTransform(springY, [-1, 1], [-8, 8])
-  const treeScrollY = useTransform(scrollYProgress, [0, 1], [16, -16])
-  const treeY = useTransform([treePtrY, treeScrollY], ([p, s]: number[]) =>
-    prefersReducedMotion ? 0 : p + s,
-  )
-
   // Layer 1 (Dashboard frame): tilted naturally toward the left with pointer + scroll 3D parallax
   const dashX = useTransform(springX, [-1, 1], [-16, 16])
   const dashPtrY = useTransform(springY, [-1, 1], [-10, 10])
@@ -133,24 +126,32 @@ export function CosmicCutzSection() {
   const dashRotateY = useTransform(springX, [-1, 1], [-13, -7])
   const dashRotateX = useTransform(springY, [-1, 1], [5.5, 1.5])
 
-  // Layer 2 (3 scattered staggered floating pills): asymmetric 3D foreground parallax velocities
-  const pillAutoX = useTransform(springX, [-1, 1], [-24, 24])
-  const pillAutoPtrY = useTransform(springY, [-1, 1], [-16, 16])
-  const pillAutoScrollY = useTransform(scrollYProgress, [0, 1], [30, -30])
+  // Layer 2 (4 staggered floating pills hugging the dashboard corners): asymmetric foreground velocities
+  const pillAutoX = useTransform(springX, [-1, 1], [-22, 22])
+  const pillAutoPtrY = useTransform(springY, [-1, 1], [-15, 15])
+  const pillAutoScrollY = useTransform(scrollYProgress, [0, 1], [26, -26])
   const pillAutoY = useTransform([pillAutoPtrY, pillAutoScrollY], ([p, s]: number[]) =>
     prefersReducedMotion ? 0 : p + s,
   )
 
-  const pillEditX = useTransform(springX, [-1, 1], [-34, 34])
-  const pillEditPtrY = useTransform(springY, [-1, 1], [-20, 20])
-  const pillEditScrollY = useTransform(scrollYProgress, [0, 1], [38, -38])
+  const pillCaptionsX = useTransform(springX, [-1, 1], [-28, 28])
+  const pillCaptionsPtrY = useTransform(springY, [-1, 1], [-18, 18])
+  const pillCaptionsScrollY = useTransform(scrollYProgress, [0, 1], [32, -32])
+  const pillCaptionsY = useTransform(
+    [pillCaptionsPtrY, pillCaptionsScrollY],
+    ([p, s]: number[]) => (prefersReducedMotion ? 0 : p + s),
+  )
+
+  const pillEditX = useTransform(springX, [-1, 1], [-32, 32])
+  const pillEditPtrY = useTransform(springY, [-1, 1], [-19, 19])
+  const pillEditScrollY = useTransform(scrollYProgress, [0, 1], [36, -36])
   const pillEditY = useTransform([pillEditPtrY, pillEditScrollY], ([p, s]: number[]) =>
     prefersReducedMotion ? 0 : p + s,
   )
 
-  const pillExportX = useTransform(springX, [-1, 1], [-42, 42])
-  const pillExportPtrY = useTransform(springY, [-1, 1], [-26, 26])
-  const pillExportScrollY = useTransform(scrollYProgress, [0, 1], [44, -44])
+  const pillExportX = useTransform(springX, [-1, 1], [-38, 38])
+  const pillExportPtrY = useTransform(springY, [-1, 1], [-22, 22])
+  const pillExportScrollY = useTransform(scrollYProgress, [0, 1], [40, -40])
   const pillExportY = useTransform([pillExportPtrY, pillExportScrollY], ([p, s]: number[]) =>
     prefersReducedMotion ? 0 : p + s,
   )
@@ -188,21 +189,6 @@ export function CosmicCutzSection() {
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
     >
-      {/* Right-side only atmospheric tree backdrop with multi-edge vignette fade into #f6f8fc */}
-      <div className="cc-tree-backdrop" aria-hidden="true">
-        <div className="cc-tree-portal">
-          <motion.img
-            src={`${CC_ASSETS}tree-landscape.webp`}
-            alt=""
-            className="cc-tree-img"
-            loading="lazy"
-            decoding="async"
-            style={prefersReducedMotion ? undefined : { x: treeX, y: treeY }}
-          />
-          <div className="cc-tree-edge-seal" />
-        </div>
-      </div>
-
       <div className="section-container cc-layout">
         {/* Left Column: Intro, What I Do-styled equal tiles, and GitHub Explore link */}
         <motion.div className="cc-copy-col" {...revealProps}>
@@ -246,25 +232,20 @@ export function CosmicCutzSection() {
           </ul>
 
           <div className="cc-actions-row">
-            <a
+            <MohairButton
+              label="Explore Project"
+              icon="github"
+              variant="primary"
               href={COSMIC_CUTZ_GITHUB_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="cc-explore-link"
-            >
-              <span className="cc-explore-gh" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2Z" />
-                </svg>
-              </span>
-              <span>Explore project</span>
-              <span className="cc-explore-launch" aria-hidden="true">
-                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M4.75 11.25 11.25 4.75" />
-                  <path d="M6.25 4.75h5v5" />
-                </svg>
-              </span>
-            </a>
+              className="cc-explore-mohair"
+              furColor="#3B78F2"
+              tipColor="#DCEBFF"
+              shadow={22}
+              glow={14}
+              ambient={0.48}
+            />
           </div>
         </motion.div>
 
@@ -297,7 +278,7 @@ export function CosmicCutzSection() {
             </div>
           </motion.div>
 
-          {/* Staggered Floating Pill 1: Upper-Left tilted Auto-Clip */}
+          {/* Staggered Floating Pill 1: Upper-Left tilted Auto-Clip hugging dashboard */}
           <motion.div
             className="cc-float-pill cc-float-pill--autoclip"
             aria-hidden="true"
@@ -315,7 +296,24 @@ export function CosmicCutzSection() {
             </div>
           </motion.div>
 
-          {/* Staggered Floating Pill 2: Mid-Right tilted Edit Clip */}
+          {/* Staggered Floating Pill 2: Upper-Right tilted Captions hugging monitor */}
+          <motion.div
+            className="cc-float-pill cc-float-pill--captions"
+            aria-hidden="true"
+            style={prefersReducedMotion ? undefined : { x: pillCaptionsX, y: pillCaptionsY }}
+          >
+            <div className="cc-float-pill-inner">
+              <span className="cc-float-badge cc-float-badge--cobalt">
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                  <rect x="2.8" y="4.2" width="14.4" height="11.6" rx="2.6" />
+                  <path d="M6.2 9.4h4.4M12.2 9.4h1.8M6.2 12.6h2.4M10.2 12.6h3.8" />
+                </svg>
+              </span>
+              <span className="cc-float-label">Captions</span>
+            </div>
+          </motion.div>
+
+          {/* Staggered Floating Pill 3: Lower-Right tilted Edit Clip hugging frame */}
           <motion.div
             className="cc-float-pill cc-float-pill--editclip"
             aria-hidden="true"
@@ -332,7 +330,7 @@ export function CosmicCutzSection() {
             </div>
           </motion.div>
 
-          {/* Staggered Floating Pill 3: Bottom-Left tilted Export */}
+          {/* Staggered Floating Pill 4: Bottom-Left tilted Export hugging timeline */}
           <motion.div
             className="cc-float-pill cc-float-pill--export"
             aria-hidden="true"

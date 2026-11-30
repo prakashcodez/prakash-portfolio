@@ -140,7 +140,7 @@ export function SelectedWorkSection({ onNavigateContact }: SelectedWorkSectionPr
 
           <div className="projects-header-aside">
             <div ref={astroRef} className="projects-astronaut-stage" aria-hidden="true">
-              {/* Soft back cloud layer with gentle pointer & scroll parallax */}
+              {/* Soft back cloud bank seated cleanly behind the coding island */}
               <motion.div
                 className="projects-cloud-layer projects-cloud-layer--back"
                 style={prefersReducedMotion ? undefined : { x: cloudBackX, y: cloudBackY }}
@@ -154,7 +154,7 @@ export function SelectedWorkSection({ onNavigateContact }: SelectedWorkSectionPr
                 />
               </motion.div>
 
-              {/* Floating coding astronaut on rocky waterfall island */}
+              {/* Centered, crisp, unfaded coding astronaut on floating waterfall island */}
               <motion.div
                 className="projects-astronaut-float-wrap"
                 style={prefersReducedMotion ? undefined : { x: astroX, y: astroY }}
@@ -174,13 +174,26 @@ export function SelectedWorkSection({ onNavigateContact }: SelectedWorkSectionPr
                 />
               </motion.div>
 
-              {/* Foreground fading mist cloud cradling waterfall base */}
+              {/* Flanking foreground parallax clouds framing lower corners without veiling waterfall */}
               <motion.div
-                className="projects-cloud-layer projects-cloud-layer--front"
+                className="projects-cloud-layer projects-cloud-layer--front-left"
                 style={prefersReducedMotion ? undefined : { x: cloudFrontX, y: cloudFrontY }}
               >
                 <img
-                  src={`${BASE_ASSETS}clouds/bank-b.webp`}
+                  src={`${BASE_ASSETS}clouds/cloud-02.webp`}
+                  alt=""
+                  className="projects-cloud-img projects-cloud-img--front"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </motion.div>
+
+              <motion.div
+                className="projects-cloud-layer projects-cloud-layer--front-right"
+                style={prefersReducedMotion ? undefined : { x: cloudFrontX, y: cloudFrontY }}
+              >
+                <img
+                  src={`${BASE_ASSETS}clouds/cloud-01.webp`}
                   alt=""
                   className="projects-cloud-img projects-cloud-img--front"
                   loading="lazy"
@@ -287,18 +300,6 @@ export function SelectedWorkSection({ onNavigateContact }: SelectedWorkSectionPr
                       : 'full'
                 }
                 reducedMotion={prefersReducedMotion}
-                actionLabel={
-                  catalog.channelUrl
-                    ? 'More edits loading — visit Cosmic AE YouTube channel'
-                    : 'More edits loading — jump to contact section'
-                }
-                onAction={() => {
-                  if (catalog.channelUrl) {
-                    window.open(catalog.channelUrl, '_blank', 'noopener,noreferrer')
-                  } else {
-                    onNavigateContact()
-                  }
-                }}
               />
             </AnimatePresence>
           </div>

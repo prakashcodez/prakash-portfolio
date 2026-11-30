@@ -12,17 +12,18 @@ import { TextRepel } from './TextRepel'
 import { WhatIDoSection } from './WhatIDoSection'
 import { SelectedWorkSection } from '../projects/SelectedWorkSection'
 import { CosmicCutzSection } from '../cosmic-cutz/CosmicCutzSection'
+import { AppIconPaddleWheel } from '../tools/AppIconPaddleWheel'
 import { MoodSpire } from '../footer/MoodSpire'
 
 const ASSETS = `${import.meta.env.BASE_URL}assets/`
 
 const TOOLS = [
-  { name: 'After Effects', role: 'Motion graphics & compositing' },
-  { name: 'Premiere Pro', role: 'Editorial assembly & pacing' },
-  { name: 'DaVinci Resolve', role: 'Color grading & finishing' },
-  { name: 'Blender', role: '3D scenes & lighting' },
-  { name: 'Photoshop', role: 'Key art & visual assets' },
-  { name: 'Audition', role: 'Sound design & mixing' },
+  { name: 'After Effects', role: 'Motion & Compositing' },
+  { name: 'Premiere Pro', role: 'Editorial & Pacing' },
+  { name: 'DaVinci Resolve', role: 'Color Grading' },
+  { name: 'Blender', role: '3D & Lighting' },
+  { name: 'Photoshop', role: 'Key Art' },
+  { name: 'Audition', role: 'Sound Design' },
 ] as const
 
 function PenHighlightIcon() {
@@ -416,17 +417,56 @@ export function About() {
       <CosmicCutzSection />
 
       {/* =======================================================
-          TOOLS & PIPELINE INDEX
+          MY CREATIVE TOOLKIT (3D INTERACTIVE PADDLE WHEEL)
          ======================================================= */}
-      <section className="studio-tools-section" aria-label="Tools and software">
+      <section className="studio-tools-section" id="toolkit" aria-labelledby="toolkit-heading">
         <div className="section-container">
           <motion.div className="studio-tools-block" {...revealProps}>
-            <h3 className="studio-kicker studio-kicker--spaced">Tools</h3>
-            <ul className="tools-index">
+            <div className="toolkit-header-row">
+              <div className="toolkit-copy">
+                <p className="studio-kicker">Toolkit</p>
+                <TextRepel
+                  id="toolkit-heading"
+                  className="studio-section-title toolkit-heading"
+                  text="My Creative Toolkit."
+                  highlightWord="Toolkit"
+                  stiffness={260}
+                  damping={22}
+                  mass={0.45}
+                  strength={15}
+                  demo={false}
+                />
+                <p className="toolkit-subtitle">
+                  Post-production, compositing, grading, and 3D software in my pipeline.
+                </p>
+              </div>
+              <span className="toolkit-hint">Hover to lean · drag to spin</span>
+            </div>
+
+            <div className="toolkit-wheel-stage">
+              <AppIconPaddleWheel
+                background="transparent"
+                speed={100}
+                size={162}
+                ringRadius={100}
+                count={8}
+                cornerRadius={19}
+                hover={100}
+                dragSensitivity={50}
+                advanced={{
+                  rimColor: '#A6B2C4',
+                  highlight: 0,
+                  plateColor: '#1C1F24',
+                }}
+              />
+            </div>
+
+            <ul className="toolkit-chip-list" aria-label="Primary software pipeline">
               {TOOLS.map((tool) => (
-                <li key={tool.name} className="tool-row">
-                  <span className="tool-row-name">{tool.name}</span>
-                  <span className="tool-row-role">{tool.role}</span>
+                <li key={tool.name} className="toolkit-chip">
+                  <span className="toolkit-chip-name">{tool.name}</span>
+                  <span className="toolkit-chip-sep" aria-hidden="true" />
+                  <span className="toolkit-chip-role">{tool.role}</span>
                 </li>
               ))}
             </ul>
@@ -475,13 +515,13 @@ export function About() {
             <MoodSpire
               keys={[
                 { legend: 'T', finish: 'solid' },
-                { legend: 'h', finish: 'glass' },
+                { legend: 'h', finish: 'solid', color: '#3B78F2', ink: '#FAFCFF' },
                 { legend: 'a', finish: 'solid' },
-                { legend: 'n', finish: 'solid', color: '#7CC4FA' },
-                { legend: 'k', finish: 'solid', color: '#8580F5' },
+                { legend: 'n', finish: 'solid', color: '#57B9F8', ink: '#FAFCFF' },
+                { legend: 'k', finish: 'solid', color: '#757BF4', ink: '#FAFCFF' },
                 { legend: 'Y', finish: 'solid' },
                 { legend: 'O', finish: 'solid' },
-                { legend: ':)', finish: 'solid', color: '#A480FA' },
+                { legend: ':)', finish: 'solid', color: '#A480FA', ink: '#FAFCFF' },
               ]}
               layout="row"
               background="#ffffff"
@@ -489,12 +529,12 @@ export function About() {
               shadows={false}
               spacing={0.5}
               scale={106}
-              glow={0.4}
+              glow={0.35}
               view={{ rotate: 1, tilt: 14, turn: -2 }}
               colors={{
-                solid: '#EEF2FA',
+                solid: '#F1F5FC',
                 glass: '#3B78F2',
-                ink: '#132247',
+                ink: '#141C33',
                 glassInk: '#FFFFFF',
               }}
               advanced={{

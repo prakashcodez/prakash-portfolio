@@ -3,7 +3,6 @@ import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTran
 import {
   ClapperboardIcon,
   CreatorSparkIcon,
-  FilmStripInner,
   OrbitTrail,
   PlayTriangle,
   SparkleBurst,
@@ -33,8 +32,8 @@ export function Hero() {
 
   const rawX = useMotionValue(0)
   const rawY = useMotionValue(0)
-  const springX = useSpring(rawX, { stiffness: 75, damping: 20, mass: 0.8 })
-  const springY = useSpring(rawY, { stiffness: 75, damping: 20, mass: 0.8 })
+  const springX = useSpring(rawX, { stiffness: 105, damping: 22, mass: 0.65 })
+  const springY = useSpring(rawY, { stiffness: 105, damping: 22, mass: 0.65 })
 
   // Stage-normalized dual springs for micro-particle repulsion & orbit wake
   const rawStageX = useMotionValue(0)
@@ -168,8 +167,8 @@ export function Hero() {
         className="layer layer-sky"
         pointerX={springX}
         pointerY={springY}
-        depthX={2.5}
-        depthY={2}
+        depthX={5}
+        depthY={4}
         interactive={pointerInteractive}
         isActive={ambientActive}
       >
@@ -190,8 +189,8 @@ export function Hero() {
         className="layer layer-atmosphere"
         pointerX={springX}
         pointerY={springY}
-        depthX={5}
-        depthY={4}
+        depthX={9}
+        depthY={7}
         interactive={pointerInteractive}
         isActive={ambientActive}
       >
@@ -212,7 +211,7 @@ export function Hero() {
           pointerX={springX}
           pointerY={springY}
           depthX={9}
-          depthY={6}
+          depthY={8}
           interactive={pointerInteractive}
           isActive={ambientActive}
         >
@@ -224,8 +223,8 @@ export function Hero() {
           className="layer layer-cloud-left-tall"
           pointerX={springX}
           pointerY={springY}
-          depthX={8}
-          depthY={6}
+          depthX={13}
+          depthY={9}
           interactive={pointerInteractive}
           isActive={ambientActive}
           floatX={4}
@@ -238,8 +237,8 @@ export function Hero() {
           className="layer layer-cloud-right-ridge"
           pointerX={springX}
           pointerY={springY}
-          depthX={8}
-          depthY={5}
+          depthX={13}
+          depthY={8}
           interactive={pointerInteractive}
           isActive={ambientActive}
           floatX={-4}
@@ -253,8 +252,8 @@ export function Hero() {
           className="layer layer-cloud-horizon"
           pointerX={springX}
           pointerY={springY}
-          depthX={10}
-          depthY={7}
+          depthX={16}
+          depthY={11}
           interactive={pointerInteractive}
           isActive={ambientActive}
         >
@@ -266,8 +265,8 @@ export function Hero() {
           className="layer layer-island-left"
           pointerX={springX}
           pointerY={springY}
-          depthX={15}
-          depthY={11}
+          depthX={24}
+          depthY={17}
           interactive={pointerInteractive}
           isActive={ambientActive}
           floatY={5}
@@ -281,8 +280,8 @@ export function Hero() {
           className="layer layer-island-right"
           pointerX={springX}
           pointerY={springY}
-          depthX={14}
-          depthY={10}
+          depthX={22}
+          depthY={16}
           interactive={pointerInteractive}
           isActive={ambientActive}
           floatY={4}
@@ -297,8 +296,8 @@ export function Hero() {
           className="layer layer-mid-clouds"
           pointerX={springX}
           pointerY={springY}
-          depthX={14}
-          depthY={10}
+          depthX={22}
+          depthY={15}
           interactive={pointerInteractive}
           isActive={ambientActive}
           floatX={5}
@@ -312,8 +311,8 @@ export function Hero() {
           className="layer layer-title"
           pointerX={springX}
           pointerY={springY}
-          depthX={7}
-          depthY={5}
+          depthX={12}
+          depthY={8}
           interactive={pointerInteractive}
           isActive={ambientActive}
         >
@@ -341,8 +340,8 @@ export function Hero() {
           className="layer layer-orbit-back"
           pointerX={springX}
           pointerY={springY}
-          depthX={11}
-          depthY={8}
+          depthX={18}
+          depthY={13}
           interactive={pointerInteractive}
           isActive={ambientActive}
           floatRotate={0.8}
@@ -367,8 +366,8 @@ export function Hero() {
           className="layer layer-astronaut"
           pointerX={springX}
           pointerY={springY}
-          depthX={14}
-          depthY={12}
+          depthX={23}
+          depthY={18}
           interactive={pointerInteractive}
           isActive={ambientActive}
           floatX={3.5}
@@ -393,8 +392,8 @@ export function Hero() {
           className="layer layer-clapper"
           pointerX={springX}
           pointerY={springY}
-          depthX={20}
-          depthY={16}
+          depthX={31}
+          depthY={24}
           interactive={pointerInteractive}
           isActive={ambientActive}
           floatY={7}
@@ -410,8 +409,8 @@ export function Hero() {
           className="layer layer-role"
           pointerX={springX}
           pointerY={springY}
-          depthX={18}
-          depthY={13}
+          depthX={28}
+          depthY={20}
           interactive={pointerInteractive}
           isActive={ambientActive}
           floatY={5}
@@ -435,8 +434,8 @@ export function Hero() {
           className="layer layer-role-secondary"
           pointerX={springX}
           pointerY={springY}
-          depthX={16}
-          depthY={12}
+          depthX={25}
+          depthY={18}
           interactive={pointerInteractive}
           isActive={ambientActive}
           floatY={4.5}
@@ -449,25 +448,6 @@ export function Hero() {
             </span>
             <span className="role-label">Content Creator</span>
           </p>
-        </ParallaxLayer>
-
-        {/* Ice-azure & periwinkle frosted glass film tile */}
-        <ParallaxLayer
-          className="layer layer-film"
-          pointerX={springX}
-          pointerY={springY}
-          depthX={22}
-          depthY={17}
-          interactive={pointerInteractive}
-          isActive={ambientActive}
-          floatY={8}
-          floatRotate={-2.4}
-          floatDuration={7.8}
-          floatDelay={2.0}
-        >
-          <div className="film-glass-tile" aria-hidden="true">
-            <FilmStripInner className="film-strip-svg" />
-          </div>
         </ParallaxLayer>
       </div>
 
@@ -484,8 +464,8 @@ export function Hero() {
           className="layer layer-front-left"
           pointerX={springX}
           pointerY={springY}
-          depthX={28}
-          depthY={20}
+          depthX={42}
+          depthY={28}
           interactive={pointerInteractive}
           isActive={ambientActive}
           floatX={6}
@@ -498,8 +478,8 @@ export function Hero() {
           className="layer layer-front-right"
           pointerX={springX}
           pointerY={springY}
-          depthX={30}
-          depthY={22}
+          depthX={44}
+          depthY={30}
           interactive={pointerInteractive}
           isActive={ambientActive}
           floatX={-6}
@@ -513,8 +493,8 @@ export function Hero() {
           className="layer layer-front-center"
           pointerX={springX}
           pointerY={springY}
-          depthX={24}
-          depthY={16}
+          depthX={36}
+          depthY={24}
           interactive={pointerInteractive}
           isActive={ambientActive}
         >
