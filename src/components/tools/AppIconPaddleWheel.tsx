@@ -489,8 +489,8 @@ void main() {
     col *= 1.0 - uGloss.x * clamp(1.0 - s / 0.45, 0.0, 1.0);
     float hi = s < 0.9 ? uGloss.y * clamp((s - 0.7) / 0.2, 0.0, 1.0) : mix(uGloss.y, uGloss.y / 2.5, (s - 0.9) / 0.1);
     col = mix(col, vec3(1.0), hi);
-    float edgeDist = smoothstep(0.32, 0.5, max(abs(vUV.x), abs(vUV.y)));
-    float rimGlow = uGlow * (0.48 * top + 0.24 * bot + 0.26 * edgeDist) * (1.0 - uShade * 0.7);
+    float edgeDist = smoothstep(0.35, 0.5, max(abs(vUV.x), abs(vUV.y)));
+    float rimGlow = uGlow * (0.22 * top + 0.12 * bot + 0.12 * edgeDist) * (1.0 - uShade * 0.75);
     col += glowTint * rimGlow;
     gl_FragColor = vec4(col * (1.0 - uShade), 1.0);
 }`
@@ -946,7 +946,7 @@ export function AppIconPaddleWheel(rawProps: AppIconPaddleWheelProps) {
       gl.uniform1f(U.uAsp, asp)
       gl.uniform1f(U.uRad, cr * side)
       gl.uniform2f(U.uGloss, a.falloff / 100, a.highlight / 100)
-      gl.uniform1f(U.uGlow, clamp((p.glow ?? 38) / 100, 0, 1.5))
+      gl.uniform1f(U.uGlow, clamp((p.glow ?? 34) / 100, 0, 1.2))
 
       const currentSrcs = srcsRef.current
       const cover = p.imageFit === 'cover'
@@ -1063,7 +1063,7 @@ export function AppIconPaddleWheel(rawProps: AppIconPaddleWheelProps) {
         height: '100%',
         ...props.style,
         background: props.background,
-        overflow: 'hidden',
+        overflow: 'visible',
         isolation: 'isolate',
       }}
     >
@@ -1076,8 +1076,8 @@ export function AppIconPaddleWheel(rawProps: AppIconPaddleWheelProps) {
           height: '100%',
           display: 'block',
           filter:
-            (props.glow ?? 38) > 0
-              ? 'drop-shadow(0 0 12px rgba(59, 130, 246, 0.62)) drop-shadow(0 0 28px rgba(139, 92, 246, 0.5)) drop-shadow(0 8px 20px rgba(37, 99, 235, 0.34))'
+            (props.glow ?? 34) > 0
+              ? 'drop-shadow(0 0 10px rgba(59, 130, 246, 0.22)) drop-shadow(0 5px 14px rgba(139, 92, 246, 0.16))'
               : undefined,
         }}
       />

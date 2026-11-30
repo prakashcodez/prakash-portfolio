@@ -1,5 +1,6 @@
-import React, { useRef } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import {
+  AnimatePresence,
   motion,
   useMotionValue,
   useReducedMotion,
@@ -7,6 +8,7 @@ import {
   useSpring,
   useTransform,
 } from 'motion/react'
+import { CloseIcon } from '../shared/Icons'
 import { TextRepel } from '../about/TextRepel'
 import { AppIconPaddleWheel, type PaddleWheelImageInput } from './AppIconPaddleWheel'
 
@@ -16,7 +18,10 @@ const TOOLS_ASSETS = `${BASE_ASSETS}tools/`
 interface ToolItem {
   id: string
   name: string
+  role: string
   icon: string
+  summary: string
+  highlights: string[]
   accent:
     | 'indigo'
     | 'violet'
@@ -29,14 +34,86 @@ interface ToolItem {
 }
 
 const TOOLKIT_ITEMS: ToolItem[] = [
-  { id: 'ae', name: 'After Effects', icon: `${TOOLS_ASSETS}ae.webp`, accent: 'indigo' },
-  { id: 'pr', name: 'Premiere Pro', icon: `${TOOLS_ASSETS}pr.webp`, accent: 'violet' },
-  { id: 'capcut', name: 'CapCut', icon: `${TOOLS_ASSETS}capcut.webp`, accent: 'blue' },
-  { id: 'ai', name: 'Illustrator', icon: `${TOOLS_ASSETS}ai.webp`, accent: 'amber' },
-  { id: 'figma', name: 'Figma', icon: `${TOOLS_ASSETS}figma.webp`, accent: 'rose' },
-  { id: 'canva', name: 'Canva', icon: `${TOOLS_ASSETS}canva.webp`, accent: 'cyan' },
-  { id: 'topaz', name: 'Topaz Video AI', icon: `${TOOLS_ASSETS}topaz.webp`, accent: 'periwinkle' },
-  { id: 'blender', name: 'Blender', icon: `${TOOLS_ASSETS}blender.webp`, accent: 'peach' },
+  {
+    id: 'ae',
+    name: 'After Effects',
+    role: 'Motion & VFX',
+    icon: `${TOOLS_ASSETS}ae.webp`,
+    summary:
+      'Industry-standard compositing and motion design studio used for kinetic typography, 2.5D UI reveals, camera tracking, and high-retention visual hooks.',
+    highlights: ['Keyframe Motion', 'Compositing & VFX', 'Kinetic Type'],
+    accent: 'indigo',
+  },
+  {
+    id: 'pr',
+    name: 'Premiere Pro',
+    role: 'Editorial & Pacing',
+    icon: `${TOOLS_ASSETS}pr.webp`,
+    summary:
+      'Timeline backbone for narrative cutting, rhythm-driven pacing, multi-cam assembly, loudness balancing, and cohesive story arcs.',
+    highlights: ['Narrative Cuts', 'Rhythm & Pacing', 'Color Finishing'],
+    accent: 'violet',
+  },
+  {
+    id: 'capcut',
+    name: 'CapCut',
+    role: 'Short-Form Velocity',
+    icon: `${TOOLS_ASSETS}capcut.webp`,
+    summary:
+      'Rapid social-first editing environment for punchy reels, stylized captions, beat-synced transitions, and fast mobile turnaround.',
+    highlights: ['Reels & Shorts', 'Beat-Sync Cuts', 'Fast Delivery'],
+    accent: 'blue',
+  },
+  {
+    id: 'ai',
+    name: 'Illustrator',
+    role: 'Vector Art & Marks',
+    icon: `${TOOLS_ASSETS}ai.webp`,
+    summary:
+      'Precision vector crafting tool for clean shapes, layered icons, custom title graphics, and scalable vector assets prepared for animation.',
+    highlights: ['Layered Vectors', 'Title Shapes', 'Icon Crafting'],
+    accent: 'amber',
+  },
+  {
+    id: 'figma',
+    name: 'Figma',
+    role: 'UI & Style Frames',
+    icon: `${TOOLS_ASSETS}figma.webp`,
+    summary:
+      'Collaborative design system and frameboard workspace for prototyping HUD interfaces, motion layouts, and clean portfolio components.',
+    highlights: ['Style Frames', 'UI Systems', 'Prototyping'],
+    accent: 'rose',
+  },
+  {
+    id: 'canva',
+    name: 'Canva',
+    role: 'Social & Thumbnails',
+    icon: `${TOOLS_ASSETS}canva.webp`,
+    summary:
+      'Fast visual composition tool for cover thumbnails, clean social carousels, creator pitch decks, and day-to-day graphic assets.',
+    highlights: ['Thumbnails', 'Pitch Decks', 'Social Layouts'],
+    accent: 'cyan',
+  },
+  {
+    id: 'topaz',
+    name: 'Topaz Video AI',
+    role: 'AI Upscale & Restore',
+    icon: `${TOOLS_ASSETS}topaz.webp`,
+    summary:
+      'Neural video enhancement studio for crisp 4K upscaling, frame-rate interpolation, de-noising low-light clips, and restoring detail.',
+    highlights: ['4K Upscaling', 'Frame Interpolation', 'De-Noise'],
+    accent: 'periwinkle',
+  },
+  {
+    id: 'blender',
+    name: 'Blender',
+    role: '3D Worlds & Renders',
+    icon: `${TOOLS_ASSETS}blender.webp`,
+    summary:
+      'Open 3D creation suite used for camera flight paths, atmospheric lighting, stylized floating dioramas, and glossy shader passes.',
+    highlights: ['3D Scenes', 'Lighting & Shaders', 'Camera Flythroughs'],
+    accent: 'peach',
+  },
 ]
 
 const WHEEL_ICONS: PaddleWheelImageInput[] = TOOLKIT_ITEMS.map((t) => ({
@@ -48,6 +125,7 @@ export function CreativeToolkitSection() {
   const prefersReducedMotion = Boolean(useReducedMotion())
   const sectionRef = useRef<HTMLElement>(null)
   const stageRef = useRef<HTMLDivElement>(null)
+  const [selectedTool, setSelectedTool] = useState<ToolItem | null>(null)
 
   const rawX = useMotionValue(0)
   const rawY = useMotionValue(0)
@@ -59,7 +137,7 @@ export function CreativeToolkitSection() {
     offset: ['start end', 'end start'],
   })
 
-  // Parallax Plane 0: Distant cumulus clouds behind everything
+  // Parallax Plane 0: Distant sky clouds behind everything
   const cloudBackX = useTransform(springX, [-1, 1], [-8, 8])
   const cloudBackPtrY = useTransform(springY, [-1, 1], [-5, 5])
   const cloudBackScrollY = useTransform(scrollYProgress, [0, 1], [10, -10])
@@ -75,7 +153,7 @@ export function CreativeToolkitSection() {
     prefersReducedMotion ? 0 : p + s,
   )
 
-  // Parallax Plane 2: Enlarged animated Astronaut GIF inside the clouds & vortex
+  // Parallax Plane 2: Enlarged animated Astronaut GIF (feet & floating rock fully clear)
   const astroX = useTransform(springX, [-1, 1], [-22, 22])
   const astroPtrY = useTransform(springY, [-1, 1], [-12, 12])
   const astroScrollY = useTransform(scrollYProgress, [0, 1], [22, -22])
@@ -83,15 +161,23 @@ export function CreativeToolkitSection() {
     prefersReducedMotion ? 0 : p + s,
   )
 
-  // Parallax Plane 3: Plush multi-speed foreground clouds bracketing the scene
+  // Parallax Plane 3: Compact opaque foreground clouds bracketing lower corners cleanly
   const cloudFrontLeftX = useTransform(springX, [-1, 1], [-30, 30])
   const cloudFrontRightX = useTransform(springX, [-1, 1], [-36, 36])
-  const cloudFrontFloorX = useTransform(springX, [-1, 1], [-42, 42])
-  const cloudFrontPtrY = useTransform(springY, [-1, 1], [-16, 16])
-  const cloudFrontScrollY = useTransform(scrollYProgress, [0, 1], [28, -28])
+  const cloudFrontPtrY = useTransform(springY, [-1, 1], [-15, 15])
+  const cloudFrontScrollY = useTransform(scrollYProgress, [0, 1], [26, -26])
   const cloudFrontY = useTransform([cloudFrontPtrY, cloudFrontScrollY], ([p, s]: number[]) =>
     prefersReducedMotion ? 0 : p + s,
   )
+
+  useEffect(() => {
+    if (!selectedTool) return
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setSelectedTool(null)
+    }
+    window.addEventListener('keydown', handleKey)
+    return () => window.removeEventListener('keydown', handleKey)
+  }, [selectedTool])
 
   function handlePointerMove(e: React.PointerEvent<HTMLElement>) {
     if (prefersReducedMotion || e.pointerType !== 'mouse') return
@@ -128,9 +214,9 @@ export function CreativeToolkitSection() {
     >
       <div className="section-container toolkit-container">
         <div className="toolkit-layout">
-          {/* Left Column: Larger Astronaut GIF + Layered Parallax Clouds + Halo + Glowing Smaller Wheel */}
+          {/* Left Column: Larger Astronaut GIF + Layered Parallax Clouds + Subtle Glowing Wheel */}
           <motion.div ref={stageRef} className="toolkit-diorama" {...revealProps}>
-            {/* Plane 0: Distant cumulus clouds behind left & upper-right */}
+            {/* Plane 0: Distant cumulus clouds behind everything */}
             <motion.div
               className="toolkit-cloud toolkit-cloud--back-upper"
               aria-hidden="true"
@@ -159,7 +245,7 @@ export function CreativeToolkitSection() {
               />
             </motion.div>
 
-            {/* Plane 1: Mid-depth drifting cloud & Nano Banana glowing orbital vortex */}
+            {/* Plane 1: Mid-depth drifting cloud & feathered Nano Banana orbital vortex */}
             <motion.div
               className="toolkit-cloud toolkit-cloud--mid-left"
               aria-hidden="true"
@@ -188,7 +274,7 @@ export function CreativeToolkitSection() {
               />
             </motion.div>
 
-            {/* Plane 2: Enlarged animated Magical Island Astronaut GIF (own island unobstructed) */}
+            {/* Plane 2: Enlarged Animated Astronaut GIF — feet & floating crystal rock fully visible */}
             <motion.div
               className="toolkit-astro-wrap"
               aria-hidden="true"
@@ -209,7 +295,7 @@ export function CreativeToolkitSection() {
               />
             </motion.div>
 
-            {/* Plane 3: Smaller, Glowing Revolving 3D AppIconPaddleWheel arching above */}
+            {/* Plane 3: Compact Revolving 3D AppIconPaddleWheel with subtle unclipped ambient glow */}
             <div className="toolkit-wheel-slot">
               <div className="toolkit-wheel-aura" aria-hidden="true" />
               <AppIconPaddleWheel
@@ -223,12 +309,12 @@ export function CreativeToolkitSection() {
                 cornerRadius={19}
                 hover={100}
                 dragSensitivity={50}
-                glow={85}
+                glow={34}
                 advanced={{
                   tilt: 14,
-                  eyeLevel: 4,
+                  eyeLevel: 6,
                   rimColor: '#C4D8F8',
-                  highlight: 24,
+                  highlight: 16,
                   depthShade: 5,
                   fadeSpan: 18,
                   plateColor: '#1E2538',
@@ -236,7 +322,7 @@ export function CreativeToolkitSection() {
               />
             </div>
 
-            {/* Plane 4: Rich foreground flanking & bottom parallax clouds (pointer-events: none) */}
+            {/* Plane 4: Smaller opaque foreground clouds tucked strictly at bottom outer flanks */}
             <motion.div
               className="toolkit-cloud toolkit-cloud--front-left"
               aria-hidden="true"
@@ -264,23 +350,9 @@ export function CreativeToolkitSection() {
                 decoding="async"
               />
             </motion.div>
-
-            <motion.div
-              className="toolkit-cloud toolkit-cloud--front-floor"
-              aria-hidden="true"
-              style={prefersReducedMotion ? undefined : { x: cloudFrontFloorX, y: cloudFrontY }}
-            >
-              <img
-                src={`${BASE_ASSETS}clouds/bank-b.webp`}
-                alt=""
-                className="toolkit-cloud-img"
-                loading="lazy"
-                decoding="async"
-              />
-            </motion.div>
           </motion.div>
 
-          {/* Right Column: Editorial Heading + What I Do / Cosmic Cutz Styled Software Tiles */}
+          {/* Right Column: Header + Bare-Logo Clickable Software Tiles */}
           <motion.div className="toolkit-copy-col" {...revealProps}>
             <div className="toolkit-header-row">
               <div>
@@ -297,7 +369,7 @@ export function CreativeToolkitSection() {
                   demo={false}
                 />
               </div>
-              <span className="toolkit-drag-hint">Hover &amp; drag wheel</span>
+              <span className="toolkit-drag-hint">Click any app for details</span>
             </div>
 
             <p className="toolkit-subtitle">
@@ -306,30 +378,106 @@ export function CreativeToolkitSection() {
             </p>
 
             <ul className="toolkit-whatido-grid" aria-label="Creative software stack">
-              {TOOLKIT_ITEMS.map((tool) => (
-                <li
-                  key={tool.id}
-                  className={`what-i-do-card what-i-do-card--${tool.accent}`}
-                >
-                  <span className="what-i-do-card-badge" aria-hidden="true">
-                    <img
-                      src={tool.icon}
-                      alt=""
-                      className="toolkit-whatido-icon"
-                      width={48}
-                      height={48}
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  </span>
-                  <span className="what-i-do-card-divider" aria-hidden="true" />
-                  <span className="what-i-do-card-title">{tool.name}</span>
-                </li>
-              ))}
+              {TOOLKIT_ITEMS.map((tool) => {
+                const isSelected = selectedTool?.id === tool.id
+                return (
+                  <li key={tool.id}>
+                    <button
+                      type="button"
+                      className={`what-i-do-card what-i-do-card--${tool.accent} toolkit-tile-btn${
+                        isSelected ? ' is-active' : ''
+                      }`}
+                      onClick={() => setSelectedTool(tool)}
+                      aria-expanded={isSelected}
+                      aria-label={`${tool.name} — view software summary`}
+                    >
+                      <img
+                        src={tool.icon}
+                        alt=""
+                        className="toolkit-bare-icon"
+                        width={48}
+                        height={48}
+                        loading="lazy"
+                        decoding="async"
+                      />
+                      <span className="what-i-do-card-divider" aria-hidden="true" />
+                      <span className="what-i-do-card-title">{tool.name}</span>
+                      <span className="toolkit-card-chevron" aria-hidden="true">
+                        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+                          <path d="M6 4.2 9.8 8 6 11.8" />
+                        </svg>
+                      </span>
+                    </button>
+                  </li>
+                )
+              })}
             </ul>
           </motion.div>
         </div>
       </div>
+
+      {/* Software Summary Modal / Popover Window */}
+      <AnimatePresence>
+        {selectedTool && (
+          <motion.div
+            className="toolkit-summary-backdrop"
+            role="presentation"
+            initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0 }}
+            transition={{ duration: 0.18 }}
+            onClick={() => setSelectedTool(null)}
+          >
+            <motion.div
+              className={`toolkit-summary-window toolkit-summary-window--${selectedTool.accent}`}
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="toolkit-summary-title"
+              initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, scale: 0.94, y: 12 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.95, y: 8 }}
+              transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="toolkit-summary-head">
+                <div className="toolkit-summary-brand">
+                  <img
+                    src={selectedTool.icon}
+                    alt=""
+                    className="toolkit-summary-icon"
+                    width={56}
+                    height={56}
+                  />
+                  <div>
+                    <span className="toolkit-summary-role">{selectedTool.role}</span>
+                    <h3 id="toolkit-summary-title" className="toolkit-summary-title">
+                      {selectedTool.name}
+                    </h3>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  className="toolkit-summary-close"
+                  aria-label={`Close ${selectedTool.name} summary`}
+                  onClick={() => setSelectedTool(null)}
+                >
+                  <CloseIcon className="toolkit-summary-close-svg" />
+                </button>
+              </div>
+
+              <p className="toolkit-summary-body">{selectedTool.summary}</p>
+
+              <ul className="toolkit-summary-tags" aria-label={`${selectedTool.name} specialties`}>
+                {selectedTool.highlights.map((tag) => (
+                  <li key={tag} className="toolkit-summary-tag">
+                    {tag}
+                  </li>
+                ))}
+              </ul>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   )
 }

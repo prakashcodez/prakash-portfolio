@@ -341,3 +341,19 @@ Reworked hero composition around `heroref.png` with `astroutgif.gif`, split pear
   - Headless Chrome Playwright (`1440×900`, `768×1024`, `390×844`): verified `overflow_desktop: False`, `overflow_tablet: False`, `overflow_mobile: False`, `explore_href: https://github.com/prakashcodez/COSMIC-CUTZ`, zero console/page/request errors, and visually inspected zoomed `selected_work_astro_zoom.png`, `selected_work_top.png`, `toolkit_desktop.png`, `toolkit_tablet.png`, and `toolkit_mobile.png`.
 - **Remaining Work**:
   - Add final `Prakash-A-Resume.pdf` under `public/assets/resume/` (or set `VITE_RESUME_URL`), wire `VITE_COSMIC_AE_CHANNEL_URL`, real `#contact` links, and deploy to GitHub Pages / Vercel when ready.
+
+### 2026-11-30 — Antigravity · Toolkit Compact Opaque-Top Front Clouds, Unclipped Subtle Wheel Glow, Bare App Logos & Interactive Summary Dialog
+
+- **Decisions & Changes**:
+  - **Opaque-top / bottom-faded compact front clouds (`src/components/tools/CreativeToolkitSection.tsx`, `src/styles/toolkit.css`)**:
+    - Removed `.toolkit-cloud--front-floor`, reduced the two foreground clouds (`.toolkit-cloud--front-left`, `.toolkit-cloud--front-right`) to `width: 44%` at `bottom: -14%/-12%` with bottom-only soft alpha masking so their crests stay solid and never obscure the astronaut's boots, flowers, rock island, or adjacent tool tiles.
+  - **Unclipped subtle glow halo (`src/components/tools/AppIconPaddleWheel.tsx`, `src/styles/toolkit.css`)**:
+    - Switched `AppIconPaddleWheel` root container from `overflow: hidden` to `overflow: visible`, tuned `glow={34}` with softer bevel rim luminance and gentle canvas shadow, added radial perimeter masking to `.toolkit-halo-wrap`, and softened `.toolkit-wheel-aura` so zero rectangular top cutoffs appear.
+  - **Bare app logos & click-to-open summary window (`src/components/tools/CreativeToolkitSection.tsx`, `src/styles/toolkit.css`)**:
+    - Removed the outer colored square box wrapper around software logos and enlarged each bare rounded icon directly (`44×44px`).
+    - Made every software tile interactive (`<button>` with `>` chevron cue) opening an accessible frosted-glass summary dialog (`role="dialog"`, backdrop click & `Escape` dismissal) displaying the app icon, role badge, tailored pipeline summary, and specialty tags for all 8 tools.
+- **Verification**:
+  - `npx tsc --noEmit`: `0` errors; `npx vite build`: `✓ built in 3.76s` (`488` modules; `dist/assets/index-BgKNSiyv.css` `78.99 kB`, `dist/assets/index-CyomV4eY.js` `1,136.28 kB`).
+  - Headless Chrome Playwright (`1440×900`, `768×1024`, `390×844`): verified `summary_open: True`, `summary_closed: True`, `overflow_desktop: False`, `overflow_tablet: False`, `overflow_mobile: False`, zero console/page/request errors, and visually inspected `toolkit_desktop.png`, `toolkit_diorama_zoom.png`, `toolkit_summary_modal.png`, `toolkit_tablet.png`, and `toolkit_mobile.png`.
+- **Remaining Work**:
+  - Add final `Prakash-A-Resume.pdf` under `public/assets/resume/` (or set `VITE_RESUME_URL`), wire `VITE_COSMIC_AE_CHANNEL_URL`, real `#contact` links, and deploy to GitHub Pages / Vercel when ready.
