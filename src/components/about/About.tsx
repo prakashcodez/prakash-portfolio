@@ -11,6 +11,7 @@ import { MarkerHighlight } from './MarkerHighlight'
 import { TextRepel } from './TextRepel'
 import { WhatIDoSection } from './WhatIDoSection'
 import { SelectedWorkSection } from '../projects/SelectedWorkSection'
+import { MoodSpire } from '../footer/MoodSpire'
 
 const ASSETS = `${import.meta.env.BASE_URL}assets/`
 
@@ -459,6 +460,31 @@ export function About() {
           <div className="site-colophon">
             <span>Prakash A</span>
             <span>Video Editor &amp; Motion Designer</span>
+          </div>
+
+          <div
+            className="footer-thankyou-stage"
+            aria-label="Interactive 3D Thank You keycaps"
+          >
+            <span className="footer-thankyou-fallback" aria-hidden="true">
+              Thank You &lt;3 :)
+            </span>
+            <MoodSpire
+              keys={[
+                { legend: 'thank', finish: 'solid' },
+                { legend: 'you', finish: 'glass' },
+                { legend: '<3', finish: 'solid' },
+                { legend: ':)', finish: 'glow' },
+              ]}
+              layout="row"
+              background="#070b1a"
+              scale={102}
+              spacing={0.8}
+              glow={1.4}
+            />
+            <span className="footer-thankyou-hint" aria-hidden="true">
+              Tap :)
+            </span>
           </div>
         </div>
       </footer>

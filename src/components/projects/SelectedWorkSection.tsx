@@ -105,51 +105,69 @@ export function SelectedWorkSection({ onNavigateContact }: SelectedWorkSectionPr
             </p>
           </div>
 
-          {catalog.channelUrl ? (
-            <a
-              href={catalog.channelUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="projects-channel-pill"
-            >
-              <span className="projects-channel-yt" aria-hidden="true">
-                <svg viewBox="0 0 20 14" fill="none">
-                  <rect width="20" height="14" rx="4" fill="#FF0033" />
-                  <path d="M8.1 4.2 13.2 7l-5.1 2.8V4.2Z" fill="#fff" />
-                </svg>
-              </span>
-              <span>{catalog.channelLabel}</span>
-              <span className="projects-channel-icon" aria-hidden="true">
-                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M4.75 11.25 11.25 4.75" />
-                  <path d="M6.25 4.75h5v5" />
-                </svg>
-              </span>
-            </a>
-          ) : (
-            <button
-              type="button"
-              className="projects-channel-pill"
-              title="Set VITE_COSMIC_AE_CHANNEL_URL to open your YouTube channel directly"
-              onClick={() => {
-                if (catalog.items[0]) setModalItem(catalog.items[0])
-              }}
-            >
-              <span className="projects-channel-yt" aria-hidden="true">
-                <svg viewBox="0 0 20 14" fill="none">
-                  <rect width="20" height="14" rx="4" fill="#FF0033" />
-                  <path d="M8.1 4.2 13.2 7l-5.1 2.8V4.2Z" fill="#fff" />
-                </svg>
-              </span>
-              <span>{catalog.channelLabel}</span>
-              <span className="projects-channel-icon" aria-hidden="true">
-                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M4.75 11.25 11.25 4.75" />
-                  <path d="M6.25 4.75h5v5" />
-                </svg>
-              </span>
-            </button>
-          )}
+          <div className="projects-header-aside">
+            <div className="projects-astronaut-stage" aria-hidden="true">
+              <img
+                src={`${import.meta.env.BASE_URL}assets/astronaut/${
+                  prefersReducedMotion
+                    ? 'astronaut-coding-static.webp'
+                    : 'astronaut-coding.gif'
+                }`}
+                alt=""
+                className="projects-astronaut-img"
+                width={320}
+                height={320}
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+
+            {catalog.channelUrl ? (
+              <a
+                href={catalog.channelUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="projects-channel-pill"
+              >
+                <span className="projects-channel-yt" aria-hidden="true">
+                  <svg viewBox="0 0 20 14" fill="none">
+                    <rect width="20" height="14" rx="4" fill="#FF0033" />
+                    <path d="M8.1 4.2 13.2 7l-5.1 2.8V4.2Z" fill="#fff" />
+                  </svg>
+                </span>
+                <span>{catalog.channelLabel}</span>
+                <span className="projects-channel-icon" aria-hidden="true">
+                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M4.75 11.25 11.25 4.75" />
+                    <path d="M6.25 4.75h5v5" />
+                  </svg>
+                </span>
+              </a>
+            ) : (
+              <button
+                type="button"
+                className="projects-channel-pill"
+                title="Set VITE_COSMIC_AE_CHANNEL_URL to open your YouTube channel directly"
+                onClick={() => {
+                  if (catalog.items[0]) setModalItem(catalog.items[0])
+                }}
+              >
+                <span className="projects-channel-yt" aria-hidden="true">
+                  <svg viewBox="0 0 20 14" fill="none">
+                    <rect width="20" height="14" rx="4" fill="#FF0033" />
+                    <path d="M8.1 4.2 13.2 7l-5.1 2.8V4.2Z" fill="#fff" />
+                  </svg>
+                </span>
+                <span>{catalog.channelLabel}</span>
+                <span className="projects-channel-icon" aria-hidden="true">
+                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M4.75 11.25 11.25 4.75" />
+                    <path d="M6.25 4.75h5v5" />
+                  </svg>
+                </span>
+              </button>
+            )}
+          </div>
         </motion.div>
 
         <LayoutGroup>

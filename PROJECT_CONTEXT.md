@@ -217,3 +217,22 @@ Reworked hero composition around `heroref.png` with `astroutgif.gif`, split pear
   - Headless Chrome/Playwright verified all 4 live YouTube cards + `MoreEditsCard` (`PearlSpume` dual-depth back/front compositing with non-rotating inner `More edits loading...` pill occluded at rest and cleanly revealed by the wider hover lens aperture, `0` console/page errors, `0` horizontal overflow across `1440×900`, `768×1024`, and `390×844`).
 - **Remaining Work**:
   - Wire Cosmic AE YouTube channel URL (`VITE_COSMIC_AE_CHANNEL_URL`), add real `#contact` links, optionally wire Cloudflare Stream / R2 / separate Admin Control Worker (`VITE_VIDEO_CATALOG_URL`), and confirm owner approval before publishing.
+
+### 2026-11-30 — Antigravity · White `Download Resume` Mohair CTA, Selected Work Play/Controls Polish, Floating Coding Astronaut & `MoodSpire` Thank You Footer
+
+- **Decisions & Changes**:
+  - **Hero right CTA (`src/components/shared/Icons.tsx`, `src/components/hero/MohairButton.tsx`, `src/components/hero/Hero.tsx`)**:
+    - Added `DownloadIcon` to `Icons.tsx` and extended `MohairButton` with `icon?: 'play' | 'download'` and `variant?: 'primary' | 'secondary'` (rendering the Download vector icon cleanly in both `bakeLabelTexture` and the DOM sizer).
+    - Replaced only the right-hand Hero `Contact` button with white `MohairButton` (`label="Download Resume"`, `icon="download"`, `variant="secondary"`, `furColor="#F4F7FF"`, `tipColor="#FFFFFF"`, `textColor="#0F1E42"`, `sheen={82}`, `tipLight={118}`, `shadow={18}`, `glow={28}`), preserving the rest of the Hero section untouched. Added `handleDownloadResume()` checking `VITE_RESUME_URL` / `/assets/resume/Prakash-A-Resume.pdf` via `HEAD` before downloading, with smooth fallback scroll to `#contact` until a resume PDF is added.
+  - **Selected Work play button & controls cleanup (`src/components/projects/WorkVideoCard.tsx`, `src/styles/projects.css`)**:
+    - Replaced the flat opaque play button with frosted glassmorphism (translucent gradient, `backdrop-filter: blur(14px) saturate(160%)`, inner highlight, white triangle), removed UA button padding and optically centered the play SVG (`translateX(1px)`).
+    - Removed the irrelevant inline scrubber slider, redundant bottom play/pause button, and mute toggle from card thumbnails (YouTube embeds provide native playback/audio controls once activated), leaving a clean duration pill + fullscreen Theater expand button.
+  - **Selected Work floating coding astronaut (`src/components/projects/SelectedWorkSection.tsx`, `src/styles/projects.css`)**:
+    - Added `public/assets/astronaut/astronaut-coding.gif` (and `astronaut-coding-static.webp` under `prefers-reduced-motion`) inside `.projects-header-aside` cleanly beside `More on Cosmic AE` without disturbing headings, filters, or cards.
+  - **Bottom `MoodSpire` Thank You footer stage (`src/components/footer/MoodSpire.tsx`, `src/components/about/About.tsx`, `src/styles/about.css`)**:
+    - Installed `three` and `@types/three` and built `MoodSpire.tsx` adapted from the supplied Three.js + `motion/react` component (row layout spelling `thank`, `you` clear cobalt glass with visible cross stem, `<3` heart, and `:)` interactive glow toggle on `#070b1a` inside `.footer-thankyou-stage`; lowered `LEGEND_MAX` to `0.68` so `"thank"` sits cleanly inside the dished cap top without touching bevel rims).
+- **Verification**:
+  - `npx tsc --noEmit`: `0` errors; `npx vite build`: `✓ built in 3.69s` (`483` modules; `dist/index.html` `1.50 kB`, `dist/assets/index-D3nqunOq.css` `66.66 kB`, `dist/assets/index-vywogpOj.js` `1,100.23 kB`).
+  - Headless Chrome Playwright across `1440×900`, `768×1024`, and `390×844` verified `overflow=False` (`scrollW === innerW` on all three), `ERRORS: NONE`, and visual confirmation of Hero white `Download Resume` Mohair button, Selected Work coding astronaut + glassmorphic centered play button without scrubber/sound controls, and footer `MoodSpire` `thank / you / ♥ / :)` 3D keycaps.
+- **Remaining Work**:
+  - Add final `Prakash-A-Resume.pdf` under `public/assets/resume/` (or set `VITE_RESUME_URL`), wire `VITE_COSMIC_AE_CHANNEL_URL`, real `#contact` links, upcoming before/after section, and obtain owner approval before publishing.

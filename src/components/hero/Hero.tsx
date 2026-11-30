@@ -4,7 +4,6 @@ import {
   ClapperboardIcon,
   CreatorSparkIcon,
   FilmStripInner,
-  MailOutline,
   OrbitTrail,
   PlayTriangle,
   SparkleBurst,
@@ -15,6 +14,8 @@ import { SpaceParticles } from './SpaceParticles'
 
 const ASSETS = `${import.meta.env.BASE_URL}assets/`
 const OWNER_NAME = 'PRAKASH A'
+const RESUME_URL =
+  import.meta.env.VITE_RESUME_URL?.trim() || `${ASSETS}resume/Prakash-A-Resume.pdf`
 
 /** Configurable hero bottom slot: reference CTA buttons or minimal tagline */
 export const heroOptions: { bottomContent: 'buttons' | 'tagline' } = {
@@ -117,6 +118,38 @@ export function Hero() {
     window.dispatchEvent(new CustomEvent('portfolio:nav-target', { detail: id }))
     const target = document.getElementById(id)
     if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }
+
+  async function handleDownloadResume() {
+    if (import.meta.env.VITE_RESUME_URL?.trim()) {
+      const link = document.createElement('a')
+      link.href = RESUME_URL
+      link.download = 'Prakash-A-Resume.pdf'
+      link.target = '_blank'
+      link.rel = 'noopener noreferrer'
+      document.body.appendChild(link)
+      link.click()
+      link.remove()
+      return
+    }
+
+    try {
+      const res = await fetch(RESUME_URL, { method: 'HEAD' })
+      const contentType = res.headers.get('content-type') || ''
+      if (res.ok && contentType.includes('pdf')) {
+        const link = document.createElement('a')
+        link.href = RESUME_URL
+        link.download = 'Prakash-A-Resume.pdf'
+        document.body.appendChild(link)
+        link.click()
+        link.remove()
+        return
+      }
+    } catch {
+      // Fallback below when resume PDF is not uploaded yet
+    }
+
+    scrollTo('contact')
   }
 
   const pointerInteractive = isFinePointer && isVisible && !prefersReducedMotion
@@ -506,15 +539,19 @@ export function Hero() {
               label="View Work"
               onClick={() => scrollTo('projects')}
             />
-            <button
-              type="button"
-              className="cta-button cta-secondary"
-              onClick={() => scrollTo('contact')}
-            >
-              <span className="cta-glass-sheen" aria-hidden="true" />
-              <MailOutline className="cta-icon-mail" />
-              <span>Contact</span>
-            </button>
+            <MohairButton
+              label="Download Resume"
+              icon="download"
+              variant="secondary"
+              furColor="#F4F7FF"
+              tipColor="#FFFFFF"
+              textColor="#0F1E42"
+              sheen={82}
+              tipLight={118}
+              shadow={18}
+              glow={28}
+              onClick={handleDownloadResume}
+            />
           </>
         )}
       </div>

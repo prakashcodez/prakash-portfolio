@@ -53,6 +53,26 @@ export function PlayTriangle({ className }: { className?: string }) {
   )
 }
 
+/** Crisp download icon for secondary hero Mohair CTA */
+export function DownloadIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.4"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M12 4.2v10.4" />
+      <path d="m7.6 10.8 4.4 4.5 4.4-4.5" />
+      <path d="M4.8 16.4v2.1a1.2 1.2 0 0 0 1.2 1.2h12a1.2 1.2 0 0 0 1.2-1.2v-2.1" />
+    </svg>
+  )
+}
+
 /** Clean outline envelope icon */
 export function MailOutline({ className }: { className?: string }) {
   return (

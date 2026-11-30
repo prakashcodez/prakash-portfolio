@@ -80,10 +80,7 @@ export function WorkVideoCard({
 }: WorkVideoCardProps) {
   const videoRef = useRef<HTMLVideoElement>(null)
   const [isPlaying, setIsPlaying] = useState(false)
-  const [isMuted, setIsMuted] = useState(false)
-  const [currentTime, setCurrentTime] = useState(0)
   const [duration, setDuration] = useState(item.durationSeconds)
-  const [previewProgress, setPreviewProgress] = useState(0)
 
   const playback = useMemo(
     () => resolveCloudflarePlayback(item.media, item.aspectRatio),
@@ -106,34 +103,7 @@ export function WorkVideoCard({
     }
   }, [isCardActive])
 
-  // Simulated inline scrubber preview until a YouTube/Cloudflare video link is supplied
-  useEffect(() => {
-    if (!isPendingPlaying) return
-    const total = Math.max(1, duration || item.durationSeconds)
-    const tick = window.setInterval(() => {
-      setPreviewProgress((prev) => {
-        const next = prev + (0.25 / total) * 100
-        if (next >= 100) {
-          setIsPlaying(false)
-          return 0
-        }
-        return next
-      })
-    }, 250)
-    return () => window.clearInterval(tick)
-  }, [isPendingPlaying, duration, item.durationSeconds])
-
-  const progressPct =
-    playback.kind === 'html5-video' && duration > 0
-      ? Math.min(100, Math.max(0, (currentTime / duration) * 100))
-      : previewProgress
-
-  const displayTime =
-    isInlineVideoActive && currentTime > 0
-      ? formatTimecode(currentTime)
-      : isPendingPlaying
-        ? formatTimecode((previewProgress / 100) * (duration || item.durationSeconds))
-        : formatTimecode(duration || item.durationSeconds)
+  const displayTime = formatTimecode(duration || item.durationSeconds)
 
   function handlePlayToggle() {
     if (playback.kind === 'pending') {
@@ -169,25 +139,6 @@ export function WorkVideoCard({
     }
   }
 
-  function handleSeek(e: React.ChangeEvent<HTMLInputElement>) {
-    const pct = Number(e.target.value)
-    if (playback.kind === 'html5-video' && videoRef.current && duration > 0) {
-      const nextTime = (pct / 100) * duration
-      videoRef.current.currentTime = nextTime
-      setCurrentTime(nextTime)
-      return
-    }
-    setPreviewProgress(pct)
-  }
-
-  function handleToggleMute() {
-    const nextMuted = !isMuted
-    setIsMuted(nextMuted)
-    if (videoRef.current) {
-      videoRef.current.muted = nextMuted
-    }
-  }
-
   const showCenterPlay =
     !isInlineIframeActive && !(isInlineVideoActive && isPlaying) && !isPendingPlaying
 
@@ -217,7 +168,7 @@ export function WorkVideoCard({
             ref={videoRef}
             src={playback.src}
             poster={playback.poster}
-            muted={isMuted}
+            controls
             playsInline
             preload="metadata"
             className={`work-card-video${isPortrait ? ' is-portrait-video' : ''}`}
@@ -225,9 +176,7 @@ export function WorkVideoCard({
               const d = e.currentTarget.duration
               if (Number.isFinite(d) && d > 0) setDuration(d)
             }}
-            onTimeUpdate={(e) => setCurrentTime(e.currentTarget.currentTime)}
             onEnded={() => setIsPlaying(false)}
-            onClick={handlePlayToggle}
           />
         ) : (
           <img
@@ -292,69 +241,16 @@ export function WorkVideoCard({
           >
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <path
-                d="M8.5 6.4c0-.76.82-1.23 1.48-.85l9.1 5.26a.98.98 0 0 1 0 1.7l-9.1 5.26a.98.98 0 0 1-1.48-.85V6.4Z"
+                d="M8.6 6.15c0-.77.84-1.25 1.5-.86l9.15 5.36a.98.98 0 0 1 0 1.7l-9.15 5.36c-.66.39-1.5-.09-1.5-.86V6.15Z"
                 fill="currentColor"
               />
             </svg>
           </button>
         )}
 
-        {!isInlineIframeActive && (
+        {!isInlineIframeActive && !isInlineVideoActive && (
           <div className="work-controls-bar">
-            <button
-              type="button"
-              className="work-ctrl-btn"
-              aria-label={
-                isPlaying ? `Pause ${item.title}` : `Play ${item.title}`
-              }
-              onClick={handlePlayToggle}
-            >
-              {isPlaying ? (
-                <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-                  <rect x="3.5" y="2.5" width="3" height="11" rx="1" />
-                  <rect x="9.5" y="2.5" width="3" height="11" rx="1" />
-                </svg>
-              ) : (
-                <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-                  <path d="M4.2 3.1a.6.6 0 0 1 .9-.52l7.9 4.55a.6.6 0 0 1 0 1.04L5.1 12.72a.6.6 0 0 1-.9-.52V3.1Z" />
-                </svg>
-              )}
-            </button>
-
-            <div className="work-scrubber-wrap">
-              <input
-                type="range"
-                min={0}
-                max={100}
-                step={0.5}
-                value={progressPct}
-                onChange={handleSeek}
-                aria-label={`Seek ${item.title}`}
-                className="work-scrubber"
-                style={{ '--seek-pct': `${progressPct}%` } as React.CSSProperties}
-              />
-            </div>
-
             <span className="work-timecode">{displayTime}</span>
-
-            <button
-              type="button"
-              className="work-ctrl-btn"
-              aria-label={isMuted ? 'Unmute video' : 'Mute video'}
-              onClick={handleToggleMute}
-            >
-              {isMuted ? (
-                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <path d="M2.5 6h2.7L8.8 3.2v9.6L5.2 10H2.5V6Z" fill="currentColor" stroke="none" />
-                  <path d="m11.5 6 3 4m0-4-3 4" />
-                </svg>
-              ) : (
-                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <path d="M2.5 6h2.7L8.8 3.2v9.6L5.2 10H2.5V6Z" fill="currentColor" stroke="none" />
-                  <path d="M11.3 5.5a3.5 3.5 0 0 1 0 5M13.1 3.9a5.8 5.8 0 0 1 0 8.2" />
-                </svg>
-              )}
-            </button>
 
             <button
               type="button"

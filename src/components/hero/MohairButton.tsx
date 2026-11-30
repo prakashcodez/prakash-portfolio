@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { useReducedMotion } from 'motion/react'
-import { PlayTriangle } from '../shared/Icons'
+import { DownloadIcon, PlayTriangle } from '../shared/Icons'
 
 const MAX_DPR = 1.5
 const PIXEL_CAP = 2.6e6
@@ -53,6 +53,8 @@ const PLAY_TRIANGLE_PATH =
 
 export interface MohairButtonProps {
   label?: string
+  icon?: 'play' | 'download'
+  variant?: 'primary' | 'secondary'
   onClick: () => void
   className?: string
   furColor?: string
@@ -718,6 +720,8 @@ function createProgram(gl: WebGL2RenderingContext): WebGLProgram | null {
 
 export function MohairButton({
   label = 'View Work',
+  icon = 'play',
+  variant = 'primary',
   onClick,
   className = '',
   furColor = '#3B78F2',
@@ -763,6 +767,7 @@ export function MohairButton({
 
   const propsRef = useRef({
     label,
+    icon,
     furColor,
     tipColor,
     textColor,
@@ -781,6 +786,7 @@ export function MohairButton({
   })
   propsRef.current = {
     label,
+    icon,
     furColor,
     tipColor,
     textColor,
@@ -939,6 +945,7 @@ export function MohairButton({
 
       labelCtx.clearRect(0, 0, cw, ch)
       labelCtx.fillStyle = '#ffffff'
+      labelCtx.strokeStyle = '#ffffff'
 
       const cs = getComputedStyle(btn)
       const fontPx = parseFloat(cs.fontSize) || 18
@@ -976,11 +983,28 @@ export function MohairButton({
         textCenterY = btnRect.height * 0.52
       }
 
-      // Draw PlayTriangle vector path matching Icons.tsx
+      // Draw button icon vector path matching Icons.tsx
       labelCtx.save()
       labelCtx.translate(iconLeft * scale, iconTop * scale)
       labelCtx.scale((iconSize * scale) / 24, (iconSize * scale) / 24)
-      if (typeof Path2D !== 'undefined') {
+      if (propsRef.current.icon === 'download') {
+        labelCtx.lineWidth = 2.6
+        labelCtx.lineCap = 'round'
+        labelCtx.lineJoin = 'round'
+        labelCtx.beginPath()
+        labelCtx.moveTo(12, 4.2)
+        labelCtx.lineTo(12, 14.6)
+        labelCtx.moveTo(7.6, 10.8)
+        labelCtx.lineTo(12, 15.3)
+        labelCtx.lineTo(16.4, 10.8)
+        labelCtx.moveTo(4.8, 16.4)
+        labelCtx.lineTo(4.8, 18.5)
+        labelCtx.quadraticCurveTo(4.8, 19.7, 6.0, 19.7)
+        labelCtx.lineTo(18.0, 19.7)
+        labelCtx.quadraticCurveTo(19.2, 19.7, 19.2, 18.5)
+        labelCtx.lineTo(19.2, 16.4)
+        labelCtx.stroke()
+      } else if (typeof Path2D !== 'undefined') {
         labelCtx.fill(new Path2D(PLAY_TRIANGLE_PATH))
       } else {
         labelCtx.beginPath()
@@ -1231,7 +1255,7 @@ export function MohairButton({
       gl.deleteVertexArray(vao)
       gl.deleteProgram(program)
     }
-  }, [label, isWebglReady])
+  }, [label, icon, isWebglReady])
 
   function updatePointerFromEvent(e: React.PointerEvent<HTMLButtonElement>) {
     if (prefersReducedMotion || e.pointerType === 'touch') return
@@ -1284,7 +1308,7 @@ export function MohairButton({
       onPointerDown={handlePointerDown}
       onPointerUp={handlePointerUp}
       onPointerCancel={handlePointerLeave}
-      className={`cta-button cta-primary mohair-cta${isWebglReady ? ' is-webgl' : ''}${
+      className={`cta-button cta-${variant} mohair-cta${isWebglReady ? ' is-webgl' : ''}${
         className ? ` ${className}` : ''
       }`}
       aria-label={label}
@@ -1294,7 +1318,11 @@ export function MohairButton({
         <canvas ref={canvasRef} className="mohair-cta-canvas" aria-hidden="true" />
       )}
       <span className="mohair-cta-sizer" aria-hidden="true">
-        <PlayTriangle className="cta-icon" />
+        {icon === 'download' ? (
+          <DownloadIcon className="cta-icon cta-icon-download" />
+        ) : (
+          <PlayTriangle className="cta-icon" />
+        )}
         <span ref={labelTextRef}>{label}</span>
       </span>
     </button>
