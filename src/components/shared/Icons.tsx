@@ -341,3 +341,53 @@ export function CloseIcon({ className }: { className?: string }) {
     </svg>
   )
 }
+
+export function LinkedInIcon({ className }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <rect x="2" y="2" width="20" height="20" rx="4.5" fill="#0A66C2" />
+      <path
+        d="M7.6 10.2v6.6M7.6 7.3a1.05 1.05 0 1 0 0 .01M11.4 16.8v-6.6m0 2.1c.5-1.35 1.7-2.25 3.15-2.25 1.85 0 2.85 1.25 2.85 3.45v3.3"
+        stroke="#fff"
+        strokeWidth="2.05"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  )
+}
+
+export function YouTubeIcon({ className }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 18" fill="none" aria-hidden="true">
+      <rect width="24" height="17" y="0.5" rx="4.5" fill="#FF0033" />
+      <path d="M9.6 5.4 16 9l-6.4 3.6V5.4Z" fill="#fff" />
+    </svg>
+  )
+}
+
+export function CopyIcon({ className }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <rect x="9" y="9" width="11" height="11" rx="2.2" />
+      <path d="M5 15H4.8A1.8 1.8 0 0 1 3 13.2V4.8A1.8 1.8 0 0 1 4.8 3h8.4A1.8 1.8 0 0 1 15 4.8V5" />
+    </svg>
+  )
+}
+
+export function CheckIcon({ className }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <polyline points="5 12.5 9.5 17 19 7.5" />
+    </svg>
+  )
+}
+
+export function ArrowUpIcon({ className }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M10 15V5" />
+      <path d="M5.5 9.5 10 5l4.5 4.5" />
+    </svg>
+  )
+}

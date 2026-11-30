@@ -361,7 +361,7 @@ export function CreativeToolkitSection() {
               style={prefersReducedMotion ? undefined : { x: astroX, y: astroY }}
             >
               <img
-                src={`${TOOLS_ASSETS}${
+                src={`${BASE_ASSETS}astronaut/${
                   prefersReducedMotion
                     ? 'astronaut-toolkit-static.webp'
                     : 'astronaut-toolkit.gif'
@@ -453,7 +453,7 @@ export function CreativeToolkitSection() {
               style={prefersReducedMotion ? undefined : { x: cloudBelowCumulusX, y: cloudBelowY }}
             >
               <img
-                src={`${TOOLS_ASSETS}cloud-cumulus.webp`}
+                src={`${BASE_ASSETS}clouds/cloud-cumulus.webp`}
                 alt=""
                 className="toolkit-cloud-img"
                 width={720}
@@ -469,7 +469,7 @@ export function CreativeToolkitSection() {
               style={prefersReducedMotion ? undefined : { x: cloudBelowRibbonX, y: cloudBelowY }}
             >
               <img
-                src={`${TOOLS_ASSETS}cloud-ribbon.webp`}
+                src={`${BASE_ASSETS}clouds/cloud-ribbon.webp`}
                 alt=""
                 className="toolkit-cloud-img"
                 width={720}

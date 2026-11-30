@@ -61,6 +61,7 @@ export interface MohairButtonProps {
   variant?: 'primary' | 'secondary'
   onClick?: () => void
   href?: string
+  download?: string | boolean
   target?: string
   rel?: string
   className?: string
@@ -732,6 +733,7 @@ export function MohairButton({
   variant = 'primary',
   onClick,
   href,
+  download,
   target,
   rel,
   className = '',
@@ -1348,6 +1350,7 @@ export function MohairButton({
           buttonRef.current = node
         }}
         href={href}
+        download={download}
         target={target}
         rel={rel}
         {...sharedProps}

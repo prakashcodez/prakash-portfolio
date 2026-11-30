@@ -379,3 +379,21 @@ Reworked hero composition around `heroref.png` with `astroutgif.gif`, split pear
   - Playwright `verify_site.py`: `overflow_desktop: False`, `overflow_tablet: False`, `overflow_mobile: False`, `summary_open: True`, `summary_closed: True`, `console_errs: []`, `page_errs: []`, `req_fails: []`; visually inspected updated `toolkit_desktop.png`, `toolkit_diorama_zoom.png`, `toolkit_tablet.png`, and `toolkit_mobile.png`.
 - **Remaining Work**:
   - Optionally enable scroll-driven depth cross-drift and touch-pan support on `#home`, `#projects`, and `#cosmic-cutz` for mobile parity; add final `Prakash-A-Resume.pdf`, `VITE_COSMIC_AE_CHANNEL_URL`, and real `#contact` links.
+
+### 2026-12-01 — Antigravity · Resume PDF, Cosmic AE YouTube Link, Selected Work Cloud Stack, Merged Holo Lanyard Badge & Let's Connect Footer
+- **Changes**:
+  - **Organized Assets & Resume (`public/assets/*`)**:
+    - Installed uploaded resume PDF at `public/assets/resume/Prakash-A-Resume.pdf` (`958,059` bytes) and wired direct `download="Prakash-A-Resume.pdf"` anchors in both `Hero.tsx` (`MohairButton`) and `ContactSection.tsx` (zero async preflight delay on mobile).
+    - Installed animated waving astronaut GIF (`astronaut-wave.gif`, `316x314`, `16` frames) + `astronaut-wave-static.webp` into `public/assets/astronaut/`, moved toolkit astronaut GIF/static and below-rock clouds (`cloud-cumulus.webp`, `cloud-ribbon.webp`) into `public/assets/astronaut/` and `public/assets/clouds/`, and removed 7 obsolete unused public files (`ORPHANS: []`, `49` live files).
+  - **Selected Work Cloud Stacks & YouTube Channel (`src/components/projects/SelectedWorkSection.tsx`, `src/styles/projects.css`, `src/data/selectedWork.ts`, `src/lib/videoCatalog.ts`)**:
+    - Wired `"More on Cosmic AE"` directly to `https://youtube.com/@cosmic-ae?si=PkzXZJF1S3MSuxAd` via `DEFAULT_COSMIC_AE_CHANNEL_URL`.
+    - Kept one solid lower-left cloud (`.projects-cloud-layer--front-left`) and layered two stacked right clouds (larger `cloud-01.webp` behind smaller `cloud-ribbon.webp` foreground stack).
+  - **Let's Connect Contact Section, Merged Physics Holo-Lanyard ID Card & Colophon Capstone (`src/components/contact/ContactSection.tsx`, `src/components/contact/CosmicLanyardBadge.tsx`, `src/styles/contact.css`, `src/components/about/About.tsx`, `src/components/shared/Icons.tsx`, `src/styles/about.css`, `src/main.tsx`)**:
+    - Built `"Let's connect."` section with one-click copyable email (`prakashcodez@gmail.com`), LinkedIn (`linkedin.com/in/prakash-cz`), YouTube (`@cosmic-ae`), and primary Cobalt `Download Resume` CTA — zero phone number exposed anywhere in UI or code.
+    - Merged `SwingingLanyardBadge` Verlet rope/crimp/split-ring physics and frosted holder sleeve with `HoloFlipBadge` holographic flip design: front displays `PRAKASH A`, 5 stars, animated aurora + waving astronaut GIF window, `EDITOR · DEVELOPER`, and `LEARNING 100` / `BORED 47` / `CREATIVE 91` animated stat bars; back replaces placeholder text with the full-portrait `CREATOR PASS` card view.
+    - Placed the `Prakash A | Video editing · Motion graphics | Back to top ↑` colophon bar strictly below `Let's connect.` and above the `ThankYO :)` 3D `MoodSpire` footer capstone.
+- **Verification**:
+  - `npx tsc --noEmit`: 0 errors; `npx vite build`: `✓ built in 3.87s` (`491` modules; `dist/index.html` `1.50 kB`, `dist/assets/index-DGgbmq1T.css` `91.47 kB`, `dist/assets/index-CSmaYcyf.js` `1,164.60 kB`).
+  - Audit & Playwright `verify_site.py`: `PUBLIC COUNT: 49 ORPHANS: []`, `PHONE LEAKS IN CODE: []`, `phone_leak_count: 0`, `pdf_ok: {'ok': True, 'status': 200, 'ct': 'application/pdf', 'size': 958059}`, `cosmic_ae_href: 'https://youtube.com/@cosmic-ae?si=PkzXZJF1S3MSuxAd'`, `copied_label: 'Copied'`, `order_ok: {'contact_above_back': True, 'back_above_thankyou': True}`, `overflow_desktop: False`, `overflow_tablet: False`, `overflow_mobile: False`, `broken_imgs: []`, empty `console_errs`/`page_errs`/`req_fails`, plus visual inspection across desktop, zoomed, tablet, and mobile captures.
+- **Remaining Work**:
+  - Deploy updated `dist/` build to Cloudflare Pages with owner approval; optionally add scroll-driven X/Y parallax cross-drift across upper sections (`#home`, `#projects`, `#cosmic-cutz`) for mobile parity.

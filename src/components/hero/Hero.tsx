@@ -119,37 +119,7 @@ export function Hero() {
     if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' })
   }
 
-  async function handleDownloadResume() {
-    if (import.meta.env.VITE_RESUME_URL?.trim()) {
-      const link = document.createElement('a')
-      link.href = RESUME_URL
-      link.download = 'Prakash-A-Resume.pdf'
-      link.target = '_blank'
-      link.rel = 'noopener noreferrer'
-      document.body.appendChild(link)
-      link.click()
-      link.remove()
-      return
-    }
-
-    try {
-      const res = await fetch(RESUME_URL, { method: 'HEAD' })
-      const contentType = res.headers.get('content-type') || ''
-      if (res.ok && contentType.includes('pdf')) {
-        const link = document.createElement('a')
-        link.href = RESUME_URL
-        link.download = 'Prakash-A-Resume.pdf'
-        document.body.appendChild(link)
-        link.click()
-        link.remove()
-        return
-      }
-    } catch {
-      // Fallback below when resume PDF is not uploaded yet
-    }
-
-    scrollTo('contact')
-  }
+  const isExternalResume = /^https?:\/\//i.test(RESUME_URL)
 
   const pointerInteractive = isFinePointer && isVisible && !prefersReducedMotion
   const ambientActive = isVisible && !prefersReducedMotion
@@ -531,7 +501,10 @@ export function Hero() {
               shadow={24}
               glow={34}
               ambient={0.78}
-              onClick={handleDownloadResume}
+              href={RESUME_URL}
+              download="Prakash-A-Resume.pdf"
+              target={isExternalResume ? '_blank' : undefined}
+              rel={isExternalResume ? 'noopener noreferrer' : undefined}
             />
           </>
         )}

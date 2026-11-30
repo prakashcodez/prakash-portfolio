@@ -117,10 +117,13 @@ export const DEFAULT_SELECTED_WORK: readonly EditingWorkItem[] = [
   },
 ] as const
 
+export const DEFAULT_COSMIC_AE_CHANNEL_URL =
+  'https://youtube.com/@cosmic-ae?si=PkzXZJF1S3MSuxAd'
+
 export const DEFAULT_VIDEO_CATALOG: VideoCatalogPayload = {
   version: 1,
   updatedAt: '2026-11-29',
   channelLabel: 'More on Cosmic AE',
-  channelUrl: import.meta.env.VITE_COSMIC_AE_CHANNEL_URL || undefined,
+  channelUrl: import.meta.env.VITE_COSMIC_AE_CHANNEL_URL?.trim() || DEFAULT_COSMIC_AE_CHANNEL_URL,
   items: [...DEFAULT_SELECTED_WORK],
 }

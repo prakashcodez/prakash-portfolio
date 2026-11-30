@@ -52,8 +52,8 @@ export async function loadVideoCatalog(signal?: AbortSignal): Promise<VideoCatal
           ? payload.channelLabel
           : DEFAULT_VIDEO_CATALOG.channelLabel,
       channelUrl:
-        typeof payload.channelUrl === 'string'
-          ? payload.channelUrl
+        typeof payload.channelUrl === 'string' && payload.channelUrl.trim()
+          ? payload.channelUrl.trim()
           : channelUrl || DEFAULT_VIDEO_CATALOG.channelUrl,
       items: items.length > 0 ? items : DEFAULT_VIDEO_CATALOG.items,
     }

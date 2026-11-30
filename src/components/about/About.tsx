@@ -13,7 +13,7 @@ import { WhatIDoSection } from './WhatIDoSection'
 import { SelectedWorkSection } from '../projects/SelectedWorkSection'
 import { CosmicCutzSection } from '../cosmic-cutz/CosmicCutzSection'
 import { CreativeToolkitSection } from '../tools/CreativeToolkitSection'
-import { MoodSpire } from '../footer/MoodSpire'
+import { ContactSection } from '../contact/ContactSection'
 
 const ASSETS = `${import.meta.env.BASE_URL}assets/`
 
@@ -413,79 +413,9 @@ export function About() {
       <CreativeToolkitSection />
 
       {/* =======================================================
-          CONTACT & COLOPHON (#contact)
+          LET'S CONNECT, BACK TO TOP COLOPHON & THANK YOU KEYCAPS
          ======================================================= */}
-      <footer className="contact-section" id="contact" aria-labelledby="contact-heading">
-        <div className="section-container">
-          <motion.div className="contact-editorial-row" {...revealProps}>
-            <div className="contact-copy-col">
-              <p className="studio-kicker">Contact</p>
-              <h2 id="contact-heading" className="studio-section-title">
-                Open for video editing &amp; motion projects
-              </h2>
-              <p className="studio-section-body">
-                Available for video editing, motion graphics, and visual storytelling
-                collaborations.
-              </p>
-            </div>
-
-            <div className="contact-meta-col">
-              <span className="contact-pending-note">Direct contact links to be added</span>
-              <a
-                href="#home"
-                className="studio-back-link"
-                onClick={(e) => scrollToId(e, 'home')}
-              >
-                Back to top
-              </a>
-            </div>
-          </motion.div>
-
-          <div className="site-colophon">
-            <span>Prakash A</span>
-            <span>Video Editor &amp; Motion Designer</span>
-          </div>
-
-          <div
-            className="footer-thankyou-stage"
-            aria-label="Interactive 3D Thank You keycaps"
-          >
-            <MoodSpire
-              keys={[
-                { legend: 'T', finish: 'solid' },
-                { legend: 'h', finish: 'solid', color: '#3B78F2', ink: '#FAFCFF' },
-                { legend: 'a', finish: 'solid' },
-                { legend: 'n', finish: 'solid', color: '#57B9F8', ink: '#FAFCFF' },
-                { legend: 'k', finish: 'solid', color: '#757BF4', ink: '#FAFCFF' },
-                { legend: 'Y', finish: 'solid' },
-                { legend: 'O', finish: 'solid' },
-                { legend: ':)', finish: 'solid', color: '#A480FA', ink: '#FAFCFF' },
-              ]}
-              layout="row"
-              background="#ffffff"
-              transparent
-              shadows={false}
-              spacing={0.5}
-              scale={106}
-              glow={0.35}
-              view={{ rotate: 1, tilt: 14, turn: -2 }}
-              colors={{
-                solid: '#F1F5FC',
-                glass: '#3B78F2',
-                ink: '#141C33',
-                glassInk: '#FFFFFF',
-              }}
-              advanced={{
-                scatter: 85,
-                vignette: 0,
-                grain: 0,
-                bloom: 0,
-                exposure: 105,
-              }}
-            />
-          </div>
-        </div>
-      </footer>
+      <ContactSection onBackToTop={(e) => scrollToId(e, 'home')} />
     </div>
   )
 }

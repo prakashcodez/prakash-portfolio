@@ -124,11 +124,11 @@
   mask-image: radial-gradient(ellipse 76% 68% at 50% 52%, #000 44%, transparent 94%);
 }
 
-/* Exactly two solid foreground clouds kissing inward to tuck the lower rock/waterfall tip cleanly */
+/* Exactly two sets: left bottom cloud + right stacked clouds (larger base + smaller stacked cloud) */
 .projects-cloud-layer--front-left {
   left: -8%;
   bottom: -4%;
-  width: 68%;
+  width: 66%;
   z-index: 3;
   opacity: 1;
   animation: projects-cloud-drift-front 9s ease-in-out infinite;
@@ -149,9 +149,9 @@
 }
 
 .projects-cloud-layer--front-right {
-  right: -8%;
-  bottom: -2%;
-  width: 68%;
+  right: -10%;
+  bottom: -3%;
+  width: 72%;
   z-index: 3;
   opacity: 1;
   animation: projects-cloud-drift-front 9.8s ease-in-out infinite reverse;
@@ -169,6 +169,15 @@
     rgba(0, 0, 0, 0.78) 86%,
     transparent 100%
   );
+}
+
+.projects-cloud-layer--front-right-small {
+  right: -2%;
+  bottom: -5%;
+  width: 56%;
+  z-index: 4;
+  opacity: 1;
+  animation: projects-cloud-drift-front 8.4s ease-in-out infinite;
 }
 
 .projects-cloud-img {

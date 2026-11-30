@@ -72,6 +72,14 @@ export function SelectedWorkSection({ onNavigateContact }: SelectedWorkSectionPr
     ([p, s]: number[]) => (prefersReducedMotion ? 0 : p + s),
   )
 
+  const cloudRightSmallX = useTransform(springX, [-1, 1], [-42, 42])
+  const cloudRightSmallPtrY = useTransform(springY, [-1, 1], [-20, 20])
+  const cloudRightSmallScrollY = useTransform(scrollYProgress, [0, 1], [34, -34])
+  const cloudRightSmallY = useTransform(
+    [cloudRightSmallPtrY, cloudRightSmallScrollY],
+    ([p, s]: number[]) => (prefersReducedMotion ? 0 : p + s),
+  )
+
   function handlePointerMove(e: React.PointerEvent<HTMLElement>) {
     if (prefersReducedMotion || e.pointerType !== 'mouse') return
     const rect = sectionRef.current?.getBoundingClientRect()
@@ -183,7 +191,7 @@ export function SelectedWorkSection({ onNavigateContact }: SelectedWorkSectionPr
                 />
               </motion.div>
 
-              {/* Layer 3 (Front): Two opaque foreground parallax clouds tucking rock base cleanly */}
+              {/* Layer 3 (Front): Left bottom cloud + Right stacked clouds (larger base + smaller stacked cloud) */}
               <motion.div
                 className="projects-cloud-layer projects-cloud-layer--front-left"
                 style={
@@ -209,6 +217,25 @@ export function SelectedWorkSection({ onNavigateContact }: SelectedWorkSectionPr
                   src={`${BASE_ASSETS}clouds/cloud-01.webp`}
                   alt=""
                   className="projects-cloud-img projects-cloud-img--front"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </motion.div>
+
+              <motion.div
+                className="projects-cloud-layer projects-cloud-layer--front-right-small"
+                style={
+                  prefersReducedMotion
+                    ? undefined
+                    : { x: cloudRightSmallX, y: cloudRightSmallY }
+                }
+              >
+                <img
+                  src={`${BASE_ASSETS}clouds/cloud-ribbon.webp`}
+                  alt=""
+                  className="projects-cloud-img projects-cloud-img--front"
+                  width={720}
+                  height={261}
                   loading="lazy"
                   decoding="async"
                 />
