@@ -161,12 +161,19 @@ export function CreativeToolkitSection() {
     prefersReducedMotion ? 0 : p + s,
   )
 
-  // Parallax Plane 3: Compact opaque foreground clouds bracketing lower corners cleanly
-  const cloudFrontLeftX = useTransform(springX, [-1, 1], [-30, 30])
-  const cloudFrontRightX = useTransform(springX, [-1, 1], [-36, 36])
+  // Parallax Plane 3: Compact opaque foreground flanking & below-rock parallax clouds
+  const cloudFrontLeftX = useTransform(springX, [-1, 1], [-28, 28])
+  const cloudFrontRightX = useTransform(springX, [-1, 1], [-32, 32])
+  const cloudBelowCumulusX = useTransform(springX, [-1, 1], [-40, 40])
+  const cloudBelowRibbonX = useTransform(springX, [-1, 1], [-48, 48])
   const cloudFrontPtrY = useTransform(springY, [-1, 1], [-15, 15])
   const cloudFrontScrollY = useTransform(scrollYProgress, [0, 1], [26, -26])
   const cloudFrontY = useTransform([cloudFrontPtrY, cloudFrontScrollY], ([p, s]: number[]) =>
+    prefersReducedMotion ? 0 : p + s,
+  )
+  const cloudBelowPtrY = useTransform(springY, [-1, 1], [-19, 19])
+  const cloudBelowScrollY = useTransform(scrollYProgress, [0, 1], [34, -34])
+  const cloudBelowY = useTransform([cloudBelowPtrY, cloudBelowScrollY], ([p, s]: number[]) =>
     prefersReducedMotion ? 0 : p + s,
   )
 
@@ -346,6 +353,39 @@ export function CreativeToolkitSection() {
                 src={`${BASE_ASSETS}clouds/cloud-01.webp`}
                 alt=""
                 className="toolkit-cloud-img"
+                loading="lazy"
+                decoding="async"
+              />
+            </motion.div>
+
+            {/* Foreground low-profile uploaded clouds gliding right before & below the rock base */}
+            <motion.div
+              className="toolkit-cloud toolkit-cloud--below-cumulus"
+              aria-hidden="true"
+              style={prefersReducedMotion ? undefined : { x: cloudBelowCumulusX, y: cloudBelowY }}
+            >
+              <img
+                src={`${TOOLS_ASSETS}cloud-cumulus.webp`}
+                alt=""
+                className="toolkit-cloud-img"
+                width={720}
+                height={315}
+                loading="lazy"
+                decoding="async"
+              />
+            </motion.div>
+
+            <motion.div
+              className="toolkit-cloud toolkit-cloud--below-ribbon"
+              aria-hidden="true"
+              style={prefersReducedMotion ? undefined : { x: cloudBelowRibbonX, y: cloudBelowY }}
+            >
+              <img
+                src={`${TOOLS_ASSETS}cloud-ribbon.webp`}
+                alt=""
+                className="toolkit-cloud-img"
+                width={720}
+                height={261}
                 loading="lazy"
                 decoding="async"
               />

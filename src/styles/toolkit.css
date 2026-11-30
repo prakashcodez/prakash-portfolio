@@ -84,7 +84,7 @@
   left: -12%;
   bottom: -14%;
   width: 44%;
-  z-index: 5;
+  z-index: 4;
   opacity: 1;
   -webkit-mask-image:
     linear-gradient(to top, transparent 0%, rgba(0, 0, 0, 0.85) 26%, #000 44%, #000 100%),
@@ -100,7 +100,7 @@
   right: -6%;
   bottom: -12%;
   width: 44%;
-  z-index: 5;
+  z-index: 4;
   opacity: 1;
   -webkit-mask-image:
     linear-gradient(to top, transparent 0%, rgba(0, 0, 0, 0.85) 26%, #000 44%, #000 100%),
@@ -110,6 +110,25 @@
     linear-gradient(to left, transparent 0%, #000 16%, #000 84%, transparent 100%);
   -webkit-mask-composite: source-in;
   mask-composite: intersect;
+}
+
+/* Uploaded slim low-height clouds gliding right in front of the bottom cliff rock tip */
+.toolkit-cloud--below-cumulus {
+  left: 16%;
+  width: 58%;
+  bottom: -6%;
+  z-index: 5;
+  opacity: 1;
+  -webkit-mask-image: linear-gradient(to top, transparent 0%, rgba(0, 0, 0, 0.9) 24%, #000 42%, #000 100%);
+  mask-image: linear-gradient(to top, transparent 0%, rgba(0, 0, 0, 0.9) 24%, #000 42%, #000 100%);
+}
+
+.toolkit-cloud--below-ribbon {
+  left: 10%;
+  width: 72%;
+  bottom: -11%;
+  z-index: 5;
+  opacity: 1;
 }
 
 /* Feathered radial mask ensures Nano Banana orbital halo never clips at top/edges */
@@ -529,6 +548,18 @@
     right: -10%;
     bottom: -10%;
     width: 46%;
+  }
+
+  .toolkit-cloud--below-cumulus {
+    left: 15%;
+    width: 62%;
+    bottom: -5%;
+  }
+
+  .toolkit-cloud--below-ribbon {
+    left: 8%;
+    width: 78%;
+    bottom: -9%;
   }
 
   .toolkit-header-row {

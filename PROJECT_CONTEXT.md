@@ -357,3 +357,14 @@ Reworked hero composition around `heroref.png` with `astroutgif.gif`, split pear
   - Headless Chrome Playwright (`1440×900`, `768×1024`, `390×844`): verified `summary_open: True`, `summary_closed: True`, `overflow_desktop: False`, `overflow_tablet: False`, `overflow_mobile: False`, zero console/page/request errors, and visually inspected `toolkit_desktop.png`, `toolkit_diorama_zoom.png`, `toolkit_summary_modal.png`, `toolkit_tablet.png`, and `toolkit_mobile.png`.
 - **Remaining Work**:
   - Add final `Prakash-A-Resume.pdf` under `public/assets/resume/` (or set `VITE_RESUME_URL`), wire `VITE_COSMIC_AE_CHANNEL_URL`, real `#contact` links, and deploy to GitHub Pages / Vercel when ready.
+
+### Below-Rock Foreground Parallax Clouds (`#toolkit`)
+- **Changes**:
+  - Converted and tight-cropped (`alpha > 6`) the two low-height transparent cloud PNGs to optimized RGBA WebPs under `public/assets/tools/`: `cloud-ribbon.webp` (`720x261`, `53,990` bytes) and `cloud-cumulus.webp` (`720x315`, `70,666` bytes).
+  - Updated `src/components/tools/CreativeToolkitSection.tsx` and `src/styles/toolkit.css` to layer `.toolkit-cloud--below-cumulus` and `.toolkit-cloud--below-ribbon` at `z-index: 5` in front of `.toolkit-cloud--front-left` / `.toolkit-cloud--front-right` (`z-index: 4`) and across the lower rock tip, with directional horizontal pointer parallax (`[-40, 40]` and `[-48, 48]`), vertical pointer+scroll parallax (`[-19, 19]` + `[34, -34]`), crisp opaque tops, and soft bottom edge fade.
+- **Verification**:
+  - `npx tsc --noEmit`: 0 errors.
+  - `npx vite build`: `✓ built in 3.75s` (`488` modules; `dist/assets/index-GInI0PS7.css` `79.45 kB`, `dist/assets/index-C_XrRB5c.js` `1,136.92 kB`).
+  - Playwright `verify_site.py`: `overflow_desktop: False`, `overflow_tablet: False`, `overflow_mobile: False`, `summary_open: True`, `summary_closed: True`, `console_errs: []`, `page_errs: []`, `req_fails: []`; visual inspection confirmed clean layering on desktop (`toolkit_desktop.png`, `toolkit_diorama_zoom.png`), tablet (`toolkit_tablet.png`), and mobile (`toolkit_mobile.png`).
+- **Remaining Work**:
+  - Add final `Prakash-A-Resume.pdf` under `public/assets/resume/` (or set `VITE_RESUME_URL`), wire `VITE_COSMIC_AE_CHANNEL_URL`, real `#contact` links, and deploy to GitHub Pages / Vercel when ready.
