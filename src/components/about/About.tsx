@@ -466,25 +466,39 @@ export function About() {
             className="footer-thankyou-stage"
             aria-label="Interactive 3D Thank You keycaps"
           >
-            <span className="footer-thankyou-fallback" aria-hidden="true">
-              Thank You &lt;3 :)
-            </span>
             <MoodSpire
               keys={[
-                { legend: 'thank', finish: 'solid' },
-                { legend: 'you', finish: 'glass' },
-                { legend: '<3', finish: 'solid' },
-                { legend: ':)', finish: 'glow' },
+                { legend: 'T', finish: 'solid' },
+                { legend: 'h', finish: 'glass' },
+                { legend: 'a', finish: 'solid' },
+                { legend: 'n', finish: 'solid', color: '#8DB8E8' },
+                { legend: 'k', finish: 'solid', color: '#E36562' },
+                { legend: 'Y', finish: 'solid' },
+                { legend: 'O', finish: 'solid' },
+                { legend: ':)', finish: 'solid', color: '#915AE8' },
               ]}
               layout="row"
-              background="#070b1a"
-              scale={102}
-              spacing={0.8}
-              glow={1.4}
+              background="#ffffff"
+              transparent
+              shadows={false}
+              spacing={0.5}
+              scale={106}
+              glow={0.4}
+              view={{ rotate: 1, tilt: 14, turn: -2 }}
+              colors={{
+                solid: '#EEF1F7',
+                glass: '#1F44FF',
+                ink: '#0A0A0A',
+                glassInk: '#FFFFFF',
+              }}
+              advanced={{
+                scatter: 85,
+                vignette: 0,
+                grain: 0,
+                bloom: 0,
+                exposure: 105,
+              }}
             />
-            <span className="footer-thankyou-hint" aria-hidden="true">
-              Tap :)
-            </span>
           </div>
         </div>
       </footer>

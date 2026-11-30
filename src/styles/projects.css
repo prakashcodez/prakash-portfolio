@@ -74,16 +74,16 @@
 
 .projects-header-aside {
   display: inline-flex;
-  align-items: flex-end;
+  align-items: center;
   gap: clamp(16px, 2.6vw, 32px);
   flex: 0 0 auto;
+  transform: translateY(28px);
 }
 
 .projects-astronaut-stage {
   position: relative;
   width: clamp(146px, 15.5vw, 196px);
   aspect-ratio: 1;
-  margin-bottom: -24px;
   pointer-events: none;
   user-select: none;
   animation: projects-island-float 5.4s ease-in-out infinite;
@@ -1041,13 +1041,13 @@
 
   .projects-header-aside {
     width: 100%;
-    align-items: flex-end;
+    align-items: center;
     justify-content: space-between;
+    transform: translateY(8px);
   }
 
   .projects-astronaut-stage {
     width: 112px;
-    margin-bottom: -10px;
   }
 
   .projects-filter-bar {

@@ -79,6 +79,10 @@ export interface MoodSpireProps {
   speed?: number
   transition?: Transition
   advanced?: Partial<MoodSpireAdvanced>
+  /** Render transparent canvas outside keycaps (for light/seamless pages). */
+  transparent?: boolean
+  /** Toggle directional keycap self-shadows. */
+  shadows?: boolean
   style?: CSSProperties
 }
 
@@ -186,7 +190,7 @@ const TYPE_HOLD = 0.13
 const TYPE_REST = 2.8
 const CELL_H = 0.022
 const CELL_W = 0.03
-const LEGEND_MAX = 0.68
+const LEGEND_MAX = 0.86
 const GLYPH_CELL = 0.034
 const INK_SPREAD = 0.15
 const MOOD_SECONDS = 0.6
@@ -725,6 +729,7 @@ uniform float uExposure;
 uniform float uVignette;
 uniform float uGrain;
 uniform float uAspect;
+uniform float uTransparent;
 uniform vec3 uBg;
 uniform vec3 uBgLin;
 
@@ -746,6 +751,17 @@ vec3 toSRGB(vec3 c) {
 void main() {
     vec4 s = texture2D(uScene, vUv);
     vec3 lin = max(s.rgb - uBgLin * (1.0 - s.a), 0.0);
+    if (uTransparent > 0.5) {
+        if (s.a <= 1e-4) {
+            gl_FragColor = vec4(0.0);
+            return;
+        }
+        vec3 straight = (lin / s.a) * uExposure;
+        float mp = max(straight.r, max(straight.g, straight.b));
+        vec3 col = toSRGB(mp > 1e-5 ? straight * (aces(vec3(mp)).r / mp) : straight);
+        gl_FragColor = vec4(col * s.a, s.a);
+        return;
+    }
     vec3 bloom = texture2D(uBloomA, vUv).rgb * 0.3 + texture2D(uBloomB, vUv).rgb * 0.6 + texture2D(uBloomC, vUv).rgb * 0.9;
     lin += bloom * uBloom * mix(1.0, 0.05, s.a);
     lin *= uExposure;
@@ -795,6 +811,8 @@ export function MoodSpire({
   speed = DEFAULTS.speed,
   transition = DEFAULT_TRANSITION,
   advanced,
+  transparent = false,
+  shadows = true,
   style,
 }: MoodSpireProps) {
   const viewAt = { ...DEFAULT_VIEW, ...view }
@@ -821,6 +839,8 @@ export function MoodSpire({
     speed,
     transition,
     adv,
+    transparent,
+    shadows,
   }
   const propsRef = useRef(live)
   propsRef.current = live
@@ -835,7 +855,7 @@ export function MoodSpire({
     try {
       renderer = new THREE.WebGLRenderer({
         antialias: false,
-        alpha: false,
+        alpha: true,
         powerPreference: 'low-power',
       })
     } catch {
@@ -843,7 +863,8 @@ export function MoodSpire({
     }
 
     renderer.setPixelRatio(1)
-    renderer.shadowMap.enabled = true
+    renderer.autoClear = false
+    renderer.shadowMap.enabled = propsRef.current.shadows
     renderer.shadowMap.type = THREE.PCFShadowMap
     renderer.shadowMap.autoUpdate = false
     renderer.getClearAlpha = () => 1
@@ -1141,6 +1162,7 @@ export function MoodSpire({
       uVignette: { value: 0.35 },
       uGrain: { value: 0.04 },
       uAspect: { value: 1 },
+      uTransparent: { value: 0 },
       uBg: { value: new THREE.Vector3() },
       uBgLin,
     })
@@ -1596,7 +1618,8 @@ export function MoodSpire({
         tint(u.uNbrLeft.value as THREE.Color, at(cc - 1, rr))
         tint(u.uNbrRight.value as THREE.Color, at(cc + 1, rr))
       }
-      renderer.shadowMap.needsUpdate = true
+      renderer.shadowMap.enabled = p.shadows
+      renderer.shadowMap.needsUpdate = p.shadows
 
       bg.set(p.background)
       renderer.setRenderTarget(rtScene)
@@ -1605,29 +1628,32 @@ export function MoodSpire({
       renderer.render(scene, camera)
 
       uBgLin.value.set(bg.r, bg.g, bg.b)
-      ;(bright.uniforms.uTexel.value as THREE.Vector2).set(
-        1 / rtScene.width,
-        1 / rtScene.height,
-      )
-      pass(bright, rtA)
-      const step = blur.uniforms.uStep.value as THREE.Vector2
-      const levels: [THREE.WebGLRenderTarget, THREE.WebGLRenderTarget, THREE.WebGLRenderTarget][] =
-        [
-          [rtA, rtB, rtA],
-          [rtA, rtC, rtD],
-          [rtD, rtE, rtF],
-        ]
-      levels.forEach(([src, mid, dst], i) => {
-        blur.uniforms.uTex.value = src.texture
-        step.set((i === 0 ? 1 : 2) / src.width, 0)
-        pass(blur, mid)
-        blur.uniforms.uTex.value = mid.texture
-        step.set(0, (i === 0 ? 1 : 2) / mid.height)
-        pass(blur, dst)
-      })
+      if (!p.transparent) {
+        ;(bright.uniforms.uTexel.value as THREE.Vector2).set(
+          1 / rtScene.width,
+          1 / rtScene.height,
+        )
+        pass(bright, rtA)
+        const step = blur.uniforms.uStep.value as THREE.Vector2
+        const levels: [THREE.WebGLRenderTarget, THREE.WebGLRenderTarget, THREE.WebGLRenderTarget][] =
+          [
+            [rtA, rtB, rtA],
+            [rtA, rtC, rtD],
+            [rtD, rtE, rtF],
+          ]
+        levels.forEach(([src, mid, dst], i) => {
+          blur.uniforms.uTex.value = src.texture
+          step.set((i === 0 ? 1 : 2) / src.width, 0)
+          pass(blur, mid)
+          blur.uniforms.uTex.value = mid.texture
+          step.set(0, (i === 0 ? 1 : 2) / mid.height)
+          pass(blur, dst)
+        })
+      }
 
       disp.copy(bg).convertLinearToSRGB()
       ;(composite.uniforms.uBg.value as THREE.Vector3).set(disp.r, disp.g, disp.b)
+      composite.uniforms.uTransparent.value = p.transparent ? 1 : 0
       composite.uniforms.uBloom.value =
         (0.55 * clamp(num(A.bloom, DEFAULT_ADVANCED.bloom), 0, 300)) / 100
       composite.uniforms.uExposure.value =
@@ -1636,6 +1662,9 @@ export function MoodSpire({
         clamp(num(A.vignette, DEFAULT_ADVANCED.vignette), 0, 100) / 100
       composite.uniforms.uGrain.value =
         clamp(num(A.grain, DEFAULT_ADVANCED.grain), 0, 30) / 100
+      renderer.setRenderTarget(null)
+      renderer.setClearColor(0x000000, 0)
+      renderer.clear()
       pass(composite, null)
 
       if (warm) {
@@ -1695,7 +1724,7 @@ export function MoodSpire({
         width: '100%',
         height: '100%',
         overflow: 'hidden',
-        background,
+        background: transparent ? 'transparent' : background,
       }}
     >
       <div

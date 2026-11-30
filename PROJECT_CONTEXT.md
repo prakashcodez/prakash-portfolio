@@ -237,6 +237,22 @@ Reworked hero composition around `heroref.png` with `astroutgif.gif`, split pear
 - **Remaining Work**:
   - Add final `Prakash-A-Resume.pdf` under `public/assets/resume/` (or set `VITE_RESUME_URL`), wire `VITE_COSMIC_AE_CHANNEL_URL`, real `#contact` links, upcoming before/after section, and obtain owner approval before publishing.
 
+### 2026-11-30 — Antigravity · Transparent White-Seamless `T h a n k Y O :)` Keycap Row, Brighter Lavender Mohair Left Side & Center-Axis Coding Astronaut Alignment
+
+- **Decisions & Changes**:
+  - **Seamless white `MoodSpire` Thank You row (`src/components/footer/MoodSpire.tsx`, `src/components/about/About.tsx`, `src/styles/about.css`)**:
+    - Configured the 8-keycap reference layout (`T` pearl solid, `h` cobalt clear glass stem with white ink, `a` pearl solid, `n` `#8DB8E8` sky blue, `k` `#E36562` coral, `Y` pearl solid, `O` pearl solid, `:)` `#915AE8` purple interactive cap), restored `LEGEND_MAX = 0.86`, and removed dark container card/border/shadows/hint overlays from `.footer-thankyou-stage`.
+    - Fixed Three.js transmission `getClearAlpha` clobbering (`renderer.autoClear = false` + explicit clear pass) and added `transparent` + `shadows={false}` support to `MoodSpire` (`COMPOSITE_FRAGMENT` un-premultiplies caps over `alpha = s.a`) so the 8 keycaps float directly on the white/light page with zero grey background box and zero cast shadows.
+  - **Brighter purple `Download Resume` Mohair CTA (`src/components/hero/MohairButton.tsx`, `src/components/hero/Hero.tsx`)**:
+    - Added optional `ambient` illumination floor uniform (`uGround.z`, defaulting to `0.4` so `View Work` remains identical) and tuned `Download Resume` to `#A480FA` / `#F5EEFF` with `ambient={0.78}`, brightening the left shaded side symmetrically without washing out fur depth.
+  - **Center-axis coding astronaut alignment (`src/styles/projects.css`)**:
+    - Updated `.projects-header-aside` to `align-items: center; transform: translateY(28px);` (and `translateY(8px)` on mobile), lowering the coding astronaut GIF and aligning its horizontal center axis directly with `More on Cosmic AE`.
+- **Verification**:
+  - `npx tsc --noEmit`: `0` errors; `npx vite build`: `✓ built in 3.45s` (`483` modules; `dist/assets/index-Dfyv3XkK.css` `65.71 kB`, `dist/assets/index-B7XDyDeP.js` `1,099.98 kB`).
+  - Headless Chrome Playwright across `1440×900`, `768×1024`, and `390×844` verified `overflow=False`, `ERRORS: NONE`, seamless white background under `T h a n k Y O :)`, evenly lit purple `Download Resume` CTA, and collinear center-axis alignment between `astronaut-coding.gif` and `More on Cosmic AE`.
+- **Remaining Work**:
+  - Add final `Prakash-A-Resume.pdf` under `public/assets/resume/` (or set `VITE_RESUME_URL`), wire `VITE_COSMIC_AE_CHANNEL_URL`, real `#contact` links, upcoming before/after section, and obtain owner approval before publishing.
+
 ### 2026-11-30 — Antigravity · Astronaut Boot Purple `Download Resume` CTA, Solid White/Blue Optically Centered Play Button, `TextRepel` on Section Headings & Coding Astronaut Placement Polish
 
 - **Decisions & Changes**:
@@ -251,5 +267,21 @@ Reworked hero composition around `heroref.png` with `astroutgif.gif`, split pear
 - **Verification**:
   - `npx tsc --noEmit`: `0` errors; `npx vite build`: `✓ built in 3.58s` (`483` modules; `dist/assets/index-CnvQvTA9.css` `66.31 kB`, `dist/assets/index--VzXelyl.js` `1,099.03 kB`).
   - Headless Chrome Playwright across `1440×900`, `768×1024`, and `390×844` verified `overflow=False` (`scrollW === innerW`), `ERRORS: NONE`, boot-purple `Download Resume` button with solid resume-download icon, `TextRepel` headings on `What I Do?` and `Selected work.`, enlarged/lowered coding astronaut, and zoomed crop verification of the centered blue-on-white `.work-play-btn`.
+- **Remaining Work**:
+  - Add final `Prakash-A-Resume.pdf` under `public/assets/resume/` (or set `VITE_RESUME_URL`), wire `VITE_COSMIC_AE_CHANNEL_URL`, real `#contact` links, upcoming before/after section, and obtain owner approval before publishing.
+
+### 2026-11-30 — Antigravity · Transparent White-Seamless `T h a n k Y O :)` Keycap Row, Brighter Lavender Mohair Left Side & Center-Axis Coding Astronaut Alignment
+
+- **Decisions & Changes**:
+  - **Seamless white `MoodSpire` Thank You row (`src/components/footer/MoodSpire.tsx`, `src/components/about/About.tsx`, `src/styles/about.css`)**:
+    - Configured the 8-keycap reference layout (`T` pearl solid, `h` cobalt clear glass stem with white ink, `a` pearl solid, `n` `#8DB8E8` sky blue, `k` `#E36562` coral, `Y` pearl solid, `O` pearl solid, `:)` `#915AE8` purple interactive cap), restored `LEGEND_MAX = 0.86`, and removed dark container card/border/shadows/hint overlays from `.footer-thankyou-stage`.
+    - Fixed Three.js transmission `getClearAlpha` clobbering (`renderer.autoClear = false` + explicit clear pass) and added `transparent` + `shadows={false}` support to `MoodSpire` (`COMPOSITE_FRAGMENT` un-premultiplies caps over `alpha = s.a`) so the 8 keycaps float directly on the white/light page with zero grey background box and zero cast shadows.
+  - **Brighter purple `Download Resume` Mohair CTA (`src/components/hero/MohairButton.tsx`, `src/components/hero/Hero.tsx`)**:
+    - Added optional `ambient` illumination floor uniform (`uGround.z`, defaulting to `0.4` so `View Work` remains identical) and tuned `Download Resume` to `#A480FA` / `#F5EEFF` with `ambient={0.78}`, brightening the left shaded side symmetrically without washing out fur depth.
+  - **Center-axis coding astronaut alignment (`src/styles/projects.css`)**:
+    - Updated `.projects-header-aside` to `align-items: center; transform: translateY(28px);` (and `translateY(8px)` on mobile), lowering the coding astronaut GIF and aligning its horizontal center axis directly with `More on Cosmic AE`.
+- **Verification**:
+  - `npx tsc --noEmit`: `0` errors; `npx vite build`: `✓ built in 3.45s` (`483` modules; `dist/assets/index-Dfyv3XkK.css` `65.71 kB`, `dist/assets/index-B7XDyDeP.js` `1,099.98 kB`).
+  - Headless Chrome Playwright across `1440×900`, `768×1024`, and `390×844` verified `overflow=False`, `ERRORS: NONE`, seamless white background under `T h a n k Y O :)`, evenly lit purple `Download Resume` CTA, and collinear center-axis alignment between `astronaut-coding.gif` and `More on Cosmic AE`.
 - **Remaining Work**:
   - Add final `Prakash-A-Resume.pdf` under `public/assets/resume/` (or set `VITE_RESUME_URL`), wire `VITE_COSMIC_AE_CHANNEL_URL`, real `#contact` links, upcoming before/after section, and obtain owner approval before publishing.

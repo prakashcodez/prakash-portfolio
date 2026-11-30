@@ -73,6 +73,7 @@ export interface MohairButtonProps {
   tipLight?: number
   shadow?: number
   glow?: number
+  ambient?: number
 }
 
 function clamp(x: number, a: number, b: number) {
@@ -180,7 +181,7 @@ uniform float uInkOn;
 uniform vec3 uLight;
 uniform vec4 uLock;
 uniform vec4 uLook;
-uniform vec2 uGround;
+uniform vec3 uGround;
 uniform sampler2D uGridTex;
 uniform sampler2D uGridGrad;
 uniform sampler2D uBrush;
@@ -393,7 +394,7 @@ void main() {
     g *= 0.45 / max(1.0, length(g) * 0.45 / 0.9);
     vec3 Nb = normalize(vec3(-g, 1.0));
     vec2 lxy = normalize(uLight.xy + 1e-5);
-    float illum = clamp(1.0 + ${LIGHT_FALLOFF.toFixed(3)} * dot(q, lxy), 0.4, 1.6);
+    float illum = clamp(1.0 + ${LIGHT_FALLOFF.toFixed(3)} * dot(q, lxy), uGround.z, 1.6);
     float bodyDiff = clamp((dot(Nb, uLight) + 0.3) / 1.3, 0.0, 1.0);
     vec2 F0 = layAt(q, 0.0);
     float ink = 0.0; float letterShade = 0.0;
@@ -740,6 +741,7 @@ export function MohairButton({
   tipLight = 100,
   shadow = 34,
   glow = 26,
+  ambient = 0.4,
 }: MohairButtonProps) {
   const buttonRef = useRef<HTMLButtonElement>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
@@ -784,6 +786,7 @@ export function MohairButton({
     tipLight,
     shadow,
     glow,
+    ambient,
     prefersReducedMotion: Boolean(prefersReducedMotion),
     isVisible,
   })
@@ -803,6 +806,7 @@ export function MohairButton({
     tipLight,
     shadow,
     glow,
+    ambient,
     prefersReducedMotion: Boolean(prefersReducedMotion),
     isVisible,
   }
@@ -1120,7 +1124,7 @@ export function MohairButton({
       gl.uniform3f(loc.uLight, lx, ly, lz)
       gl.uniform4f(loc.uLock, lockX, lockY, swirlAmp, strandContrast)
       gl.uniform4f(loc.uLook, p.sheen / 100, p.tipLight / 100, flyReach, swayAmp)
-      gl.uniform2f(loc.uGround, p.shadow / 100, p.glow / 100)
+      gl.uniform3f(loc.uGround, p.shadow / 100, p.glow / 100, p.ambient)
 
       gl.activeTexture(gl.TEXTURE0)
       gl.bindTexture(gl.TEXTURE_2D, gridTex)
