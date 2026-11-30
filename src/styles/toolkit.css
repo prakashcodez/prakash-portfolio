@@ -1,35 +1,35 @@
 /* ==========================================================
    MY CREATIVE TOOLKIT (#toolkit)
-   Left: Layered Astronaut GIF + Floating Island + Cloud Parallax + Revolving Glowing AppIconPaddleWheel
-   Right: Studio Heading + 8-Card Tool Grid matching website light porcelain & pastel tokens
+   Left: Enlarged Astronaut GIF + Multi-plane Cloud Parallax + Nano Banana Halo + Glowing Smaller Wheel
+   Right: What I Do / Cosmic Cutz Styled Single-Row Tool Cards (2x4 grid)
    ========================================================== */
 
 .toolkit-section {
   position: relative;
   z-index: 2;
-  padding: 20px 0 64px;
+  padding: 20px 0 68px;
   scroll-margin-top: 88px;
 }
 
 .toolkit-container {
-  max-width: min(1240px, 100%);
+  max-width: min(1220px, 100%);
 }
 
 .toolkit-layout {
   padding-top: 48px;
   border-top: 1px solid var(--studio-hairline);
   display: grid;
-  grid-template-columns: minmax(320px, 0.88fr) minmax(0, 1.32fr);
+  grid-template-columns: minmax(340px, 0.96fr) minmax(0, 1.12fr);
   align-items: center;
-  gap: clamp(28px, 4vw, 48px);
+  gap: clamp(32px, 4.5vw, 56px);
 }
 
 /* ==========================================================
-   LEFT DIORAMA STAGE (Orbit Wheel + Astronaut + Island + Clouds)
+   LEFT DIORAMA STAGE (Bigger Astronaut + Layered Clouds + Glowing Smaller Wheel)
    ========================================================== */
 .toolkit-diorama {
   position: relative;
-  height: clamp(390px, 42vw, 470px);
+  height: clamp(410px, 43vw, 490px);
   display: grid;
   place-items: center;
   overflow: visible;
@@ -48,41 +48,77 @@
   filter: brightness(1.06) saturate(0.9);
 }
 
-.toolkit-cloud--back {
+.toolkit-cloud--back-upper {
   top: 4%;
-  left: -14%;
+  left: -18%;
   right: -14%;
   z-index: 0;
-  opacity: 0.82;
-  -webkit-mask-image: radial-gradient(ellipse 74% 66% at 50% 52%, #000 36%, transparent 94%);
-  mask-image: radial-gradient(ellipse 74% 66% at 50% 52%, #000 36%, transparent 94%);
+  opacity: 0.86;
+  -webkit-mask-image: radial-gradient(ellipse 74% 66% at 50% 52%, #000 38%, transparent 94%);
+  mask-image: radial-gradient(ellipse 74% 66% at 50% 52%, #000 38%, transparent 94%);
+}
+
+.toolkit-cloud--back-horizon {
+  bottom: 18%;
+  left: -26%;
+  right: -24%;
+  z-index: 0;
+  opacity: 0.78;
+  -webkit-mask-image: radial-gradient(ellipse 76% 62% at 50% 52%, #000 36%, transparent 94%);
+  mask-image: radial-gradient(ellipse 76% 62% at 50% 52%, #000 36%, transparent 94%);
+}
+
+.toolkit-cloud--mid-left {
+  left: -24%;
+  top: 28%;
+  width: 56%;
+  z-index: 1;
+  opacity: 0.72;
+  -webkit-mask-image: radial-gradient(ellipse 72% 68% at 50% 54%, #000 32%, transparent 92%);
+  mask-image: radial-gradient(ellipse 72% 68% at 50% 54%, #000 32%, transparent 92%);
 }
 
 .toolkit-cloud--front-left {
-  left: -18%;
+  left: -20%;
   bottom: -2%;
   width: 58%;
   z-index: 5;
-  opacity: 0.92;
-  -webkit-mask-image: radial-gradient(ellipse 76% 70% at 48% 55%, #000 40%, transparent 95%);
-  mask-image: radial-gradient(ellipse 76% 70% at 48% 55%, #000 40%, transparent 95%);
+  opacity: 0.96;
+  -webkit-mask-image: radial-gradient(ellipse 78% 72% at 48% 55%, #000 44%, transparent 96%);
+  mask-image: radial-gradient(ellipse 78% 72% at 48% 55%, #000 44%, transparent 96%);
 }
 
 .toolkit-cloud--front-right {
-  right: -18%;
-  bottom: 0;
+  right: -20%;
+  bottom: -1%;
   width: 58%;
   z-index: 5;
-  opacity: 0.92;
-  -webkit-mask-image: radial-gradient(ellipse 76% 70% at 52% 55%, #000 40%, transparent 95%);
-  mask-image: radial-gradient(ellipse 76% 70% at 52% 55%, #000 40%, transparent 95%);
+  opacity: 0.96;
+  -webkit-mask-image: radial-gradient(ellipse 78% 72% at 52% 55%, #000 44%, transparent 96%);
+  mask-image: radial-gradient(ellipse 78% 72% at 52% 55%, #000 44%, transparent 96%);
 }
 
-/* Nano Banana celestial orbital halo behind wheel & astronaut */
+.toolkit-cloud--front-floor {
+  left: -14%;
+  right: -14%;
+  bottom: -10%;
+  z-index: 5;
+  opacity: 0.74;
+  -webkit-mask-image:
+    linear-gradient(to top, transparent 0%, #000 32%, rgba(0, 0, 0, 0.78) 70%, transparent 100%),
+    linear-gradient(to right, transparent 0%, #000 18%, #000 82%, transparent 100%);
+  mask-image:
+    linear-gradient(to top, transparent 0%, #000 32%, rgba(0, 0, 0, 0.78) 70%, transparent 100%),
+    linear-gradient(to right, transparent 0%, #000 18%, #000 82%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+
+/* Nano Banana celestial orbital halo behind astronaut */
 .toolkit-halo-wrap {
   position: absolute;
   inset: 0;
-  top: -4%;
+  top: 2%;
   z-index: 1;
   display: grid;
   place-items: center;
@@ -90,40 +126,20 @@
 }
 
 .toolkit-halo-img {
-  width: 96%;
+  width: 92%;
   height: auto;
-  opacity: 0.88;
-  filter: saturate(1.08);
+  opacity: 0.86;
+  filter: saturate(1.1);
   animation: toolkit-halo-float 8s ease-in-out infinite;
 }
 
-/* Uploaded floating mossy island framing both sides behind/below astronaut */
-.toolkit-island-wrap {
-  position: absolute;
-  bottom: 5.5%;
-  left: 3%;
-  right: 3%;
-  z-index: 2;
-  pointer-events: none;
-  display: flex;
-  justify-content: center;
-}
-
-.toolkit-island-img {
-  width: 100%;
-  max-width: 390px;
-  height: auto;
-  opacity: 0.98;
-  filter: drop-shadow(0 18px 24px rgba(30, 58, 138, 0.14));
-}
-
-/* Animated Magical Island Astronaut GIF centered inside clouds & above island */
+/* Enlarged Animated Magical Island Astronaut GIF — own island completely unobstructed */
 .toolkit-astro-wrap {
   position: relative;
   z-index: 3;
-  width: clamp(205px, 22vw, 255px);
+  width: clamp(252px, 26.5vw, 312px);
   aspect-ratio: 1;
-  margin-top: 122px;
+  margin-top: 96px;
   pointer-events: none;
   animation: toolkit-astro-hover 5.4s ease-in-out infinite;
 }
@@ -133,30 +149,31 @@
   width: 100%;
   height: 100%;
   object-fit: contain;
-  filter: drop-shadow(0 16px 24px rgba(45, 72, 158, 0.2));
+  filter: drop-shadow(0 18px 26px rgba(45, 72, 158, 0.22));
 }
 
-/* Revolving Glowing 3D AppIconPaddleWheel arching directly above the astronaut */
+/* Compact Revolving 3D AppIconPaddleWheel arching above with luminous outer aura */
 .toolkit-wheel-slot {
   position: absolute;
-  top: -8px;
+  top: -4px;
   left: -6%;
   right: -6%;
-  height: clamp(210px, 24vw, 250px);
+  height: clamp(185px, 21vw, 224px);
   z-index: 4;
 }
 
 .toolkit-wheel-aura {
   position: absolute;
-  inset: 14% 10% 10%;
+  inset: 16% 12% 14%;
   border-radius: 999px;
   background: radial-gradient(
-    ellipse 64% 58% at 50% 52%,
-    rgba(59, 130, 246, 0.24) 0%,
-    rgba(164, 128, 250, 0.2) 52%,
+    ellipse 64% 58% at 50% 50%,
+    rgba(56, 189, 248, 0.34) 0%,
+    rgba(59, 130, 246, 0.28) 38%,
+    rgba(164, 128, 250, 0.24) 68%,
     rgba(246, 248, 252, 0) 100%
   );
-  filter: blur(18px);
+  filter: blur(22px);
   pointer-events: none;
 }
 
@@ -181,7 +198,7 @@
 }
 
 /* ==========================================================
-   RIGHT COLUMN: HEADER & 8-TOOL CARD GRID
+   RIGHT COLUMN: HEADING & WHAT I DO / COSMIC CUTZ STYLED TOOL TILES
    ========================================================== */
 .toolkit-copy-col {
   min-width: 0;
@@ -214,137 +231,56 @@
 }
 
 .toolkit-subtitle {
-  margin: 0 0 22px;
-  max-width: 58ch;
+  margin: 0 0 24px;
+  max-width: 56ch;
   font-size: 0.96rem;
   line-height: 1.62;
   color: var(--ink-studio-body);
 }
 
-.toolkit-cards-grid {
+/* Exact equal-height 2-column What I Do / Cosmic Cutz tile grid */
+.toolkit-whatido-grid {
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   grid-auto-rows: 1fr;
-  gap: 12px;
+  gap: 14px;
 }
 
-.toolkit-card {
-  position: relative;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding: 13px 13px 14px;
-  border-radius: 16px;
-  border: 1px solid rgba(255, 255, 255, 0.96);
-  background: rgba(255, 255, 255, 0.88);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  box-shadow:
-    0 12px 26px rgba(20, 32, 60, 0.055),
-    inset 0 1px 0 rgba(255, 255, 255, 0.98);
-  transition:
-    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 220ms ease,
-    border-color 220ms ease;
-}
-
-.toolkit-card::after {
-  content: '';
-  position: absolute;
-  right: -12px;
-  bottom: -14px;
-  width: 68px;
-  height: 44px;
-  border-radius: 50%;
-  pointer-events: none;
-  opacity: 0.78;
-}
-
-.toolkit-card:hover {
-  transform: translateY(-3px);
-  border-color: rgba(147, 197, 253, 0.65);
-  box-shadow:
-    0 18px 34px rgba(37, 99, 235, 0.11),
-    inset 0 1px 0 #ffffff;
-}
-
-.toolkit-card-head {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  align-items: center;
-  gap: 9px;
-}
-
-.toolkit-card-icon-wrap {
-  width: 34px;
-  height: 34px;
-  border-radius: 9px;
-  overflow: hidden;
-  flex: 0 0 auto;
-  box-shadow:
-    0 4px 10px rgba(15, 23, 42, 0.12),
-    inset 0 1px 1px rgba(255, 255, 255, 0.28);
-}
-
-.toolkit-card-icon {
-  display: block;
-  width: 100%;
+.toolkit-whatido-grid .what-i-do-card {
   height: 100%;
+}
+
+.toolkit-whatido-icon {
+  display: block;
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
   object-fit: cover;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.14);
 }
 
-.toolkit-card-name {
-  font-size: clamp(0.76rem, 0.88vw, 0.84rem);
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  line-height: 1.18;
-  color: var(--ink-studio);
+/* Additional pastel badge accents matching Illustrator & Blender alongside What I Do tokens */
+.what-i-do-card--amber .what-i-do-card-badge {
+  background: linear-gradient(145deg, #fffbeb, #fde68a);
+}
+.what-i-do-card--amber::after {
+  background: linear-gradient(135deg, #fcd34d, #fdba74);
 }
 
-.toolkit-card-desc {
-  position: relative;
-  z-index: 1;
-  margin: 0;
-  font-size: 0.75rem;
-  line-height: 1.44;
-  color: var(--ink-studio-body);
+.what-i-do-card--peach .what-i-do-card-badge {
+  background: linear-gradient(145deg, #fff7ed, #fed7aa);
 }
-
-/* Pastel corner flourishes */
-.toolkit-card--ae::after {
-  background: radial-gradient(circle, rgba(165, 180, 252, 0.45), rgba(165, 180, 252, 0) 72%);
-}
-.toolkit-card--pr::after {
-  background: radial-gradient(circle, rgba(216, 180, 254, 0.45), rgba(216, 180, 254, 0) 72%);
-}
-.toolkit-card--capcut::after {
-  background: radial-gradient(circle, rgba(147, 197, 253, 0.42), rgba(147, 197, 253, 0) 72%);
-}
-.toolkit-card--ai::after {
-  background: radial-gradient(circle, rgba(253, 186, 116, 0.42), rgba(253, 186, 116, 0) 72%);
-}
-.toolkit-card--figma::after {
-  background: radial-gradient(circle, rgba(251, 146, 180, 0.4), rgba(251, 146, 180, 0) 72%);
-}
-.toolkit-card--canva::after {
-  background: radial-gradient(circle, rgba(103, 232, 249, 0.44), rgba(103, 232, 249, 0) 72%);
-}
-.toolkit-card--topaz::after {
-  background: radial-gradient(circle, rgba(167, 139, 250, 0.44), rgba(167, 139, 250, 0) 72%);
-}
-.toolkit-card--blender::after {
-  background: radial-gradient(circle, rgba(253, 186, 116, 0.44), rgba(253, 186, 116, 0) 72%);
+.what-i-do-card--peach::after {
+  background: linear-gradient(135deg, #fdba74, #fecdd3);
 }
 
 /* ==========================================================
    RESPONSIVE BREAKPOINTS
    ========================================================== */
-@media (max-width: 1120px) {
+@media (max-width: 1060px) {
   .toolkit-layout {
     grid-template-columns: 1fr;
     gap: 32px;
@@ -354,22 +290,7 @@
     max-width: 520px;
     width: 100%;
     margin-inline: auto;
-    height: clamp(360px, 56vw, 430px);
-  }
-
-  .toolkit-wheel-slot {
-    height: 210px;
-  }
-
-  .toolkit-cards-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 820px) {
-  .toolkit-cards-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 11px;
+    height: clamp(390px, 58vw, 460px);
   }
 }
 
@@ -384,19 +305,19 @@
   }
 
   .toolkit-diorama {
-    height: clamp(350px, 90vw, 410px);
+    height: clamp(355px, 90vw, 415px);
   }
 
   .toolkit-wheel-slot {
     top: -4px;
     left: -2%;
     right: -2%;
-    height: clamp(190px, 48vw, 220px);
+    height: clamp(168px, 44vw, 198px);
   }
 
   .toolkit-astro-wrap {
-    width: clamp(168px, 46vw, 205px);
-    margin-top: 128px;
+    width: clamp(210px, 54vw, 255px);
+    margin-top: 94px;
   }
 
   .toolkit-header-row {
@@ -405,28 +326,9 @@
     gap: 4px;
   }
 
-  .toolkit-cards-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
-  }
-
-  .toolkit-card {
-    padding: 11px 11px 12px;
-    border-radius: 14px;
-  }
-
-  .toolkit-card-icon-wrap {
-    width: 30px;
-    height: 30px;
-    border-radius: 8px;
-  }
-
-  .toolkit-card-name {
-    font-size: 0.79rem;
-  }
-
-  .toolkit-card-desc {
-    font-size: 0.71rem;
+  .toolkit-whatido-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
   }
 }
 
@@ -434,9 +336,5 @@
   .toolkit-halo-img,
   .toolkit-astro-wrap {
     animation: none;
-  }
-
-  .toolkit-card {
-    transition: none;
   }
 }

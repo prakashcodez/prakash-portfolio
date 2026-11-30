@@ -114,65 +114,61 @@
 
 /* Backmost plush cloud cushion behind coding astronaut */
 .projects-cloud-layer--back-main {
-  left: -24%;
-  right: -24%;
-  top: -10%;
+  left: -26%;
+  right: -26%;
+  top: -8%;
   z-index: 1;
-  opacity: 0.88;
-  animation: projects-cloud-drift-back 11s ease-in-out infinite;
-  -webkit-mask-image: radial-gradient(ellipse 72% 66% at 50% 52%, #000 38%, transparent 92%);
-  mask-image: radial-gradient(ellipse 72% 66% at 50% 52%, #000 38%, transparent 92%);
-}
-
-.projects-cloud-layer--back-mist {
-  left: -34%;
-  right: -34%;
-  bottom: 2%;
-  z-index: 1;
-  opacity: 0.72;
-  animation: projects-cloud-drift-back 13s ease-in-out infinite reverse;
-  -webkit-mask-image: radial-gradient(ellipse 74% 60% at 50% 52%, #000 34%, transparent 92%);
-  mask-image: radial-gradient(ellipse 74% 60% at 50% 52%, #000 34%, transparent 92%);
-}
-
-/* Three foreground parallax clouds framing lower left, lower right, and bottom rock skirt */
-.projects-cloud-layer--front-left {
-  left: -22%;
-  bottom: -4%;
-  width: 56%;
-  z-index: 3;
   opacity: 0.94;
+  animation: projects-cloud-drift-back 11s ease-in-out infinite;
+  -webkit-mask-image: radial-gradient(ellipse 76% 68% at 50% 52%, #000 44%, transparent 94%);
+  mask-image: radial-gradient(ellipse 76% 68% at 50% 52%, #000 44%, transparent 94%);
+}
+
+/* Exactly two solid foreground clouds kissing inward to tuck the lower rock/waterfall tip cleanly */
+.projects-cloud-layer--front-left {
+  left: -8%;
+  bottom: -4%;
+  width: 68%;
+  z-index: 3;
+  opacity: 1;
   animation: projects-cloud-drift-front 9s ease-in-out infinite;
-  -webkit-mask-image: radial-gradient(ellipse 78% 72% at 48% 54%, #000 42%, transparent 96%);
-  mask-image: radial-gradient(ellipse 78% 72% at 48% 54%, #000 42%, transparent 96%);
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 72%,
+    rgba(0, 0, 0, 0.78) 86%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 72%,
+    rgba(0, 0, 0, 0.78) 86%,
+    transparent 100%
+  );
 }
 
 .projects-cloud-layer--front-right {
-  right: -22%;
+  right: -8%;
   bottom: -2%;
-  width: 56%;
+  width: 68%;
   z-index: 3;
-  opacity: 0.94;
+  opacity: 1;
   animation: projects-cloud-drift-front 9.8s ease-in-out infinite reverse;
-  -webkit-mask-image: radial-gradient(ellipse 78% 72% at 52% 54%, #000 42%, transparent 96%);
-  mask-image: radial-gradient(ellipse 78% 72% at 52% 54%, #000 42%, transparent 96%);
-}
-
-.projects-cloud-layer--front-floor {
-  left: -14%;
-  right: -14%;
-  bottom: -15%;
-  z-index: 3;
-  opacity: 0.84;
-  animation: projects-cloud-drift-front 10.6s ease-in-out infinite;
-  -webkit-mask-image:
-    linear-gradient(to top, transparent 0%, #000 30%, rgba(0, 0, 0, 0.92) 72%, transparent 100%),
-    linear-gradient(to right, transparent 0%, #000 18%, #000 82%, transparent 100%);
-  mask-image:
-    linear-gradient(to top, transparent 0%, #000 30%, rgba(0, 0, 0, 0.92) 72%, transparent 100%),
-    linear-gradient(to right, transparent 0%, #000 18%, #000 82%, transparent 100%);
-  -webkit-mask-composite: source-in;
-  mask-composite: intersect;
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 72%,
+    rgba(0, 0, 0, 0.78) 86%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 72%,
+    rgba(0, 0, 0, 0.78) 86%,
+    transparent 100%
+  );
 }
 
 .projects-cloud-img {

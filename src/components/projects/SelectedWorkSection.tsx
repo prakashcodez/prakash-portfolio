@@ -42,41 +42,33 @@ export function SelectedWorkSection({ onNavigateContact }: SelectedWorkSectionPr
     offset: ['start end', 'end start'],
   })
 
-  const cloudBackX = useTransform(springX, [-1, 1], [-8, 8])
+  const cloudBackX = useTransform(springX, [-1, 1], [-9, 9])
   const cloudBackPtrY = useTransform(springY, [-1, 1], [-5, 5])
   const cloudBackScrollY = useTransform(scrollYProgress, [0, 1], [8, -8])
   const cloudBackY = useTransform([cloudBackPtrY, cloudBackScrollY], ([p, s]: number[]) =>
     prefersReducedMotion ? 0 : p + s,
   )
 
-  const astroX = useTransform(springX, [-1, 1], [-16, 16])
+  const astroX = useTransform(springX, [-1, 1], [-17, 17])
   const astroPtrY = useTransform(springY, [-1, 1], [-9, 9])
   const astroScrollY = useTransform(scrollYProgress, [0, 1], [15, -15])
   const astroY = useTransform([astroPtrY, astroScrollY], ([p, s]: number[]) =>
     prefersReducedMotion ? 0 : p + s,
   )
 
-  const cloudFrontLeftX = useTransform(springX, [-1, 1], [-26, 26])
-  const cloudFrontLeftPtrY = useTransform(springY, [-1, 1], [-13, 13])
-  const cloudFrontLeftScrollY = useTransform(scrollYProgress, [0, 1], [22, -22])
+  const cloudFrontLeftX = useTransform(springX, [-1, 1], [-27, 27])
+  const cloudFrontLeftPtrY = useTransform(springY, [-1, 1], [-14, 14])
+  const cloudFrontLeftScrollY = useTransform(scrollYProgress, [0, 1], [23, -23])
   const cloudFrontLeftY = useTransform(
     [cloudFrontLeftPtrY, cloudFrontLeftScrollY],
     ([p, s]: number[]) => (prefersReducedMotion ? 0 : p + s),
   )
 
-  const cloudFrontRightX = useTransform(springX, [-1, 1], [-32, 32])
+  const cloudFrontRightX = useTransform(springX, [-1, 1], [-33, 33])
   const cloudFrontRightPtrY = useTransform(springY, [-1, 1], [-16, 16])
   const cloudFrontRightScrollY = useTransform(scrollYProgress, [0, 1], [27, -27])
   const cloudFrontRightY = useTransform(
     [cloudFrontRightPtrY, cloudFrontRightScrollY],
-    ([p, s]: number[]) => (prefersReducedMotion ? 0 : p + s),
-  )
-
-  const cloudFrontFloorX = useTransform(springX, [-1, 1], [-38, 38])
-  const cloudFrontFloorPtrY = useTransform(springY, [-1, 1], [-18, 18])
-  const cloudFrontFloorScrollY = useTransform(scrollYProgress, [0, 1], [32, -32])
-  const cloudFrontFloorY = useTransform(
-    [cloudFrontFloorPtrY, cloudFrontFloorScrollY],
     ([p, s]: number[]) => (prefersReducedMotion ? 0 : p + s),
   )
 
@@ -157,7 +149,7 @@ export function SelectedWorkSection({ onNavigateContact }: SelectedWorkSectionPr
 
           <div className="projects-header-aside">
             <div ref={astroRef} className="projects-astronaut-stage" aria-hidden="true">
-              {/* Layer 1 (Backmost): Plush sunlit sky cloud bank behind the coding astronaut */}
+              {/* Layer 1 (Back): Single crisp sky cloud bank behind the coding astronaut */}
               <motion.div
                 className="projects-cloud-layer projects-cloud-layer--back-main"
                 style={prefersReducedMotion ? undefined : { x: cloudBackX, y: cloudBackY }}
@@ -171,20 +163,7 @@ export function SelectedWorkSection({ onNavigateContact }: SelectedWorkSectionPr
                 />
               </motion.div>
 
-              <motion.div
-                className="projects-cloud-layer projects-cloud-layer--back-mist"
-                style={prefersReducedMotion ? undefined : { x: cloudBackX, y: cloudBackY }}
-              >
-                <img
-                  src={`${BASE_ASSETS}clouds/cloud-06.webp`}
-                  alt=""
-                  className="projects-cloud-img projects-cloud-img--back"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </motion.div>
-
-              {/* Layer 2 (Middle): Sharp, centered, unfaded coding astronaut island */}
+              {/* Layer 2 (Middle): Sharp, crisp coding astronaut island */}
               <motion.div
                 className="projects-astronaut-float-wrap"
                 style={prefersReducedMotion ? undefined : { x: astroX, y: astroY }}
@@ -204,7 +183,7 @@ export function SelectedWorkSection({ onNavigateContact }: SelectedWorkSectionPr
                 />
               </motion.div>
 
-              {/* Layer 3 (Foreground): Three independent parallax clouds framing lower edges */}
+              {/* Layer 3 (Front): Two opaque foreground parallax clouds tucking rock base cleanly */}
               <motion.div
                 className="projects-cloud-layer projects-cloud-layer--front-left"
                 style={
@@ -228,21 +207,6 @@ export function SelectedWorkSection({ onNavigateContact }: SelectedWorkSectionPr
               >
                 <img
                   src={`${BASE_ASSETS}clouds/cloud-01.webp`}
-                  alt=""
-                  className="projects-cloud-img projects-cloud-img--front"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </motion.div>
-
-              <motion.div
-                className="projects-cloud-layer projects-cloud-layer--front-floor"
-                style={
-                  prefersReducedMotion ? undefined : { x: cloudFrontFloorX, y: cloudFrontFloorY }
-                }
-              >
-                <img
-                  src={`${BASE_ASSETS}clouds/bank-b.webp`}
                   alt=""
                   className="projects-cloud-img projects-cloud-img--front"
                   loading="lazy"

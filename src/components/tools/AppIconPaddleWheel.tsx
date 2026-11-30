@@ -475,9 +475,9 @@ void main() {
     vec2 tc = vec2(back ? 0.5 - vUV.x : 0.5 + vUV.x, 0.5 + vUV.y) * uFit.xy + uFit.zw;
     vec2 e = min(tc, 1.0 - tc) / max(fwidth(tc), 1e-5);
     vec4 t = texture2D(uTex, tc, -0.5) * clamp(min(e.x, e.y) + 1.0, 0.0, 1.0);
-    vec3 glowTint = vec3(0.45, 0.72, 1.0);
+    vec3 glowTint = vec3(0.42, 0.72, 1.0);
     if (vPart > 1.5) {
-        vec3 wallCol = uRim * (1.0 - uShade) + glowTint * (uGlow * 0.14 * (1.0 - uShade));
+        vec3 wallCol = uRim * (1.0 - uShade) + glowTint * (uGlow * 0.28 * (1.0 - uShade));
         gl_FragColor = vec4(wallCol, 1.0);
         return;
     }
@@ -489,7 +489,8 @@ void main() {
     col *= 1.0 - uGloss.x * clamp(1.0 - s / 0.45, 0.0, 1.0);
     float hi = s < 0.9 ? uGloss.y * clamp((s - 0.7) / 0.2, 0.0, 1.0) : mix(uGloss.y, uGloss.y / 2.5, (s - 0.9) / 0.1);
     col = mix(col, vec3(1.0), hi);
-    float rimGlow = uGlow * (0.28 * top + 0.14 * bot) * (1.0 - uShade * 0.75);
+    float edgeDist = smoothstep(0.32, 0.5, max(abs(vUV.x), abs(vUV.y)));
+    float rimGlow = uGlow * (0.48 * top + 0.24 * bot + 0.26 * edgeDist) * (1.0 - uShade * 0.7);
     col += glowTint * rimGlow;
     gl_FragColor = vec4(col * (1.0 - uShade), 1.0);
 }`
@@ -1076,7 +1077,7 @@ export function AppIconPaddleWheel(rawProps: AppIconPaddleWheelProps) {
           display: 'block',
           filter:
             (props.glow ?? 38) > 0
-              ? 'drop-shadow(0 0 18px rgba(59, 120, 242, 0.34)) drop-shadow(0 6px 26px rgba(164, 128, 250, 0.26))'
+              ? 'drop-shadow(0 0 12px rgba(59, 130, 246, 0.62)) drop-shadow(0 0 28px rgba(139, 92, 246, 0.5)) drop-shadow(0 8px 20px rgba(37, 99, 235, 0.34))'
               : undefined,
         }}
       />

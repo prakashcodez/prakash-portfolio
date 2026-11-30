@@ -17,67 +17,26 @@ interface ToolItem {
   id: string
   name: string
   icon: string
-  description: string
-  accent: 'ae' | 'pr' | 'capcut' | 'ai' | 'figma' | 'canva' | 'topaz' | 'blender'
+  accent:
+    | 'indigo'
+    | 'violet'
+    | 'blue'
+    | 'amber'
+    | 'rose'
+    | 'cyan'
+    | 'periwinkle'
+    | 'peach'
 }
 
 const TOOLKIT_ITEMS: ToolItem[] = [
-  {
-    id: 'ae',
-    name: 'After Effects',
-    icon: `${TOOLS_ASSETS}ae.webp`,
-    description: 'Motion graphics, VFX & compositing.',
-    accent: 'ae',
-  },
-  {
-    id: 'pr',
-    name: 'Premiere Pro',
-    icon: `${TOOLS_ASSETS}pr.webp`,
-    description: 'Editorial cutting, pacing & finishing.',
-    accent: 'pr',
-  },
-  {
-    id: 'capcut',
-    name: 'CapCut',
-    icon: `${TOOLS_ASSETS}capcut.webp`,
-    description: 'Fast short-form reels & social cuts.',
-    accent: 'capcut',
-  },
-  {
-    id: 'ai',
-    name: 'Illustrator',
-    icon: `${TOOLS_ASSETS}ai.webp`,
-    description: 'Vector marks & scalable graphics.',
-    accent: 'ai',
-  },
-  {
-    id: 'figma',
-    name: 'Figma',
-    icon: `${TOOLS_ASSETS}figma.webp`,
-    description: 'Interface systems & motion boards.',
-    accent: 'figma',
-  },
-  {
-    id: 'canva',
-    name: 'Canva',
-    icon: `${TOOLS_ASSETS}canva.webp`,
-    description: 'Polished decks, thumbs & social art.',
-    accent: 'canva',
-  },
-  {
-    id: 'topaz',
-    name: 'Topaz Video AI',
-    icon: `${TOOLS_ASSETS}topaz.webp`,
-    description: 'AI upscaling & clean restoration.',
-    accent: 'topaz',
-  },
-  {
-    id: 'blender',
-    name: 'Blender',
-    icon: `${TOOLS_ASSETS}blender.webp`,
-    description: '3D worlds, lighting & camera moves.',
-    accent: 'blender',
-  },
+  { id: 'ae', name: 'After Effects', icon: `${TOOLS_ASSETS}ae.webp`, accent: 'indigo' },
+  { id: 'pr', name: 'Premiere Pro', icon: `${TOOLS_ASSETS}pr.webp`, accent: 'violet' },
+  { id: 'capcut', name: 'CapCut', icon: `${TOOLS_ASSETS}capcut.webp`, accent: 'blue' },
+  { id: 'ai', name: 'Illustrator', icon: `${TOOLS_ASSETS}ai.webp`, accent: 'amber' },
+  { id: 'figma', name: 'Figma', icon: `${TOOLS_ASSETS}figma.webp`, accent: 'rose' },
+  { id: 'canva', name: 'Canva', icon: `${TOOLS_ASSETS}canva.webp`, accent: 'cyan' },
+  { id: 'topaz', name: 'Topaz Video AI', icon: `${TOOLS_ASSETS}topaz.webp`, accent: 'periwinkle' },
+  { id: 'blender', name: 'Blender', icon: `${TOOLS_ASSETS}blender.webp`, accent: 'peach' },
 ]
 
 const WHEEL_ICONS: PaddleWheelImageInput[] = TOOLKIT_ITEMS.map((t) => ({
@@ -100,7 +59,7 @@ export function CreativeToolkitSection() {
     offset: ['start end', 'end start'],
   })
 
-  // Depth Layer 0: Back cumulus clouds
+  // Parallax Plane 0: Distant cumulus clouds behind everything
   const cloudBackX = useTransform(springX, [-1, 1], [-8, 8])
   const cloudBackPtrY = useTransform(springY, [-1, 1], [-5, 5])
   const cloudBackScrollY = useTransform(scrollYProgress, [0, 1], [10, -10])
@@ -108,23 +67,15 @@ export function CreativeToolkitSection() {
     prefersReducedMotion ? 0 : p + s,
   )
 
-  // Depth Layer 1: Nano Banana orbital energy halo
-  const haloX = useTransform(springX, [-1, 1], [-12, 12])
-  const haloPtrY = useTransform(springY, [-1, 1], [-8, 8])
-  const haloScrollY = useTransform(scrollYProgress, [0, 1], [14, -14])
-  const haloY = useTransform([haloPtrY, haloScrollY], ([p, s]: number[]) =>
+  // Parallax Plane 1: Mid-depth drifting clouds & orbital halo ring
+  const cloudMidX = useTransform(springX, [-1, 1], [-15, 15])
+  const cloudMidPtrY = useTransform(springY, [-1, 1], [-9, 9])
+  const cloudMidScrollY = useTransform(scrollYProgress, [0, 1], [16, -16])
+  const cloudMidY = useTransform([cloudMidPtrY, cloudMidScrollY], ([p, s]: number[]) =>
     prefersReducedMotion ? 0 : p + s,
   )
 
-  // Depth Layer 2: Floating grassy island platform behind/under astronaut
-  const islandX = useTransform(springX, [-1, 1], [-18, 18])
-  const islandPtrY = useTransform(springY, [-1, 1], [-10, 10])
-  const islandScrollY = useTransform(scrollYProgress, [0, 1], [18, -18])
-  const islandY = useTransform([islandPtrY, islandScrollY], ([p, s]: number[]) =>
-    prefersReducedMotion ? 0 : p + s,
-  )
-
-  // Depth Layer 3: Animated Toolkit Astronaut GIF inside orbit
+  // Parallax Plane 2: Enlarged animated Astronaut GIF inside the clouds & vortex
   const astroX = useTransform(springX, [-1, 1], [-22, 22])
   const astroPtrY = useTransform(springY, [-1, 1], [-12, 12])
   const astroScrollY = useTransform(scrollYProgress, [0, 1], [22, -22])
@@ -132,9 +83,10 @@ export function CreativeToolkitSection() {
     prefersReducedMotion ? 0 : p + s,
   )
 
-  // Depth Layer 4: Foreground framing parallax cloud puffs
+  // Parallax Plane 3: Plush multi-speed foreground clouds bracketing the scene
   const cloudFrontLeftX = useTransform(springX, [-1, 1], [-30, 30])
   const cloudFrontRightX = useTransform(springX, [-1, 1], [-36, 36])
+  const cloudFrontFloorX = useTransform(springX, [-1, 1], [-42, 42])
   const cloudFrontPtrY = useTransform(springY, [-1, 1], [-16, 16])
   const cloudFrontScrollY = useTransform(scrollYProgress, [0, 1], [28, -28])
   const cloudFrontY = useTransform([cloudFrontPtrY, cloudFrontScrollY], ([p, s]: number[]) =>
@@ -176,11 +128,11 @@ export function CreativeToolkitSection() {
     >
       <div className="section-container toolkit-container">
         <div className="toolkit-layout">
-          {/* Left Column: Revolving Glowing Software Wheel + Astronaut GIF + Island + Cloud Parallax */}
+          {/* Left Column: Larger Astronaut GIF + Layered Parallax Clouds + Halo + Glowing Smaller Wheel */}
           <motion.div ref={stageRef} className="toolkit-diorama" {...revealProps}>
-            {/* Layer 0: Soft back cloud bank */}
+            {/* Plane 0: Distant cumulus clouds behind left & upper-right */}
             <motion.div
-              className="toolkit-cloud toolkit-cloud--back"
+              className="toolkit-cloud toolkit-cloud--back-upper"
               aria-hidden="true"
               style={prefersReducedMotion ? undefined : { x: cloudBackX, y: cloudBackY }}
             >
@@ -193,11 +145,39 @@ export function CreativeToolkitSection() {
               />
             </motion.div>
 
-            {/* Layer 1: Nano Banana luminescent orbital ring mist */}
+            <motion.div
+              className="toolkit-cloud toolkit-cloud--back-horizon"
+              aria-hidden="true"
+              style={prefersReducedMotion ? undefined : { x: cloudBackX, y: cloudBackY }}
+            >
+              <img
+                src={`${BASE_ASSETS}clouds/cloud-06.webp`}
+                alt=""
+                className="toolkit-cloud-img"
+                loading="lazy"
+                decoding="async"
+              />
+            </motion.div>
+
+            {/* Plane 1: Mid-depth drifting cloud & Nano Banana glowing orbital vortex */}
+            <motion.div
+              className="toolkit-cloud toolkit-cloud--mid-left"
+              aria-hidden="true"
+              style={prefersReducedMotion ? undefined : { x: cloudMidX, y: cloudMidY }}
+            >
+              <img
+                src={`${BASE_ASSETS}clouds/bank-a.webp`}
+                alt=""
+                className="toolkit-cloud-img"
+                loading="lazy"
+                decoding="async"
+              />
+            </motion.div>
+
             <motion.div
               className="toolkit-halo-wrap"
               aria-hidden="true"
-              style={prefersReducedMotion ? undefined : { x: haloX, y: haloY }}
+              style={prefersReducedMotion ? undefined : { x: cloudMidX, y: cloudMidY }}
             >
               <img
                 src={`${TOOLS_ASSETS}toolkit-halo.webp`}
@@ -208,24 +188,7 @@ export function CreativeToolkitSection() {
               />
             </motion.div>
 
-            {/* Layer 2: Floating grassy parallax island */}
-            <motion.div
-              className="toolkit-island-wrap"
-              aria-hidden="true"
-              style={prefersReducedMotion ? undefined : { x: islandX, y: islandY }}
-            >
-              <img
-                src={`${TOOLS_ASSETS}toolkit-island.webp`}
-                alt=""
-                className="toolkit-island-img"
-                width={1024}
-                height={524}
-                loading="lazy"
-                decoding="async"
-              />
-            </motion.div>
-
-            {/* Layer 3: Animated Toolkit Astronaut GIF */}
+            {/* Plane 2: Enlarged animated Magical Island Astronaut GIF (own island unobstructed) */}
             <motion.div
               className="toolkit-astro-wrap"
               aria-hidden="true"
@@ -246,7 +209,7 @@ export function CreativeToolkitSection() {
               />
             </motion.div>
 
-            {/* Layer 4: Interactive 3D Revolving AppIconPaddleWheel arching above with ambient glow */}
+            {/* Plane 3: Smaller, Glowing Revolving 3D AppIconPaddleWheel arching above */}
             <div className="toolkit-wheel-slot">
               <div className="toolkit-wheel-aura" aria-hidden="true" />
               <AppIconPaddleWheel
@@ -254,26 +217,26 @@ export function CreativeToolkitSection() {
                 imageFit="cover"
                 background="transparent"
                 speed={95}
-                size={108}
-                ringRadius={84}
+                size={76}
+                ringRadius={82}
                 count={8}
-                cornerRadius={21}
+                cornerRadius={19}
                 hover={100}
                 dragSensitivity={50}
-                glow={56}
+                glow={85}
                 advanced={{
                   tilt: 14,
-                  eyeLevel: 2,
-                  rimColor: '#C4D4F0',
-                  highlight: 22,
-                  depthShade: 6,
+                  eyeLevel: 4,
+                  rimColor: '#C4D8F8',
+                  highlight: 24,
+                  depthShade: 5,
                   fadeSpan: 18,
                   plateColor: '#1E2538',
                 }}
               />
             </div>
 
-            {/* Layer 5: Foreground flanking parallax clouds (pointer-events: none) */}
+            {/* Plane 4: Rich foreground flanking & bottom parallax clouds (pointer-events: none) */}
             <motion.div
               className="toolkit-cloud toolkit-cloud--front-left"
               aria-hidden="true"
@@ -282,7 +245,7 @@ export function CreativeToolkitSection() {
               <img
                 src={`${BASE_ASSETS}clouds/cloud-02.webp`}
                 alt=""
-                className="toolkit-cloud-img toolkit-cloud-img--front"
+                className="toolkit-cloud-img"
                 loading="lazy"
                 decoding="async"
               />
@@ -296,14 +259,28 @@ export function CreativeToolkitSection() {
               <img
                 src={`${BASE_ASSETS}clouds/cloud-01.webp`}
                 alt=""
-                className="toolkit-cloud-img toolkit-cloud-img--front"
+                className="toolkit-cloud-img"
+                loading="lazy"
+                decoding="async"
+              />
+            </motion.div>
+
+            <motion.div
+              className="toolkit-cloud toolkit-cloud--front-floor"
+              aria-hidden="true"
+              style={prefersReducedMotion ? undefined : { x: cloudFrontFloorX, y: cloudFrontY }}
+            >
+              <img
+                src={`${BASE_ASSETS}clouds/bank-b.webp`}
+                alt=""
+                className="toolkit-cloud-img"
                 loading="lazy"
                 decoding="async"
               />
             </motion.div>
           </motion.div>
 
-          {/* Right Column: Editorial Heading + 8-Tool Inspiration Card Grid */}
+          {/* Right Column: Editorial Heading + What I Do / Cosmic Cutz Styled Software Tiles */}
           <motion.div className="toolkit-copy-col" {...revealProps}>
             <div className="toolkit-header-row">
               <div>
@@ -328,27 +305,25 @@ export function CreativeToolkitSection() {
               creation — from idea to polished final output.
             </p>
 
-            <ul className="toolkit-cards-grid" aria-label="Creative software stack">
+            <ul className="toolkit-whatido-grid" aria-label="Creative software stack">
               {TOOLKIT_ITEMS.map((tool) => (
                 <li
                   key={tool.id}
-                  className={`toolkit-card toolkit-card--${tool.accent}`}
+                  className={`what-i-do-card what-i-do-card--${tool.accent}`}
                 >
-                  <div className="toolkit-card-head">
-                    <span className="toolkit-card-icon-wrap" aria-hidden="true">
-                      <img
-                        src={tool.icon}
-                        alt=""
-                        className="toolkit-card-icon"
-                        width={64}
-                        height={64}
-                        loading="lazy"
-                        decoding="async"
-                      />
-                    </span>
-                    <span className="toolkit-card-name">{tool.name}</span>
-                  </div>
-                  <p className="toolkit-card-desc">{tool.description}</p>
+                  <span className="what-i-do-card-badge" aria-hidden="true">
+                    <img
+                      src={tool.icon}
+                      alt=""
+                      className="toolkit-whatido-icon"
+                      width={48}
+                      height={48}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </span>
+                  <span className="what-i-do-card-divider" aria-hidden="true" />
+                  <span className="what-i-do-card-title">{tool.name}</span>
                 </li>
               ))}
             </ul>

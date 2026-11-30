@@ -325,3 +325,19 @@ Reworked hero composition around `heroref.png` with `astroutgif.gif`, split pear
   - Headless Chrome Playwright (`1440×900`, `768×1024`, `390×844` with WebGL SwiftShader): verified `overflow_desktop: False`, `overflow_tablet: False`, `overflow_mobile: False`, `explore_href: https://github.com/prakashcodez/COSMIC-CUTZ`, `film_count: 0`, `more_click_scroll_delta: 0`, zero console/page/request errors, and visually inspected `selected_work_top.png`, `cosmic_cutz_desktop.png`, `toolkit_desktop.png`, `toolkit_tablet.png`, and `toolkit_mobile.png`.
 - **Remaining Work**:
   - Add final `Prakash-A-Resume.pdf` under `public/assets/resume/` (or set `VITE_RESUME_URL`), wire `VITE_COSMIC_AE_CHANNEL_URL`, real `#contact` links, and deploy/enable GitHub Pages or Vercel when ready.
+
+### 2026-11-30 — Antigravity · Toolkit What-I-Do Card Match, Enlarged Astronaut + Multi-Cloud Diorama, Compact Glowing App Wheel, Two-Cloud Selected Work Fix & GitHub Push
+
+- **Decisions & Changes**:
+  - **My Creative Toolkit refinements (`src/components/tools/CreativeToolkitSection.tsx`, `src/components/tools/AppIconPaddleWheel.tsx`, `src/styles/toolkit.css`)**:
+    - Removed the conflicting background `toolkit-island.webp` overlay so `astronaut-toolkit.gif` (`clamp(252px, 26.5vw, 312px)`) stands cleanly on its own island without secondary rock bleed-through.
+    - Enlarged the astronaut GIF and added six multi-depth parallax clouds (`cloud-03.webp`, `cloud-06.webp`, `bank-a.webp` behind/mid; `cloud-02.webp`, `cloud-01.webp`, `bank-b.webp` front/floor) around him and the `toolkit-halo.webp` vortex.
+    - Scaled down the orbiting `AppIconPaddleWheel` icons (`size={76}`, `ringRadius={82}`, `cornerRadius={19}`) and boosted `uGlow` (`glow={85}`) + sapphire/lavender canvas glow aura so the floating app badges radiate clearly around the top arc.
+    - Converted the 8 right-column software tiles to match the exact single-row `.what-i-do-card` pattern (`what-i-do-card-badge` icon + `what-i-do-card-divider` + `what-i-do-card-title` + curved pastel corner splash) in a `2×4` desktop (`1fr` mobile) grid, adding `--amber` and `--peach` badge modifiers.
+  - **Selected Work two-front-cloud fix (`src/components/projects/SelectedWorkSection.tsx`, `src/styles/projects.css`)**:
+    - Removed the translucent middle floor cloud (`.projects-cloud-layer--front-floor`) and secondary back mist (`.projects-cloud-layer--back-mist`) so only 1 crisp back cloud (`cloud-03.webp`) and 2 opaque front clouds (`cloud-02.webp`, `cloud-01.webp`) frame and tuck the lower rock/waterfall tip cleanly without translucent GIF bleed-through.
+- **Verification**:
+  - `npx tsc --noEmit`: `0` errors; `npx vite build`: `✓ built in 3.67s` (`488` modules; `dist/assets/index-B9lRjrwZ.css` `75.48 kB`, `dist/assets/index-BVgDesmk.js` `1,132.74 kB`).
+  - Headless Chrome Playwright (`1440×900`, `768×1024`, `390×844`): verified `overflow_desktop: False`, `overflow_tablet: False`, `overflow_mobile: False`, `explore_href: https://github.com/prakashcodez/COSMIC-CUTZ`, zero console/page/request errors, and visually inspected zoomed `selected_work_astro_zoom.png`, `selected_work_top.png`, `toolkit_desktop.png`, `toolkit_tablet.png`, and `toolkit_mobile.png`.
+- **Remaining Work**:
+  - Add final `Prakash-A-Resume.pdf` under `public/assets/resume/` (or set `VITE_RESUME_URL`), wire `VITE_COSMIC_AE_CHANNEL_URL`, real `#contact` links, and deploy to GitHub Pages / Vercel when ready.
