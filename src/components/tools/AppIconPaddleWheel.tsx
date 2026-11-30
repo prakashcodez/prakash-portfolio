@@ -52,6 +52,7 @@ export interface AppIconPaddleWheelProps {
   hover?: number
   direction?: 'left' | 'right'
   imageFit?: 'contain' | 'cover'
+  glow?: number
   className?: string
   style?: React.CSSProperties
   advanced?: AppIconPaddleWheelAdvanced
@@ -456,6 +457,7 @@ uniform float uAsp;
 uniform float uRad;
 uniform vec2 uGloss;
 uniform vec4 uFit;
+uniform float uGlow;
 varying vec2 vUV;
 varying float vPart;
 float sdr(vec2 p) {
@@ -473,8 +475,10 @@ void main() {
     vec2 tc = vec2(back ? 0.5 - vUV.x : 0.5 + vUV.x, 0.5 + vUV.y) * uFit.xy + uFit.zw;
     vec2 e = min(tc, 1.0 - tc) / max(fwidth(tc), 1e-5);
     vec4 t = texture2D(uTex, tc, -0.5) * clamp(min(e.x, e.y) + 1.0, 0.0, 1.0);
+    vec3 glowTint = vec3(0.45, 0.72, 1.0);
     if (vPart > 1.5) {
-        gl_FragColor = vec4(uRim * (1.0 - uShade), 1.0);
+        vec3 wallCol = uRim * (1.0 - uShade) + glowTint * (uGlow * 0.14 * (1.0 - uShade));
+        gl_FragColor = vec4(wallCol, 1.0);
         return;
     }
     if (gl_FrontFacing != back) discard;
@@ -485,6 +489,8 @@ void main() {
     col *= 1.0 - uGloss.x * clamp(1.0 - s / 0.45, 0.0, 1.0);
     float hi = s < 0.9 ? uGloss.y * clamp((s - 0.7) / 0.2, 0.0, 1.0) : mix(uGloss.y, uGloss.y / 2.5, (s - 0.9) / 0.1);
     col = mix(col, vec3(1.0), hi);
+    float rimGlow = uGlow * (0.28 * top + 0.14 * bot) * (1.0 - uShade * 0.75);
+    col += glowTint * rimGlow;
     gl_FragColor = vec4(col * (1.0 - uShade), 1.0);
 }`
 
@@ -600,6 +606,7 @@ function initGL(canvas: HTMLCanvasElement): GLState | null {
     'uShade',
     'uRad',
     'uGloss',
+    'uGlow',
     'uTex',
   ]) {
     u[name] = gl.getUniformLocation(prog, name)
@@ -695,9 +702,10 @@ export function AppIconPaddleWheel(rawProps: AppIconPaddleWheelProps) {
     cornerRadius: 19,
     hover: 100,
     direction: 'left',
-    imageFit: 'contain',
+    imageFit: 'cover',
     thickness: 7,
     gap: 0,
+    glow: 38,
     ...rawProps,
   }
 
@@ -833,8 +841,8 @@ export function AppIconPaddleWheel(rawProps: AppIconPaddleWheelProps) {
       W = root.offsetWidth
       H = root.offsetHeight
       if (!W || !H) return
-      // Scale virtual 840 x 340 wheel stage cleanly inside responsive containers (mobile -> desktop)
-      fitRef.current = Math.min(W / 840, H / 340)
+      // Scale virtual 560 x 230 wheel ring cleanly inside diorama & mobile viewports with zero clipping
+      fitRef.current = Math.min(W / 560, H / 230)
       shownRef.current = canvas.getBoundingClientRect().width / W || 1
       const dpr = Math.min(2, window.devicePixelRatio || 1)
       const scale = Math.max(1, Math.min(dpr * clamp(shownRef.current, 1, 2), Math.sqrt(4.2e6 / (W * H))))
@@ -937,6 +945,7 @@ export function AppIconPaddleWheel(rawProps: AppIconPaddleWheelProps) {
       gl.uniform1f(U.uAsp, asp)
       gl.uniform1f(U.uRad, cr * side)
       gl.uniform2f(U.uGloss, a.falloff / 100, a.highlight / 100)
+      gl.uniform1f(U.uGlow, clamp((p.glow ?? 38) / 100, 0, 1.5))
 
       const currentSrcs = srcsRef.current
       const cover = p.imageFit === 'cover'
@@ -1059,7 +1068,17 @@ export function AppIconPaddleWheel(rawProps: AppIconPaddleWheelProps) {
     >
       <canvas
         ref={canvasRef}
-        style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', display: 'block' }}
+        style={{
+          position: 'absolute',
+          inset: 0,
+          width: '100%',
+          height: '100%',
+          display: 'block',
+          filter:
+            (props.glow ?? 38) > 0
+              ? 'drop-shadow(0 0 18px rgba(59, 120, 242, 0.34)) drop-shadow(0 6px 26px rgba(164, 128, 250, 0.26))'
+              : undefined,
+        }}
       />
       {adv.vignette > 0 && (
         <div

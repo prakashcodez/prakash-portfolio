@@ -12,7 +12,7 @@ import { MohairButton } from '../hero/MohairButton'
 
 const CC_ASSETS = `${import.meta.env.BASE_URL}assets/cosmic-cutz/`
 const COSMIC_CUTZ_GITHUB_URL =
-  import.meta.env.VITE_COSMIC_CUTZ_GITHUB_URL?.trim() || 'https://github.com/prakashcodez'
+  import.meta.env.VITE_COSMIC_CUTZ_GITHUB_URL?.trim() || 'https://github.com/prakashcodez/COSMIC-CUTZ'
 
 interface CosmicFeature {
   id: 'captions' | 'auto-clip' | 'monitor' | 'export'

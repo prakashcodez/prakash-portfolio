@@ -12,19 +12,10 @@ import { TextRepel } from './TextRepel'
 import { WhatIDoSection } from './WhatIDoSection'
 import { SelectedWorkSection } from '../projects/SelectedWorkSection'
 import { CosmicCutzSection } from '../cosmic-cutz/CosmicCutzSection'
-import { AppIconPaddleWheel } from '../tools/AppIconPaddleWheel'
+import { CreativeToolkitSection } from '../tools/CreativeToolkitSection'
 import { MoodSpire } from '../footer/MoodSpire'
 
 const ASSETS = `${import.meta.env.BASE_URL}assets/`
-
-const TOOLS = [
-  { name: 'After Effects', role: 'Motion & Compositing' },
-  { name: 'Premiere Pro', role: 'Editorial & Pacing' },
-  { name: 'DaVinci Resolve', role: 'Color Grading' },
-  { name: 'Blender', role: '3D & Lighting' },
-  { name: 'Photoshop', role: 'Key Art' },
-  { name: 'Audition', role: 'Sound Design' },
-] as const
 
 function PenHighlightIcon() {
   return (
@@ -417,62 +408,9 @@ export function About() {
       <CosmicCutzSection />
 
       {/* =======================================================
-          MY CREATIVE TOOLKIT (3D INTERACTIVE PADDLE WHEEL)
+          MY CREATIVE TOOLKIT (3D PADDLE WHEEL + STACK GRID)
          ======================================================= */}
-      <section className="studio-tools-section" id="toolkit" aria-labelledby="toolkit-heading">
-        <div className="section-container">
-          <motion.div className="studio-tools-block" {...revealProps}>
-            <div className="toolkit-header-row">
-              <div className="toolkit-copy">
-                <p className="studio-kicker">Toolkit</p>
-                <TextRepel
-                  id="toolkit-heading"
-                  className="studio-section-title toolkit-heading"
-                  text="My Creative Toolkit."
-                  highlightWord="Toolkit"
-                  stiffness={260}
-                  damping={22}
-                  mass={0.45}
-                  strength={15}
-                  demo={false}
-                />
-                <p className="toolkit-subtitle">
-                  Post-production, compositing, grading, and 3D software in my pipeline.
-                </p>
-              </div>
-              <span className="toolkit-hint">Hover to lean · drag to spin</span>
-            </div>
-
-            <div className="toolkit-wheel-stage">
-              <AppIconPaddleWheel
-                background="transparent"
-                speed={100}
-                size={162}
-                ringRadius={100}
-                count={8}
-                cornerRadius={19}
-                hover={100}
-                dragSensitivity={50}
-                advanced={{
-                  rimColor: '#A6B2C4',
-                  highlight: 0,
-                  plateColor: '#1C1F24',
-                }}
-              />
-            </div>
-
-            <ul className="toolkit-chip-list" aria-label="Primary software pipeline">
-              {TOOLS.map((tool) => (
-                <li key={tool.name} className="toolkit-chip">
-                  <span className="toolkit-chip-name">{tool.name}</span>
-                  <span className="toolkit-chip-sep" aria-hidden="true" />
-                  <span className="toolkit-chip-role">{tool.role}</span>
-                </li>
-              ))}
-            </ul>
-          </motion.div>
-        </div>
-      </section>
+      <CreativeToolkitSection />
 
       {/* =======================================================
           CONTACT & COLOPHON (#contact)
