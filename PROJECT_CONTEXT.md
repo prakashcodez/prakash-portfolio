@@ -237,53 +237,6 @@ Reworked hero composition around `heroref.png` with `astroutgif.gif`, split pear
 - **Remaining Work**:
   - Add final `Prakash-A-Resume.pdf` under `public/assets/resume/` (or set `VITE_RESUME_URL`), wire `VITE_COSMIC_AE_CHANNEL_URL`, real `#contact` links, upcoming before/after section, and obtain owner approval before publishing.
 
-### 2026-11-30 — Antigravity · Cosmic Cutz Interactive Parallax Showcase, Floating Astronaut Cloud Layers & Portfolio-Matched Thank You Keycaps
-
-- **Decisions & Changes**:
-  - **Website-palette-matched `MoodSpire` Thank You row (`src/components/about/About.tsx`)**:
-    - Retuned the 8 keycaps strictly to the portfolio's own UI palette (`#EEF2FA` pearl solid `T`, `a`, `Y`, `O`, `#3B78F2` glass cobalt `'h'`, `#7CC4FA` Hero sky-cyan `'n'`, `#8580F5` Hero Video Editor periwinkle-indigo `'k'`, and `#A480FA` Download Resume astronaut purple `:)`, `#132247` dark navy ink), preserving `transparent` seamless white placement with zero shadows.
-  - **Selected Work parallax clouds around coding astronaut (`src/components/projects/SelectedWorkSection.tsx`, `src/styles/projects.css`)**:
-    - Wrapped `astronaut-coding.gif` inside a 3-layer pointer- and scroll-driven parallax cloud nest (`public/assets/clouds/cloud-03.webp` back layer + drifting masked `public/assets/clouds/bank-b.webp` foreground mist cradles the island base while keeping the horizontal center axis aligned with `More on Cosmic AE`).
-  - **Cosmic Cutz showcase section (`src/components/cosmic-cutz/CosmicCutzSection.tsx`, `src/styles/cosmic-cutz.css`, `src/main.tsx`, `src/components/about/About.tsx`, `public/assets/cosmic-cutz/`, `source-assets/cosmic-cutz/`)**:
-    - Preserved originals in `source-assets/cosmic-cutz/`, cropped Opera browser/taskbar chrome cleanly out (`994×493`) into `cosmic-dashboard.webp`, extracted razor-clean individual parallax pop-out UI widgets (`card-recent-project.webp`, `card-autoclip.webp`, `card-telemetry.webp`, `card-export.webp`), and converted the autumn maple landscape to `tree-landscape.webp`.
-    - Built `#cosmic-cutz` right between `#projects` and `Tools`: left column holds `Creative technology project` pill, `<TextRepel>` `Cosmic Cutz.` headline, studio copy, 4 interactive capability cards (`Smart Captions`, `Auto Clip`, `Live Monitor`, `Export Workflow` dynamically swapping/highlighting extracted real UI pop-outs), and `Explore project` modal button; right stage pairs the 3D-tilting cropped real `Cosmic Cutz 2.0` interface and multi-plane parallax widgets over a right-side-only masked fading autumn tree backdrop.
-- **Verification**:
-  - `npx tsc --noEmit`: `0` errors; `npx vite build`: `✓ built in 3.36s` (`485` modules; `dist/index.html` `1.50 kB`, `dist/assets/index-Di7oh4qP.css` `75.30 kB`, `dist/assets/index-BjHkTUj-.js` `1,110.81 kB`).
-  - Headless Chrome Playwright across `1440×900`, `768×1024`, and `390×844` verified `overflow=False` (`scrollW === innerW`), `modal_visible: True`, `ERRORS: NONE`, parallax cloud framing around the coding astronaut, interactive widget swapping & modal close in Cosmic Cutz, clean right-side-only tree feathering on desktop/mobile, and the portfolio-matched `T h a n k Y O :)` keycap colors.
-- **Remaining Work**:
-  - Add final `Prakash-A-Resume.pdf` under `public/assets/resume/` (or set `VITE_RESUME_URL`), wire `VITE_COSMIC_AE_CHANNEL_URL`, real `#contact` links, upcoming before/after section, and obtain owner approval before publishing.
-
-### 2026-11-30 — Antigravity · Transparent White-Seamless `T h a n k Y O :)` Keycap Row, Brighter Lavender Mohair Left Side & Center-Axis Coding Astronaut Alignment
-
-- **Decisions & Changes**:
-  - **Seamless white `MoodSpire` Thank You row (`src/components/footer/MoodSpire.tsx`, `src/components/about/About.tsx`, `src/styles/about.css`)**:
-    - Configured the 8-keycap reference layout (`T` pearl solid, `h` cobalt clear glass stem with white ink, `a` pearl solid, `n` `#8DB8E8` sky blue, `k` `#E36562` coral, `Y` pearl solid, `O` pearl solid, `:)` `#915AE8` purple interactive cap), restored `LEGEND_MAX = 0.86`, and removed dark container card/border/shadows/hint overlays from `.footer-thankyou-stage`.
-    - Fixed Three.js transmission `getClearAlpha` clobbering (`renderer.autoClear = false` + explicit clear pass) and added `transparent` + `shadows={false}` support to `MoodSpire` (`COMPOSITE_FRAGMENT` un-premultiplies caps over `alpha = s.a`) so the 8 keycaps float directly on the white/light page with zero grey background box and zero cast shadows.
-  - **Brighter purple `Download Resume` Mohair CTA (`src/components/hero/MohairButton.tsx`, `src/components/hero/Hero.tsx`)**:
-    - Added optional `ambient` illumination floor uniform (`uGround.z`, defaulting to `0.4` so `View Work` remains identical) and tuned `Download Resume` to `#A480FA` / `#F5EEFF` with `ambient={0.78}`, brightening the left shaded side symmetrically without washing out fur depth.
-  - **Center-axis coding astronaut alignment (`src/styles/projects.css`)**:
-    - Updated `.projects-header-aside` to `align-items: center; transform: translateY(28px);` (and `translateY(8px)` on mobile), lowering the coding astronaut GIF and aligning its horizontal center axis directly with `More on Cosmic AE`.
-- **Verification**:
-  - `npx tsc --noEmit`: `0` errors; `npx vite build`: `✓ built in 3.45s` (`483` modules; `dist/assets/index-Dfyv3XkK.css` `65.71 kB`, `dist/assets/index-B7XDyDeP.js` `1,099.98 kB`).
-  - Headless Chrome Playwright across `1440×900`, `768×1024`, and `390×844` verified `overflow=False`, `ERRORS: NONE`, seamless white background under `T h a n k Y O :)`, evenly lit purple `Download Resume` CTA, and collinear center-axis alignment between `astronaut-coding.gif` and `More on Cosmic AE`.
-- **Remaining Work**:
-  - Add final `Prakash-A-Resume.pdf` under `public/assets/resume/` (or set `VITE_RESUME_URL`), wire `VITE_COSMIC_AE_CHANNEL_URL`, real `#contact` links, upcoming before/after section, and obtain owner approval before publishing.
-
-### 2026-11-30 — Antigravity · Cosmic Cutz Interactive Parallax Showcase, Floating Astronaut Cloud Layers & Portfolio-Matched Thank You Keycaps
-
-- **Decisions & Changes**:
-  - **Website-palette-matched `MoodSpire` Thank You row (`src/components/about/About.tsx`)**:
-    - Retuned the 8 keycaps strictly to the portfolio's own UI palette (`#EEF2FA` pearl solid `T`, `a`, `Y`, `O`, `#3B78F2` glass cobalt `'h'`, `#7CC4FA` Hero sky-cyan `'n'`, `#8580F5` Hero Video Editor periwinkle-indigo `'k'`, and `#A480FA` Download Resume astronaut purple `:)`, `#132247` dark navy ink), preserving `transparent` seamless white placement with zero shadows.
-  - **Selected Work parallax clouds around coding astronaut (`src/components/projects/SelectedWorkSection.tsx`, `src/styles/projects.css`)**:
-    - Wrapped `astronaut-coding.gif` inside a 3-layer pointer- and scroll-driven parallax cloud nest (`public/assets/clouds/cloud-03.webp` back layer + drifting masked `public/assets/clouds/bank-b.webp` foreground mist cradles the island base while keeping the horizontal center axis aligned with `More on Cosmic AE`).
-  - **Cosmic Cutz showcase section (`src/components/cosmic-cutz/CosmicCutzSection.tsx`, `src/styles/cosmic-cutz.css`, `src/main.tsx`, `src/components/about/About.tsx`, `public/assets/cosmic-cutz/`, `source-assets/cosmic-cutz/`)**:
-    - Preserved originals in `source-assets/cosmic-cutz/`, cropped Opera browser/taskbar chrome cleanly out (`994×493`) into `cosmic-dashboard.webp`, extracted razor-clean individual parallax pop-out UI widgets (`card-recent-project.webp`, `card-autoclip.webp`, `card-telemetry.webp`, `card-export.webp`), and converted the autumn maple landscape to `tree-landscape.webp`.
-    - Built `#cosmic-cutz` right between `#projects` and `Tools`: left column holds `Creative technology project` pill, `<TextRepel>` `Cosmic Cutz.` headline, studio copy, 4 interactive capability cards (`Smart Captions`, `Auto Clip`, `Live Monitor`, `Export Workflow` dynamically swapping/highlighting extracted real UI pop-outs), and `Explore project` modal button; right stage pairs the 3D-tilting cropped real `Cosmic Cutz 2.0` interface and multi-plane parallax widgets over a right-side-only masked fading autumn tree backdrop.
-- **Verification**:
-  - `npx tsc --noEmit`: `0` errors; `npx vite build`: `✓ built in 3.36s` (`485` modules; `dist/index.html` `1.50 kB`, `dist/assets/index-Di7oh4qP.css` `75.30 kB`, `dist/assets/index-BjHkTUj-.js` `1,110.81 kB`).
-  - Headless Chrome Playwright across `1440×900`, `768×1024`, and `390×844` verified `overflow=False` (`scrollW === innerW`), `modal_visible: True`, `ERRORS: NONE`, parallax cloud framing around the coding astronaut, interactive widget swapping & modal close in Cosmic Cutz, clean right-side-only tree feathering on desktop/mobile, and the portfolio-matched `T h a n k Y O :)` keycap colors.
-- **Remaining Work**:
-  - Add final `Prakash-A-Resume.pdf` under `public/assets/resume/` (or set `VITE_RESUME_URL`), wire `VITE_COSMIC_AE_CHANNEL_URL`, real `#contact` links, upcoming before/after section, and obtain owner approval before publishing.
 
 ### 2026-11-30 — Antigravity · Astronaut Boot Purple `Download Resume` CTA, Solid White/Blue Optically Centered Play Button, `TextRepel` on Section Headings & Coding Astronaut Placement Polish
 
@@ -302,22 +255,6 @@ Reworked hero composition around `heroref.png` with `astroutgif.gif`, split pear
 - **Remaining Work**:
   - Add final `Prakash-A-Resume.pdf` under `public/assets/resume/` (or set `VITE_RESUME_URL`), wire `VITE_COSMIC_AE_CHANNEL_URL`, real `#contact` links, upcoming before/after section, and obtain owner approval before publishing.
 
-### 2026-11-30 — Antigravity · Cosmic Cutz Interactive Parallax Showcase, Floating Astronaut Cloud Layers & Portfolio-Matched Thank You Keycaps
-
-- **Decisions & Changes**:
-  - **Website-palette-matched `MoodSpire` Thank You row (`src/components/about/About.tsx`)**:
-    - Retuned the 8 keycaps strictly to the portfolio's own UI palette (`#EEF2FA` pearl solid `T`, `a`, `Y`, `O`, `#3B78F2` glass cobalt `'h'`, `#7CC4FA` Hero sky-cyan `'n'`, `#8580F5` Hero Video Editor periwinkle-indigo `'k'`, and `#A480FA` Download Resume astronaut purple `:)`, `#132247` dark navy ink), preserving `transparent` seamless white placement with zero shadows.
-  - **Selected Work parallax clouds around coding astronaut (`src/components/projects/SelectedWorkSection.tsx`, `src/styles/projects.css`)**:
-    - Wrapped `astronaut-coding.gif` inside a 3-layer pointer- and scroll-driven parallax cloud nest (`public/assets/clouds/cloud-03.webp` back layer + drifting masked `public/assets/clouds/bank-b.webp` foreground mist cradles the island base while keeping the horizontal center axis aligned with `More on Cosmic AE`).
-  - **Cosmic Cutz showcase section (`src/components/cosmic-cutz/CosmicCutzSection.tsx`, `src/styles/cosmic-cutz.css`, `src/main.tsx`, `src/components/about/About.tsx`, `public/assets/cosmic-cutz/`, `source-assets/cosmic-cutz/`)**:
-    - Preserved originals in `source-assets/cosmic-cutz/`, cropped Opera browser/taskbar chrome cleanly out (`994×493`) into `cosmic-dashboard.webp`, extracted razor-clean individual parallax pop-out UI widgets (`card-recent-project.webp`, `card-autoclip.webp`, `card-telemetry.webp`, `card-export.webp`), and converted the autumn maple landscape to `tree-landscape.webp`.
-    - Built `#cosmic-cutz` right between `#projects` and `Tools`: left column holds `Creative technology project` pill, `<TextRepel>` `Cosmic Cutz.` headline, studio copy, 4 interactive capability cards (`Smart Captions`, `Auto Clip`, `Live Monitor`, `Export Workflow` dynamically swapping/highlighting extracted real UI pop-outs), and `Explore project` modal button; right stage pairs the 3D-tilting cropped real `Cosmic Cutz 2.0` interface and multi-plane parallax widgets over a right-side-only masked fading autumn tree backdrop.
-- **Verification**:
-  - `npx tsc --noEmit`: `0` errors; `npx vite build`: `✓ built in 3.36s` (`485` modules; `dist/index.html` `1.50 kB`, `dist/assets/index-Di7oh4qP.css` `75.30 kB`, `dist/assets/index-BjHkTUj-.js` `1,110.81 kB`).
-  - Headless Chrome Playwright across `1440×900`, `768×1024`, and `390×844` verified `overflow=False` (`scrollW === innerW`), `modal_visible: True`, `ERRORS: NONE`, parallax cloud framing around the coding astronaut, interactive widget swapping & modal close in Cosmic Cutz, clean right-side-only tree feathering on desktop/mobile, and the portfolio-matched `T h a n k Y O :)` keycap colors.
-- **Remaining Work**:
-  - Add final `Prakash-A-Resume.pdf` under `public/assets/resume/` (or set `VITE_RESUME_URL`), wire `VITE_COSMIC_AE_CHANNEL_URL`, real `#contact` links, upcoming before/after section, and obtain owner approval before publishing.
-
 ### 2026-11-30 — Antigravity · Transparent White-Seamless `T h a n k Y O :)` Keycap Row, Brighter Lavender Mohair Left Side & Center-Axis Coding Astronaut Alignment
 
 - **Decisions & Changes**:
@@ -334,18 +271,19 @@ Reworked hero composition around `heroref.png` with `astroutgif.gif`, split pear
 - **Remaining Work**:
   - Add final `Prakash-A-Resume.pdf` under `public/assets/resume/` (or set `VITE_RESUME_URL`), wire `VITE_COSMIC_AE_CHANNEL_URL`, real `#contact` links, upcoming before/after section, and obtain owner approval before publishing.
 
-### 2026-11-30 — Antigravity · Cosmic Cutz Interactive Parallax Showcase, Floating Astronaut Cloud Layers & Portfolio-Matched Thank You Keycaps
+### 2026-11-30 — Antigravity · Cosmic Cutz 2K Nano Banana HD Dashboard, Staggered 3D Left-Tilt Parallax Pills, Uniform What I Do Tiles, GitHub Launch CTA & Seamless Right Tree Fade
 
 - **Decisions & Changes**:
-  - **Website-palette-matched `MoodSpire` Thank You row (`src/components/about/About.tsx`)**:
-    - Retuned the 8 keycaps strictly to the portfolio's own UI palette (`#EEF2FA` pearl solid `T`, `a`, `Y`, `O`, `#3B78F2` glass cobalt `'h'`, `#7CC4FA` Hero sky-cyan `'n'`, `#8580F5` Hero Video Editor periwinkle-indigo `'k'`, and `#A480FA` Download Resume astronaut purple `:)`, `#132247` dark navy ink), preserving `transparent` seamless white placement with zero shadows.
-  - **Selected Work parallax clouds around coding astronaut (`src/components/projects/SelectedWorkSection.tsx`, `src/styles/projects.css`)**:
-    - Wrapped `astronaut-coding.gif` inside a 3-layer pointer- and scroll-driven parallax cloud nest (`public/assets/clouds/cloud-03.webp` back layer + drifting masked `public/assets/clouds/bank-b.webp` foreground mist cradles the island base while keeping the horizontal center axis aligned with `More on Cosmic AE`).
-  - **Cosmic Cutz showcase section (`src/components/cosmic-cutz/CosmicCutzSection.tsx`, `src/styles/cosmic-cutz.css`, `src/main.tsx`, `src/components/about/About.tsx`, `public/assets/cosmic-cutz/`, `source-assets/cosmic-cutz/`)**:
-    - Preserved originals in `source-assets/cosmic-cutz/`, cropped Opera browser/taskbar chrome cleanly out (`994×493`) into `cosmic-dashboard.webp`, extracted razor-clean individual parallax pop-out UI widgets (`card-recent-project.webp`, `card-autoclip.webp`, `card-telemetry.webp`, `card-export.webp`), and converted the autumn maple landscape to `tree-landscape.webp`.
-    - Built `#cosmic-cutz` right between `#projects` and `Tools`: left column holds `Creative technology project` pill, `<TextRepel>` `Cosmic Cutz.` headline, studio copy, 4 interactive capability cards (`Smart Captions`, `Auto Clip`, `Live Monitor`, `Export Workflow` dynamically swapping/highlighting extracted real UI pop-outs), and `Explore project` modal button; right stage pairs the 3D-tilting cropped real `Cosmic Cutz 2.0` interface and multi-plane parallax widgets over a right-side-only masked fading autumn tree backdrop.
+  - **2K UI upscale (`public/assets/cosmic-cutz/cosmic-dashboard.webp`)**: Upscaled the clean cropped `Cosmic Cutz 2.0` screenshot (`994×493`) via Nano Banana (`image-generator`) to crisp `1376×768` (`119.9 KB` WebP), removed the synthetic window header chrome and blurry low-res card raster crops.
+  - **3D left-tilted stage & staggered floating parallax pills (`src/components/cosmic-cutz/CosmicCutzSection.tsx`, `src/styles/cosmic-cutz.css`)**:
+    - Framed the real UI in a base left-leaning 3D perspective (`rotateY(-10deg) rotateX(3.5deg) rotateZ(-1.4deg)` + mouse spring tilt & scroll depth separation) surrounded by three crisp vector frosted floating pills at staggered non-collinear coordinates (`Auto-Clip` upper-left, `Edit Clip` mid-right, `Export` bottom-left).
+  - **Uniform `What I Do`-styled capability tiles & GitHub `Explore project` CTA (`CosmicCutzSection.tsx`, `.env.example`, `src/vite-env.d.ts`)**:
+    - Switched `.cc-whatido-grid` to uniform-height (`grid-auto-rows: 1fr`) `.what-i-do-card` styling with matching pastel corner accents and gradient badge icons, removing hover-triggered widget swaps.
+    - Removed `Local Engine · On-Device AI` label and replaced the play/double-arrow button with a crisp frosted `Explore project` `<a href={VITE_COSMIC_CUTZ_GITHUB_URL || 'https://github.com/prakashcodez'}>` GitHub link featuring animated diagonal arrow launch on hover.
+  - **Right-side autumn tree fade & contrast (`src/styles/cosmic-cutz.css`)**:
+    - Brought `.cc-tree-backdrop` cleanly inside section vertical padding (`top: 18px; bottom: 18px`) with compound multi-edge mask + `.cc-tree-edge-seal` vignette matching `#f6f8fc`, eliminating abrupt top clipping while tuning `opacity: 0.54; filter: contrast(1.18) saturate(1.1);` so tree silhouettes blend delicately with clear contrast.
 - **Verification**:
-  - `npx tsc --noEmit`: `0` errors; `npx vite build`: `✓ built in 3.36s` (`485` modules; `dist/index.html` `1.50 kB`, `dist/assets/index-Di7oh4qP.css` `75.30 kB`, `dist/assets/index-BjHkTUj-.js` `1,110.81 kB`).
-  - Headless Chrome Playwright across `1440×900`, `768×1024`, and `390×844` verified `overflow=False` (`scrollW === innerW`), `modal_visible: True`, `ERRORS: NONE`, parallax cloud framing around the coding astronaut, interactive widget swapping & modal close in Cosmic Cutz, clean right-side-only tree feathering on desktop/mobile, and the portfolio-matched `T h a n k Y O :)` keycap colors.
+  - `npx tsc --noEmit`: `0` errors; `npx vite build`: `✓ built in 3.97s` (`485` modules; `dist/index.html` `1.50 kB`, `dist/assets/index-BqG3H9oe.css` `74.09 kB`, `dist/assets/index-CYQbtbj5.js` `1,110.73 kB`).
+  - Headless Chrome Playwright across `1440×900`, `768×1024`, and `390×844` verified `overflow=False`, `card_heights: [74, 74, 74, 74]`, `explore_href: https://github.com/prakashcodez`, `ERRORS: NONE`, and clean desktop/mobile visual polish.
 - **Remaining Work**:
-  - Add final `Prakash-A-Resume.pdf` under `public/assets/resume/` (or set `VITE_RESUME_URL`), wire `VITE_COSMIC_AE_CHANNEL_URL`, real `#contact` links, upcoming before/after section, and obtain owner approval before publishing.
+  - Confirm exact Cosmic Cutz repository path for `VITE_COSMIC_CUTZ_GITHUB_URL`, add `Prakash-A-Resume.pdf` (`VITE_RESUME_URL`), wire `VITE_COSMIC_AE_CHANNEL_URL`, real `#contact` links, and obtain owner approval before publishing.

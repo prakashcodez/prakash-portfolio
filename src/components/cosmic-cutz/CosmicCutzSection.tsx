@@ -1,6 +1,5 @@
-import React, { useEffect, useRef, useState } from 'react'
+import React, { useRef } from 'react'
 import {
-  AnimatePresence,
   motion,
   useMotionValue,
   useReducedMotion,
@@ -11,82 +10,91 @@ import {
 import { TextRepel } from '../about/TextRepel'
 
 const CC_ASSETS = `${import.meta.env.BASE_URL}assets/cosmic-cutz/`
+const COSMIC_CUTZ_GITHUB_URL =
+  import.meta.env.VITE_COSMIC_CUTZ_GITHUB_URL?.trim() || 'https://github.com/prakashcodez'
 
-export type CosmicModuleId = 'captions' | 'auto-clip' | 'monitor' | 'export'
-
-interface CosmicModule {
-  id: CosmicModuleId
+interface CosmicFeature {
+  id: 'captions' | 'auto-clip' | 'monitor' | 'export'
   title: string
-  description: string
-  popoutSrc: string
-  popoutAlt: string
-  accent: 'blue' | 'violet' | 'cyan' | 'amber'
+  accent: 'blue' | 'violet' | 'cyan' | 'indigo'
 }
 
-const COSMIC_MODULES: CosmicModule[] = [
-  {
-    id: 'captions',
-    title: 'Smart Captions',
-    description: 'Auto-generate accurate, editable captions locally offline.',
-    popoutSrc: `${CC_ASSETS}card-telemetry.webp`,
-    popoutAlt: 'Cosmic Cutz local AI engine telemetry card',
-    accent: 'blue',
-  },
-  {
-    id: 'auto-clip',
-    title: 'Auto Clip',
-    description: 'Find and extract the best moments instantly.',
-    popoutSrc: `${CC_ASSETS}card-autoclip.webp`,
-    popoutAlt: 'Cosmic Cutz Auto-Clip quick start card',
-    accent: 'violet',
-  },
-  {
-    id: 'monitor',
-    title: 'Live Monitor',
-    description: 'Preview and monitor edits and streams in real time.',
-    popoutSrc: `${CC_ASSETS}card-autoclip.webp`,
-    popoutAlt: 'Cosmic Cutz Auto-Clip module card',
-    accent: 'cyan',
-  },
-  {
-    id: 'export',
-    title: 'Export Workflow',
-    description: 'Render crisp exports up to 4K locally in minutes.',
-    popoutSrc: `${CC_ASSETS}card-export.webp`,
-    popoutAlt: 'Cosmic Cutz 4K export card',
-    accent: 'amber',
-  },
+const COSMIC_FEATURES: CosmicFeature[] = [
+  { id: 'captions', title: 'Smart Captions', accent: 'blue' },
+  { id: 'auto-clip', title: 'Auto Clip', accent: 'violet' },
+  { id: 'monitor', title: 'Live Monitor', accent: 'cyan' },
+  { id: 'export', title: 'Export Workflow', accent: 'indigo' },
 ]
 
-function ModuleIcon({ id }: { id: CosmicModuleId }) {
+function FeatureBadgeIcon({ id }: { id: CosmicFeature['id'] }) {
   switch (id) {
     case 'captions':
       return (
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <rect x="3" y="5" width="18" height="14" rx="3" />
-          <path d="M10.2 9.8a2.3 2.3 0 0 0-3.2 2.2 2.3 2.3 0 0 0 3.2 2.2M17 9.8a2.3 2.3 0 0 0-3.2 2.2 2.3 2.3 0 0 0 3.2 2.2" />
+        <svg viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <rect x="3.5" y="6.5" width="21" height="15" rx="3.4" fill="url(#cc-cap-blue)" />
+          <path
+            d="M12.2 11.7a2.6 2.6 0 0 0-3.7 2.3 2.6 2.6 0 0 0 3.7 2.3M19.5 11.7a2.6 2.6 0 0 0-3.7 2.3 2.6 2.6 0 0 0 3.7 2.3"
+            stroke="#fff"
+            strokeWidth="1.9"
+            strokeLinecap="round"
+          />
+          <defs>
+            <linearGradient id="cc-cap-blue" x1="3.5" y1="6.5" x2="24.5" y2="21.5" gradientUnits="userSpaceOnUse">
+              <stop stopColor="#60A5FA" />
+              <stop offset="1" stopColor="#1D4ED8" />
+            </linearGradient>
+          </defs>
         </svg>
       )
+
     case 'auto-clip':
       return (
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <circle cx="6.5" cy="7" r="2.5" />
-          <circle cx="6.5" cy="17" r="2.5" />
-          <path d="m19.5 6-11 8.4M8.5 9.6 19.5 18" />
+        <svg viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <rect x="4" y="4" width="20" height="20" rx="5.5" fill="url(#cc-clip-violet)" />
+          <circle cx="9.8" cy="10.2" r="2.1" stroke="#fff" strokeWidth="1.7" />
+          <circle cx="9.8" cy="17.8" r="2.1" stroke="#fff" strokeWidth="1.7" />
+          <path d="m19.5 9.6-8.1 6.7M11.6 11.6 19.5 18.4" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" />
+          <defs>
+            <linearGradient id="cc-clip-violet" x1="4" y1="4" x2="24" y2="24" gradientUnits="userSpaceOnUse">
+              <stop stopColor="#A78BFA" />
+              <stop offset="1" stopColor="#6D28D9" />
+            </linearGradient>
+          </defs>
         </svg>
       )
+
     case 'monitor':
       return (
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <rect x="3" y="4.5" width="18" height="12.5" rx="2.5" />
-          <path d="m10.5 8.8 4 2.2-4 2.2V8.8ZM8 20h8M12 17v3" />
+        <svg viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <rect x="3.5" y="5.5" width="21" height="14" rx="3" fill="url(#cc-mon-cyan)" />
+          <path d="M12.2 10.2 17 12.5l-4.8 2.3v-4.6Z" fill="#fff" />
+          <path d="M9.5 22.5h9M14 19.5v3" stroke="#0284C7" strokeWidth="2" strokeLinecap="round" />
+          <defs>
+            <linearGradient id="cc-mon-cyan" x1="3.5" y1="5.5" x2="24.5" y2="19.5" gradientUnits="userSpaceOnUse">
+              <stop stopColor="#38BDF8" />
+              <stop offset="1" stopColor="#0284C7" />
+            </linearGradient>
+          </defs>
         </svg>
       )
+
     case 'export':
       return (
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <path d="M12 15.5V4.5M7.8 8.5 12 4.3l4.2 4.2" />
-          <path d="M4.5 15.5v2.2a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-2.2" />
+        <svg viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <rect x="4" y="4" width="20" height="20" rx="5.5" fill="url(#cc-exp-indigo)" />
+          <path
+            d="M14 16.5V8.6M10.4 11.8 14 8.2l3.6 3.6M8.5 16.8v1.7a1.5 1.5 0 0 0 1.5 1.5h8a1.5 1.5 0 0 0 1.5-1.5v-1.7"
+            stroke="#fff"
+            strokeWidth="1.9"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          <defs>
+            <linearGradient id="cc-exp-indigo" x1="4" y1="4" x2="24" y2="24" gradientUnits="userSpaceOnUse">
+              <stop stopColor="#818CF8" />
+              <stop offset="1" stopColor="#4F46E5" />
+            </linearGradient>
+          </defs>
         </svg>
       )
   }
@@ -96,50 +104,54 @@ export function CosmicCutzSection() {
   const prefersReducedMotion = Boolean(useReducedMotion())
   const sectionRef = useRef<HTMLElement>(null)
   const stageRef = useRef<HTMLDivElement>(null)
-  const [activeModule, setActiveModule] = useState<CosmicModuleId>('auto-clip')
-  const [inspectOpen, setInspectOpen] = useState(false)
 
-  // Normalized cursor [-1, 1] over the showcase stage
   const rawX = useMotionValue(0)
   const rawY = useMotionValue(0)
-  const springX = useSpring(rawX, { stiffness: 105, damping: 22, mass: 0.6 })
-  const springY = useSpring(rawY, { stiffness: 105, damping: 22, mass: 0.6 })
+  const springX = useSpring(rawX, { stiffness: 100, damping: 22, mass: 0.6 })
+  const springY = useSpring(rawY, { stiffness: 100, damping: 22, mass: 0.6 })
 
   const { scrollYProgress } = useScroll({
     target: stageRef,
     offset: ['start end', 'end start'],
   })
 
-  // Layer 0 (Right-side tree landscape): deepest plane
-  const treeX = useTransform(springX, [-1, 1], [-12, 12])
+  // Layer 0 (Right-side autumn tree landscape): deepest backdrop plane
+  const treeX = useTransform(springX, [-1, 1], [-10, 10])
   const treePtrY = useTransform(springY, [-1, 1], [-8, 8])
-  const treeScrollY = useTransform(scrollYProgress, [0, 1], [18, -18])
+  const treeScrollY = useTransform(scrollYProgress, [0, 1], [16, -16])
   const treeY = useTransform([treePtrY, treeScrollY], ([p, s]: number[]) =>
     prefersReducedMotion ? 0 : p + s,
   )
 
-  // Layer 1 (Dashboard main frame): mid plane + gentle 3D perspective tilt
-  const dashX = useTransform(springX, [-1, 1], [-18, 18])
-  const dashPtrY = useTransform(springY, [-1, 1], [-11, 11])
-  const dashScrollY = useTransform(scrollYProgress, [0, 1], [24, -24])
+  // Layer 1 (Dashboard frame): tilted naturally toward the left with pointer + scroll 3D parallax
+  const dashX = useTransform(springX, [-1, 1], [-16, 16])
+  const dashPtrY = useTransform(springY, [-1, 1], [-10, 10])
+  const dashScrollY = useTransform(scrollYProgress, [0, 1], [22, -22])
   const dashY = useTransform([dashPtrY, dashScrollY], ([p, s]: number[]) =>
     prefersReducedMotion ? 0 : p + s,
   )
-  const dashRotateY = useTransform(springX, [-1, 1], [-3.2, 3.2])
-  const dashRotateX = useTransform(springY, [-1, 1], [2.4, -2.4])
+  const dashRotateY = useTransform(springX, [-1, 1], [-13, -7])
+  const dashRotateX = useTransform(springY, [-1, 1], [5.5, 1.5])
 
-  // Layer 2 (Pop-out cards): foreground planes with higher parallax velocity
-  const leftPopX = useTransform(springX, [-1, 1], [-30, 30])
-  const leftPopPtrY = useTransform(springY, [-1, 1], [-18, 18])
-  const leftPopScrollY = useTransform(scrollYProgress, [0, 1], [34, -34])
-  const leftPopY = useTransform([leftPopPtrY, leftPopScrollY], ([p, s]: number[]) =>
+  // Layer 2 (3 scattered staggered floating pills): asymmetric 3D foreground parallax velocities
+  const pillAutoX = useTransform(springX, [-1, 1], [-24, 24])
+  const pillAutoPtrY = useTransform(springY, [-1, 1], [-16, 16])
+  const pillAutoScrollY = useTransform(scrollYProgress, [0, 1], [30, -30])
+  const pillAutoY = useTransform([pillAutoPtrY, pillAutoScrollY], ([p, s]: number[]) =>
     prefersReducedMotion ? 0 : p + s,
   )
 
-  const rightPopX = useTransform(springX, [-1, 1], [-38, 38])
-  const rightPopPtrY = useTransform(springY, [-1, 1], [-22, 22])
-  const rightPopScrollY = useTransform(scrollYProgress, [0, 1], [42, -42])
-  const rightPopY = useTransform([rightPopPtrY, rightPopScrollY], ([p, s]: number[]) =>
+  const pillEditX = useTransform(springX, [-1, 1], [-34, 34])
+  const pillEditPtrY = useTransform(springY, [-1, 1], [-20, 20])
+  const pillEditScrollY = useTransform(scrollYProgress, [0, 1], [38, -38])
+  const pillEditY = useTransform([pillEditPtrY, pillEditScrollY], ([p, s]: number[]) =>
+    prefersReducedMotion ? 0 : p + s,
+  )
+
+  const pillExportX = useTransform(springX, [-1, 1], [-42, 42])
+  const pillExportPtrY = useTransform(springY, [-1, 1], [-26, 26])
+  const pillExportScrollY = useTransform(scrollYProgress, [0, 1], [44, -44])
+  const pillExportY = useTransform([pillExportPtrY, pillExportScrollY], ([p, s]: number[]) =>
     prefersReducedMotion ? 0 : p + s,
   )
 
@@ -158,19 +170,6 @@ export function CosmicCutzSection() {
     rawY.set(0)
   }
 
-  useEffect(() => {
-    if (!inspectOpen) return
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setInspectOpen(false)
-    }
-    document.body.style.overflow = 'hidden'
-    window.addEventListener('keydown', onKeyDown)
-    return () => {
-      document.body.style.overflow = ''
-      window.removeEventListener('keydown', onKeyDown)
-    }
-  }, [inspectOpen])
-
   const revealProps = prefersReducedMotion
     ? {}
     : {
@@ -179,9 +178,6 @@ export function CosmicCutzSection() {
         viewport: { once: true, amount: 0.14 },
         transition: { duration: 0.52, ease: [0.22, 1, 0.36, 1] as const },
       }
-
-  const currentMod =
-    COSMIC_MODULES.find((m) => m.id === activeModule) ?? COSMIC_MODULES[1]
 
   return (
     <section
@@ -192,7 +188,7 @@ export function CosmicCutzSection() {
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
     >
-      {/* Right-side only fading autumn tree landscape parallax layer */}
+      {/* Right-side only atmospheric tree backdrop with multi-edge vignette fade into #f6f8fc */}
       <div className="cc-tree-backdrop" aria-hidden="true">
         <div className="cc-tree-portal">
           <motion.img
@@ -203,11 +199,12 @@ export function CosmicCutzSection() {
             decoding="async"
             style={prefersReducedMotion ? undefined : { x: treeX, y: treeY }}
           />
+          <div className="cc-tree-edge-seal" />
         </div>
       </div>
 
       <div className="section-container cc-layout">
-        {/* Left Column: Editorial intro, 2x2 capability cards, CTA */}
+        {/* Left Column: Intro, What I Do-styled equal tiles, and GitHub Explore link */}
         <motion.div className="cc-copy-col" {...revealProps}>
           <div className="cc-badge-pill">
             <span className="cc-badge-icon" aria-hidden="true">
@@ -236,201 +233,123 @@ export function CosmicCutzSection() {
             captions, and a streamlined create-clip-edit-share workflow.
           </p>
 
-          <ul className="cc-feature-grid" aria-label="Cosmic Cutz capabilities">
-            {COSMIC_MODULES.map((mod) => {
-              const active = activeModule === mod.id
-              return (
-                <li key={mod.id}>
-                  <button
-                    type="button"
-                    className={`cc-feature-card cc-feature-card--${mod.accent}${
-                      active ? ' is-active' : ''
-                    }`}
-                    aria-pressed={active}
-                    onClick={() => setActiveModule(mod.id)}
-                    onMouseEnter={() => setActiveModule(mod.id)}
-                  >
-                    <span className={`cc-feature-icon cc-feature-icon--${mod.accent}`} aria-hidden="true">
-                      <ModuleIcon id={mod.id} />
-                    </span>
-                    <span className="cc-feature-text">
-                      <span className="cc-feature-title">{mod.title}</span>
-                      <span className="cc-feature-desc">{mod.description}</span>
-                    </span>
-                  </button>
-                </li>
-              )
-            })}
+          <ul className="cc-whatido-grid" aria-label="Cosmic Cutz capabilities">
+            {COSMIC_FEATURES.map((feat) => (
+              <li key={feat.id} className={`what-i-do-card what-i-do-card--${feat.accent}`}>
+                <span className="what-i-do-card-badge" aria-hidden="true">
+                  <FeatureBadgeIcon id={feat.id} />
+                </span>
+                <span className="what-i-do-card-divider" aria-hidden="true" />
+                <span className="what-i-do-card-title">{feat.title}</span>
+              </li>
+            ))}
           </ul>
 
           <div className="cc-actions-row">
-            <button
-              type="button"
-              className="cc-explore-btn"
-              onClick={() => setInspectOpen(true)}
+            <a
+              href={COSMIC_CUTZ_GITHUB_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="cc-explore-link"
             >
-              <span className="cc-explore-play" aria-hidden="true">
-                <svg viewBox="0 0 16 16" fill="currentColor">
-                  <path d="M5 3.6c0-.46.5-.74.9-.5l7.2 4.4a.58.58 0 0 1 0 1l-7.2 4.4A.58.58 0 0 1 5 12.4V3.6Z" />
+              <span className="cc-explore-gh" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2Z" />
                 </svg>
               </span>
               <span>Explore project</span>
-              <span className="cc-explore-arrow" aria-hidden="true">
+              <span className="cc-explore-launch" aria-hidden="true">
                 <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M3.5 8h9M8.8 4.2 12.6 8l-3.8 3.8" />
+                  <path d="M4.75 11.25 11.25 4.75" />
+                  <path d="M6.25 4.75h5v5" />
                 </svg>
               </span>
-            </button>
-            <span className="cc-meta-tag">Local Engine · On-Device AI</span>
+            </a>
           </div>
         </motion.div>
 
-        {/* Right Column: Layered interactive real UI dashboard & extracted parallax pop-outs */}
+        {/* Right Stage: Left-tilted 3D dashboard + staggered random floating UI buttons */}
         <motion.div ref={stageRef} className="cc-stage" {...revealProps}>
           <motion.div
             className="cc-dashboard-tilt"
             style={
               prefersReducedMotion
-                ? undefined
+                ? { transform: 'rotateY(-10deg) rotateX(3.5deg) rotateZ(-1.4deg)' }
                 : {
                     x: dashX,
                     y: dashY,
-                    rotateX: dashRotateX,
                     rotateY: dashRotateY,
+                    rotateX: dashRotateX,
+                    rotateZ: -1.4,
                   }
             }
           >
-            <div
-              className="cc-dashboard-frame"
-              role="button"
-              tabIndex={0}
-              aria-label="Inspect full Cosmic Cutz 2.0 interface"
-              onClick={() => setInspectOpen(true)}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' || e.key === ' ') {
-                  e.preventDefault()
-                  setInspectOpen(true)
-                }
-              }}
-            >
-              <div className="cc-window-chrome" aria-hidden="true">
-                <div className="cc-window-dots">
-                  <span />
-                  <span />
-                  <span />
-                </div>
-                <span className="cc-window-title">Cosmic Cutz 2.0 · Local Studio</span>
-                <span className="cc-window-status">
-                  <span className="cc-status-dot" />
-                  Online
-                </span>
-              </div>
+            <div className="cc-dashboard-frame">
               <img
                 src={`${CC_ASSETS}cosmic-dashboard.webp`}
-                alt="Cosmic Cutz 2.0 desktop AI video editing dashboard interface"
+                alt="Cosmic Cutz 2.0 AI video editing studio dashboard"
                 className="cc-dashboard-img"
-                width={994}
-                height={493}
+                width={1376}
+                height={768}
                 loading="lazy"
                 decoding="async"
               />
             </div>
           </motion.div>
 
-          {/* Pop-Out 1 (Bottom-Left): Real cropped Recent Project card */}
+          {/* Staggered Floating Pill 1: Upper-Left tilted Auto-Clip */}
           <motion.div
-            className={`cc-popout cc-popout--left${
-              activeModule === 'monitor' ? ' is-highlighted' : ''
-            }`}
+            className="cc-float-pill cc-float-pill--autoclip"
             aria-hidden="true"
-            style={prefersReducedMotion ? undefined : { x: leftPopX, y: leftPopY }}
+            style={prefersReducedMotion ? undefined : { x: pillAutoX, y: pillAutoY }}
           >
-            <img
-              src={`${CC_ASSETS}card-recent-project.webp`}
-              alt=""
-              className="cc-popout-img"
-              loading="lazy"
-              decoding="async"
-            />
+            <div className="cc-float-pill-inner">
+              <span className="cc-float-badge cc-float-badge--violet">
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                  <circle cx="6" cy="6.2" r="2.1" />
+                  <circle cx="6" cy="13.8" r="2.1" />
+                  <path d="m16 5.5-8.4 6.6M8 8.3 16 14.5" />
+                </svg>
+              </span>
+              <span className="cc-float-label">Auto-Clip</span>
+            </div>
           </motion.div>
 
-          {/* Pop-Out 2 (Bottom-Right): Dynamically swaps between extracted authentic tiles */}
+          {/* Staggered Floating Pill 2: Mid-Right tilted Edit Clip */}
           <motion.div
-            className="cc-popout cc-popout--right"
+            className="cc-float-pill cc-float-pill--editclip"
             aria-hidden="true"
-            style={prefersReducedMotion ? undefined : { x: rightPopX, y: rightPopY }}
+            style={prefersReducedMotion ? undefined : { x: pillEditX, y: pillEditY }}
           >
-            <AnimatePresence mode="wait">
-              <motion.img
-                key={currentMod.popoutSrc}
-                src={currentMod.popoutSrc}
-                alt=""
-                className="cc-popout-img"
-                initial={prefersReducedMotion ? false : { opacity: 0.35, scale: 0.96 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={prefersReducedMotion ? undefined : { opacity: 0.35, scale: 0.96 }}
-                transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-                loading="lazy"
-                decoding="async"
-              />
-            </AnimatePresence>
+            <div className="cc-float-pill-inner">
+              <span className="cc-float-badge cc-float-badge--emerald">
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                  <rect x="3" y="4.5" width="14" height="11" rx="2.4" />
+                  <path d="M7.5 4.5v11M12.5 4.5v11M3 10h14" />
+                </svg>
+              </span>
+              <span className="cc-float-label">Edit Clip</span>
+            </div>
+          </motion.div>
+
+          {/* Staggered Floating Pill 3: Bottom-Left tilted Export */}
+          <motion.div
+            className="cc-float-pill cc-float-pill--export"
+            aria-hidden="true"
+            style={prefersReducedMotion ? undefined : { x: pillExportX, y: pillExportY }}
+          >
+            <div className="cc-float-pill-inner">
+              <span className="cc-float-badge cc-float-badge--amber">
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M10 13V4.5M6.8 7.5 10 4.3l3.2 3.2" />
+                  <path d="M4.2 13v1.8a1.4 1.4 0 0 0 1.4 1.4h8.8a1.4 1.4 0 0 0 1.4-1.4V13" />
+                </svg>
+              </span>
+              <span className="cc-float-label">Export</span>
+            </div>
           </motion.div>
         </motion.div>
       </div>
-
-      {/* Interactive Full-Resolution Studio Inspector Modal */}
-      {inspectOpen && (
-        <div
-          className="cc-modal-backdrop"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="cc-modal-title"
-          onClick={() => setInspectOpen(false)}
-        >
-          <div className="cc-modal-shell" onClick={(e) => e.stopPropagation()}>
-            <div className="cc-modal-header">
-              <div>
-                <p className="cc-modal-kicker">Cosmic Cutz 2.0 · Local AI Studio</p>
-                <h3 id="cc-modal-title" className="cc-modal-title">
-                  Create. Clip. Edit. Share. — Desktop Architecture
-                </h3>
-              </div>
-              <button
-                type="button"
-                className="cc-modal-close"
-                aria-label="Close Cosmic Cutz preview"
-                onClick={() => setInspectOpen(false)}
-              >
-                <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
-                  <path d="M4.5 4.5 13.5 13.5M13.5 4.5 4.5 13.5" />
-                </svg>
-              </button>
-            </div>
-
-            <div className="cc-modal-frame">
-              <img
-                src={`${CC_ASSETS}cosmic-dashboard.webp`}
-                alt="Full Cosmic Cutz 2.0 desktop dashboard showcase"
-                className="cc-modal-img"
-              />
-            </div>
-
-            <div className="cc-modal-footer">
-              <p className="cc-modal-note">
-                Built with on-device GPU telemetry, offline Parakeet TDT captioning, RTMP live
-                ingest, auto-clipping, and 4K local export.
-              </p>
-              <a
-                href="#projects"
-                className="cc-modal-link"
-                onClick={() => setInspectOpen(false)}
-              >
-                View teaser reel above
-              </a>
-            </div>
-          </div>
-        </div>
-      )}
     </section>
   )
 }
