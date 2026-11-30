@@ -11,6 +11,7 @@ import { MarkerHighlight } from './MarkerHighlight'
 import { TextRepel } from './TextRepel'
 import { WhatIDoSection } from './WhatIDoSection'
 import { SelectedWorkSection } from '../projects/SelectedWorkSection'
+import { CosmicCutzSection } from '../cosmic-cutz/CosmicCutzSection'
 import { MoodSpire } from '../footer/MoodSpire'
 
 const ASSETS = `${import.meta.env.BASE_URL}assets/`
@@ -410,6 +411,11 @@ export function About() {
       <SelectedWorkSection onNavigateContact={() => navigateToId('contact')} />
 
       {/* =======================================================
+          COSMIC CUTZ SOFTWARE PROJECT (#cosmic-cutz)
+         ======================================================= */}
+      <CosmicCutzSection />
+
+      {/* =======================================================
           TOOLS & PIPELINE INDEX
          ======================================================= */}
       <section className="studio-tools-section" aria-label="Tools and software">
@@ -471,11 +477,11 @@ export function About() {
                 { legend: 'T', finish: 'solid' },
                 { legend: 'h', finish: 'glass' },
                 { legend: 'a', finish: 'solid' },
-                { legend: 'n', finish: 'solid', color: '#8DB8E8' },
-                { legend: 'k', finish: 'solid', color: '#E36562' },
+                { legend: 'n', finish: 'solid', color: '#7CC4FA' },
+                { legend: 'k', finish: 'solid', color: '#8580F5' },
                 { legend: 'Y', finish: 'solid' },
                 { legend: 'O', finish: 'solid' },
-                { legend: ':)', finish: 'solid', color: '#915AE8' },
+                { legend: ':)', finish: 'solid', color: '#A480FA' },
               ]}
               layout="row"
               background="#ffffff"
@@ -486,9 +492,9 @@ export function About() {
               glow={0.4}
               view={{ rotate: 1, tilt: 14, turn: -2 }}
               colors={{
-                solid: '#EEF1F7',
-                glass: '#1F44FF',
-                ink: '#0A0A0A',
+                solid: '#EEF2FA',
+                glass: '#3B78F2',
+                ink: '#132247',
                 glassInk: '#FFFFFF',
               }}
               advanced={{
