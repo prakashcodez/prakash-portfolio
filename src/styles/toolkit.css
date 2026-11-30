@@ -50,83 +50,126 @@
 
 /* Distant back clouds gently softened into studio canvas at perimeter */
 .toolkit-cloud--back-upper {
-  top: 6%;
-  left: -14%;
-  right: -4%;
+  top: 4%;
+  left: -16%;
+  right: -6%;
   z-index: 0;
-  opacity: 0.84;
-  -webkit-mask-image: radial-gradient(ellipse 68% 62% at 48% 52%, #000 36%, transparent 92%);
-  mask-image: radial-gradient(ellipse 68% 62% at 48% 52%, #000 36%, transparent 92%);
+  opacity: 0.9;
+  -webkit-mask-image: radial-gradient(ellipse 72% 66% at 48% 52%, #000 42%, transparent 94%);
+  mask-image: radial-gradient(ellipse 72% 66% at 48% 52%, #000 42%, transparent 94%);
 }
 
 .toolkit-cloud--back-horizon {
-  bottom: 18%;
-  left: -18%;
-  right: -6%;
+  bottom: 14%;
+  left: -20%;
+  right: -8%;
   z-index: 0;
-  opacity: 0.78;
-  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 48% 52%, #000 36%, transparent 92%);
-  mask-image: radial-gradient(ellipse 70% 60% at 48% 52%, #000 36%, transparent 92%);
+  opacity: 0.88;
+  -webkit-mask-image: radial-gradient(ellipse 74% 64% at 48% 52%, #000 42%, transparent 94%);
+  mask-image: radial-gradient(ellipse 74% 64% at 48% 52%, #000 42%, transparent 94%);
+}
+
+.toolkit-cloud--back-base {
+  bottom: 0%;
+  left: -16%;
+  right: -10%;
+  z-index: 1;
+  opacity: 0.92;
+  -webkit-mask-image:
+    linear-gradient(to top, transparent 0%, #000 22%, #000 100%),
+    radial-gradient(ellipse 78% 72% at 50% 54%, #000 48%, transparent 96%);
+  mask-image:
+    linear-gradient(to top, transparent 0%, #000 22%, #000 100%),
+    radial-gradient(ellipse 78% 72% at 50% 54%, #000 48%, transparent 96%);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
 }
 
 .toolkit-cloud--mid-left {
-  left: -20%;
+  left: -22%;
+  top: 24%;
+  width: 56%;
+  z-index: 1;
+  opacity: 0.84;
+  -webkit-mask-image: radial-gradient(ellipse 72% 68% at 48% 52%, #000 38%, transparent 94%);
+  mask-image: radial-gradient(ellipse 72% 68% at 48% 52%, #000 38%, transparent 94%);
+}
+
+.toolkit-cloud--mid-right {
+  right: -16%;
   top: 28%;
   width: 50%;
   z-index: 1;
-  opacity: 0.72;
-  -webkit-mask-image: radial-gradient(ellipse 68% 64% at 48% 52%, #000 32%, transparent 92%);
-  mask-image: radial-gradient(ellipse 68% 64% at 48% 52%, #000 32%, transparent 92%);
+  opacity: 0.82;
+  -webkit-mask-image: radial-gradient(ellipse 72% 68% at 50% 52%, #000 38%, transparent 94%);
+  mask-image: radial-gradient(ellipse 72% 68% at 50% 52%, #000 38%, transparent 94%);
 }
 
-/* Smaller, opaque-top foreground clouds placed low & wide so rock & boots stay 100% clear; bottom fades softly */
+/* Dense opaque-top foreground clouds framing left & right flanks around lower rock tip */
 .toolkit-cloud--front-left {
   left: -12%;
-  bottom: -14%;
-  width: 44%;
+  bottom: -4%;
+  width: 50%;
   z-index: 4;
   opacity: 1;
   -webkit-mask-image:
-    linear-gradient(to top, transparent 0%, rgba(0, 0, 0, 0.85) 26%, #000 44%, #000 100%),
-    linear-gradient(to right, transparent 0%, #000 14%, #000 84%, transparent 100%);
+    linear-gradient(to top, transparent 0%, rgba(0, 0, 0, 0.88) 22%, #000 40%, #000 100%),
+    linear-gradient(to right, transparent 0%, #000 12%, #000 88%, transparent 100%);
   mask-image:
-    linear-gradient(to top, transparent 0%, rgba(0, 0, 0, 0.85) 26%, #000 44%, #000 100%),
-    linear-gradient(to right, transparent 0%, #000 14%, #000 84%, transparent 100%);
+    linear-gradient(to top, transparent 0%, rgba(0, 0, 0, 0.88) 22%, #000 40%, #000 100%),
+    linear-gradient(to right, transparent 0%, #000 12%, #000 88%, transparent 100%);
   -webkit-mask-composite: source-in;
   mask-composite: intersect;
 }
 
 .toolkit-cloud--front-right {
-  right: -6%;
-  bottom: -12%;
-  width: 44%;
+  right: -8%;
+  bottom: -4%;
+  width: 48%;
   z-index: 4;
   opacity: 1;
   -webkit-mask-image:
-    linear-gradient(to top, transparent 0%, rgba(0, 0, 0, 0.85) 26%, #000 44%, #000 100%),
-    linear-gradient(to left, transparent 0%, #000 16%, #000 84%, transparent 100%);
+    linear-gradient(to top, transparent 0%, rgba(0, 0, 0, 0.88) 22%, #000 40%, #000 100%),
+    linear-gradient(to left, transparent 0%, #000 14%, #000 88%, transparent 100%);
   mask-image:
-    linear-gradient(to top, transparent 0%, rgba(0, 0, 0, 0.85) 26%, #000 44%, #000 100%),
-    linear-gradient(to left, transparent 0%, #000 16%, #000 84%, transparent 100%);
+    linear-gradient(to top, transparent 0%, rgba(0, 0, 0, 0.88) 22%, #000 40%, #000 100%),
+    linear-gradient(to left, transparent 0%, #000 14%, #000 88%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+
+/* Dense cumulus floor bank filling the trough beneath the left/center rock tip */
+.toolkit-cloud--below-bank {
+  left: -8%;
+  width: 82%;
+  bottom: -14%;
+  z-index: 4;
+  opacity: 0.96;
+  -webkit-mask-image:
+    linear-gradient(to top, transparent 0%, rgba(0, 0, 0, 0.88) 22%, #000 40%, #000 100%),
+    radial-gradient(ellipse 84% 78% at 50% 48%, #000 62%, transparent 98%);
+  mask-image:
+    linear-gradient(to top, transparent 0%, rgba(0, 0, 0, 0.88) 22%, #000 40%, #000 100%),
+    radial-gradient(ellipse 84% 78% at 50% 48%, #000 62%, transparent 98%);
   -webkit-mask-composite: source-in;
   mask-composite: intersect;
 }
 
 /* Uploaded slim low-height clouds gliding right in front of the bottom cliff rock tip */
 .toolkit-cloud--below-cumulus {
-  left: 16%;
-  width: 58%;
-  bottom: -6%;
+  left: 14%;
+  width: 60%;
+  bottom: -4%;
   z-index: 5;
   opacity: 1;
-  -webkit-mask-image: linear-gradient(to top, transparent 0%, rgba(0, 0, 0, 0.9) 24%, #000 42%, #000 100%);
-  mask-image: linear-gradient(to top, transparent 0%, rgba(0, 0, 0, 0.9) 24%, #000 42%, #000 100%);
+  -webkit-mask-image: linear-gradient(to top, transparent 0%, rgba(0, 0, 0, 0.92) 22%, #000 38%, #000 100%);
+  mask-image: linear-gradient(to top, transparent 0%, rgba(0, 0, 0, 0.92) 22%, #000 38%, #000 100%);
 }
 
 .toolkit-cloud--below-ribbon {
-  left: 10%;
-  width: 72%;
-  bottom: -11%;
+  left: 4%;
+  width: 80%;
+  bottom: -10%;
   z-index: 5;
   opacity: 1;
 }
@@ -540,25 +583,31 @@
 
   .toolkit-cloud--front-left {
     left: -10%;
-    bottom: -12%;
-    width: 46%;
+    bottom: -4%;
+    width: 52%;
   }
 
   .toolkit-cloud--front-right {
     right: -10%;
-    bottom: -10%;
-    width: 46%;
+    bottom: -4%;
+    width: 50%;
+  }
+
+  .toolkit-cloud--below-bank {
+    left: -8%;
+    width: 86%;
+    bottom: -13%;
   }
 
   .toolkit-cloud--below-cumulus {
-    left: 15%;
-    width: 62%;
-    bottom: -5%;
+    left: 14%;
+    width: 64%;
+    bottom: -3%;
   }
 
   .toolkit-cloud--below-ribbon {
-    left: 8%;
-    width: 78%;
+    left: 4%;
+    width: 84%;
     bottom: -9%;
   }
 

@@ -368,3 +368,14 @@ Reworked hero composition around `heroref.png` with `astroutgif.gif`, split pear
   - Playwright `verify_site.py`: `overflow_desktop: False`, `overflow_tablet: False`, `overflow_mobile: False`, `summary_open: True`, `summary_closed: True`, `console_errs: []`, `page_errs: []`, `req_fails: []`; visual inspection confirmed clean layering on desktop (`toolkit_desktop.png`, `toolkit_diorama_zoom.png`), tablet (`toolkit_tablet.png`), and mobile (`toolkit_mobile.png`).
 - **Remaining Work**:
   - Add final `Prakash-A-Resume.pdf` under `public/assets/resume/` (or set `VITE_RESUME_URL`), wire `VITE_COSMIC_AE_CHANNEL_URL`, real `#contact` links, and deploy to GitHub Pages / Vercel when ready.
+
+### Denser Multi-Plane Clouds & Scroll Depth in `#toolkit`
+- **Changes**:
+  - Added three additional cloud depth layers in `src/components/tools/CreativeToolkitSection.tsx` and `src/styles/toolkit.css`: `.toolkit-cloud--back-base` (`clouds/bank-a.webp`, `z-index: 1`), `.toolkit-cloud--mid-right` (`clouds/cloud-05.webp`, `z-index: 1`), and `.toolkit-cloud--below-bank` (`clouds/bank-b.webp`, `z-index: 4`), and tightened flanking/below-rock positioning (`bottom: -4%` to `-14%`, wider mobile scales) so the lower cliff rock tip rests in a full dense cloud sea while keeping boots and grass clear.
+  - Increased scroll parallax displacement and added opposing horizontal `scrollYProgress` cross-drift across back, mid, flanking, and below-rock planes so scrolling on touchscreens moves depth layers visibly without accelerometer permissions.
+- **Verification**:
+  - `npx tsc --noEmit`: 0 errors.
+  - `npx vite build`: `✓ built in 3.50s` (`488` modules; `dist/index.html` `1.50 kB`, `dist/assets/index-DXeTD6ZS.css` `80.64 kB`, `dist/assets/index-Co6pwRFh.js` `1,138.21 kB`).
+  - Playwright `verify_site.py`: `overflow_desktop: False`, `overflow_tablet: False`, `overflow_mobile: False`, `summary_open: True`, `summary_closed: True`, `console_errs: []`, `page_errs: []`, `req_fails: []`; visually inspected updated `toolkit_desktop.png`, `toolkit_diorama_zoom.png`, `toolkit_tablet.png`, and `toolkit_mobile.png`.
+- **Remaining Work**:
+  - Optionally enable scroll-driven depth cross-drift and touch-pan support on `#home`, `#projects`, and `#cosmic-cutz` for mobile parity; add final `Prakash-A-Resume.pdf`, `VITE_COSMIC_AE_CHANNEL_URL`, and real `#contact` links.

@@ -137,18 +137,32 @@ export function CreativeToolkitSection() {
     offset: ['start end', 'end start'],
   })
 
-  // Parallax Plane 0: Distant sky clouds behind everything
-  const cloudBackX = useTransform(springX, [-1, 1], [-8, 8])
+  // Parallax Plane 0: Distant sky clouds behind everything (pointer + scroll depth & drift)
+  const cloudBackPtrX = useTransform(springX, [-1, 1], [-8, 8])
+  const cloudBackScrollX = useTransform(scrollYProgress, [0, 1], [6, -6])
+  const cloudBackX = useTransform([cloudBackPtrX, cloudBackScrollX], ([p, s]: number[]) =>
+    prefersReducedMotion ? 0 : p + s,
+  )
   const cloudBackPtrY = useTransform(springY, [-1, 1], [-5, 5])
-  const cloudBackScrollY = useTransform(scrollYProgress, [0, 1], [10, -10])
+  const cloudBackScrollY = useTransform(scrollYProgress, [0, 1], [14, -14])
   const cloudBackY = useTransform([cloudBackPtrY, cloudBackScrollY], ([p, s]: number[]) =>
     prefersReducedMotion ? 0 : p + s,
   )
 
   // Parallax Plane 1: Mid-depth drifting clouds & orbital halo ring
-  const cloudMidX = useTransform(springX, [-1, 1], [-15, 15])
+  const cloudMidPtrX = useTransform(springX, [-1, 1], [-15, 15])
+  const cloudMidScrollX = useTransform(scrollYProgress, [0, 1], [-8, 8])
+  const cloudMidX = useTransform([cloudMidPtrX, cloudMidScrollX], ([p, s]: number[]) =>
+    prefersReducedMotion ? 0 : p + s,
+  )
+  const cloudMidRightPtrX = useTransform(springX, [-1, 1], [-17, 17])
+  const cloudMidRightScrollX = useTransform(scrollYProgress, [0, 1], [8, -8])
+  const cloudMidRightX = useTransform(
+    [cloudMidRightPtrX, cloudMidRightScrollX],
+    ([p, s]: number[]) => (prefersReducedMotion ? 0 : p + s),
+  )
   const cloudMidPtrY = useTransform(springY, [-1, 1], [-9, 9])
-  const cloudMidScrollY = useTransform(scrollYProgress, [0, 1], [16, -16])
+  const cloudMidScrollY = useTransform(scrollYProgress, [0, 1], [22, -22])
   const cloudMidY = useTransform([cloudMidPtrY, cloudMidScrollY], ([p, s]: number[]) =>
     prefersReducedMotion ? 0 : p + s,
   )
@@ -156,23 +170,54 @@ export function CreativeToolkitSection() {
   // Parallax Plane 2: Enlarged animated Astronaut GIF (feet & floating rock fully clear)
   const astroX = useTransform(springX, [-1, 1], [-22, 22])
   const astroPtrY = useTransform(springY, [-1, 1], [-12, 12])
-  const astroScrollY = useTransform(scrollYProgress, [0, 1], [22, -22])
+  const astroScrollY = useTransform(scrollYProgress, [0, 1], [26, -26])
   const astroY = useTransform([astroPtrY, astroScrollY], ([p, s]: number[]) =>
     prefersReducedMotion ? 0 : p + s,
   )
 
-  // Parallax Plane 3: Compact opaque foreground flanking & below-rock parallax clouds
-  const cloudFrontLeftX = useTransform(springX, [-1, 1], [-28, 28])
-  const cloudFrontRightX = useTransform(springX, [-1, 1], [-32, 32])
-  const cloudBelowCumulusX = useTransform(springX, [-1, 1], [-40, 40])
-  const cloudBelowRibbonX = useTransform(springX, [-1, 1], [-48, 48])
+  // Parallax Plane 3 & 4: Dense opaque foreground flanking & below-rock parallax clouds
+  const cloudFrontLeftPtrX = useTransform(springX, [-1, 1], [-28, 28])
+  const cloudFrontLeftScrollX = useTransform(scrollYProgress, [0, 1], [-11, 11])
+  const cloudFrontLeftX = useTransform(
+    [cloudFrontLeftPtrX, cloudFrontLeftScrollX],
+    ([p, s]: number[]) => (prefersReducedMotion ? 0 : p + s),
+  )
+
+  const cloudFrontRightPtrX = useTransform(springX, [-1, 1], [-32, 32])
+  const cloudFrontRightScrollX = useTransform(scrollYProgress, [0, 1], [11, -11])
+  const cloudFrontRightX = useTransform(
+    [cloudFrontRightPtrX, cloudFrontRightScrollX],
+    ([p, s]: number[]) => (prefersReducedMotion ? 0 : p + s),
+  )
+
+  const cloudBelowBankPtrX = useTransform(springX, [-1, 1], [-36, 36])
+  const cloudBelowBankScrollX = useTransform(scrollYProgress, [0, 1], [-12, 12])
+  const cloudBelowBankX = useTransform(
+    [cloudBelowBankPtrX, cloudBelowBankScrollX],
+    ([p, s]: number[]) => (prefersReducedMotion ? 0 : p + s),
+  )
+
+  const cloudBelowCumulusPtrX = useTransform(springX, [-1, 1], [-42, 42])
+  const cloudBelowCumulusScrollX = useTransform(scrollYProgress, [0, 1], [14, -14])
+  const cloudBelowCumulusX = useTransform(
+    [cloudBelowCumulusPtrX, cloudBelowCumulusScrollX],
+    ([p, s]: number[]) => (prefersReducedMotion ? 0 : p + s),
+  )
+
+  const cloudBelowRibbonPtrX = useTransform(springX, [-1, 1], [-50, 50])
+  const cloudBelowRibbonScrollX = useTransform(scrollYProgress, [0, 1], [-15, 15])
+  const cloudBelowRibbonX = useTransform(
+    [cloudBelowRibbonPtrX, cloudBelowRibbonScrollX],
+    ([p, s]: number[]) => (prefersReducedMotion ? 0 : p + s),
+  )
+
   const cloudFrontPtrY = useTransform(springY, [-1, 1], [-15, 15])
-  const cloudFrontScrollY = useTransform(scrollYProgress, [0, 1], [26, -26])
+  const cloudFrontScrollY = useTransform(scrollYProgress, [0, 1], [38, -38])
   const cloudFrontY = useTransform([cloudFrontPtrY, cloudFrontScrollY], ([p, s]: number[]) =>
     prefersReducedMotion ? 0 : p + s,
   )
-  const cloudBelowPtrY = useTransform(springY, [-1, 1], [-19, 19])
-  const cloudBelowScrollY = useTransform(scrollYProgress, [0, 1], [34, -34])
+  const cloudBelowPtrY = useTransform(springY, [-1, 1], [-20, 20])
+  const cloudBelowScrollY = useTransform(scrollYProgress, [0, 1], [48, -48])
   const cloudBelowY = useTransform([cloudBelowPtrY, cloudBelowScrollY], ([p, s]: number[]) =>
     prefersReducedMotion ? 0 : p + s,
   )
@@ -252,7 +297,21 @@ export function CreativeToolkitSection() {
               />
             </motion.div>
 
-            {/* Plane 1: Mid-depth drifting cloud & feathered Nano Banana orbital vortex */}
+            <motion.div
+              className="toolkit-cloud toolkit-cloud--back-base"
+              aria-hidden="true"
+              style={prefersReducedMotion ? undefined : { x: cloudBackX, y: cloudBackY }}
+            >
+              <img
+                src={`${BASE_ASSETS}clouds/bank-a.webp`}
+                alt=""
+                className="toolkit-cloud-img"
+                loading="lazy"
+                decoding="async"
+              />
+            </motion.div>
+
+            {/* Plane 1: Mid-depth drifting clouds & feathered Nano Banana orbital vortex */}
             <motion.div
               className="toolkit-cloud toolkit-cloud--mid-left"
               aria-hidden="true"
@@ -260,6 +319,20 @@ export function CreativeToolkitSection() {
             >
               <img
                 src={`${BASE_ASSETS}clouds/bank-a.webp`}
+                alt=""
+                className="toolkit-cloud-img"
+                loading="lazy"
+                decoding="async"
+              />
+            </motion.div>
+
+            <motion.div
+              className="toolkit-cloud toolkit-cloud--mid-right"
+              aria-hidden="true"
+              style={prefersReducedMotion ? undefined : { x: cloudMidRightX, y: cloudMidY }}
+            >
+              <img
+                src={`${BASE_ASSETS}clouds/cloud-05.webp`}
                 alt=""
                 className="toolkit-cloud-img"
                 loading="lazy"
@@ -351,6 +424,21 @@ export function CreativeToolkitSection() {
             >
               <img
                 src={`${BASE_ASSETS}clouds/cloud-01.webp`}
+                alt=""
+                className="toolkit-cloud-img"
+                loading="lazy"
+                decoding="async"
+              />
+            </motion.div>
+
+            {/* Foreground floor bank filling the lower-left trough beneath the crystal rock */}
+            <motion.div
+              className="toolkit-cloud toolkit-cloud--below-bank"
+              aria-hidden="true"
+              style={prefersReducedMotion ? undefined : { x: cloudBelowBankX, y: cloudFrontY }}
+            >
+              <img
+                src={`${BASE_ASSETS}clouds/bank-b.webp`}
                 alt=""
                 className="toolkit-cloud-img"
                 loading="lazy"
