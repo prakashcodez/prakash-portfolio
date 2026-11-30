@@ -5,6 +5,7 @@ import { loadVideoCatalog } from '../../lib/videoCatalog'
 import type { EditingWorkItem, VideoCatalogPayload, WorkCategory } from '../../types/video'
 import { WorkTheaterModal } from './WorkTheaterModal'
 import { WorkVideoCard } from './WorkVideoCard'
+import { MoreEditsCard } from './MoreEditsCard'
 
 interface SelectedWorkSectionProps {
   onNavigateContact: () => void
@@ -191,6 +192,29 @@ export function SelectedWorkSection({ onNavigateContact }: SelectedWorkSectionPr
                   reducedMotion={prefersReducedMotion}
                 />
               ))}
+              <MoreEditsCard
+                key="more-edits-loading"
+                layoutVariant={
+                  visibleItems.length % 3 === 1
+                    ? 'span2'
+                    : visibleItems.length % 3 === 2
+                      ? 'span1'
+                      : 'full'
+                }
+                reducedMotion={prefersReducedMotion}
+                actionLabel={
+                  catalog.channelUrl
+                    ? 'More edits loading — visit Cosmic AE YouTube channel'
+                    : 'More edits loading — jump to contact section'
+                }
+                onAction={() => {
+                  if (catalog.channelUrl) {
+                    window.open(catalog.channelUrl, '_blank', 'noopener,noreferrer')
+                  } else {
+                    onNavigateContact()
+                  }
+                }}
+              />
             </AnimatePresence>
           </div>
         </LayoutGroup>
