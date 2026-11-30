@@ -543,13 +543,13 @@ export function Hero() {
               label="Download Resume"
               icon="download"
               variant="secondary"
-              furColor="#F4F7FF"
-              tipColor="#FFFFFF"
-              textColor="#0F1E42"
-              sheen={82}
-              tipLight={118}
-              shadow={18}
-              glow={28}
+              furColor="#7154B6"
+              tipColor="#E4D8FF"
+              textColor="#FFFFFF"
+              sheen={95}
+              tipLight={105}
+              shadow={34}
+              glow={26}
               onClick={handleDownloadResume}
             />
           </>

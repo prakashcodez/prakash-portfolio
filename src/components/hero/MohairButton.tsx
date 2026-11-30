@@ -51,6 +51,9 @@ const BRUSH_MAX = 1.6
 const PLAY_TRIANGLE_PATH =
   'M7.6 4.8C6.3 4.05 4.7 4.98 4.7 6.48V17.52C4.7 19.02 6.3 19.95 7.6 19.2L17.4 13.68C18.72 12.93 18.72 11.07 17.4 10.32L7.6 4.8Z'
 
+const RESUME_DOWNLOAD_PATH =
+  'M6.4 2.6h7.4l4.8 4.8v12.2a2 2 0 0 1-2 2H6.4a2 2 0 0 1-2-2V4.6a2 2 0 0 1 2-2Zm4.1 6.7a.8.8 0 0 0-.8.8v3.7H7.8a.6.6 0 0 0-.45 1l3.65 4.05a.7.7 0 0 0 1 0l3.65-4.05a.6.6 0 0 0-.45-1h-1.9v-3.7a.8.8 0 0 0-.8-.8h-2Z'
+
 export interface MohairButtonProps {
   label?: string
   icon?: 'play' | 'download'
@@ -988,22 +991,11 @@ export function MohairButton({
       labelCtx.translate(iconLeft * scale, iconTop * scale)
       labelCtx.scale((iconSize * scale) / 24, (iconSize * scale) / 24)
       if (propsRef.current.icon === 'download') {
-        labelCtx.lineWidth = 2.6
-        labelCtx.lineCap = 'round'
-        labelCtx.lineJoin = 'round'
-        labelCtx.beginPath()
-        labelCtx.moveTo(12, 4.2)
-        labelCtx.lineTo(12, 14.6)
-        labelCtx.moveTo(7.6, 10.8)
-        labelCtx.lineTo(12, 15.3)
-        labelCtx.lineTo(16.4, 10.8)
-        labelCtx.moveTo(4.8, 16.4)
-        labelCtx.lineTo(4.8, 18.5)
-        labelCtx.quadraticCurveTo(4.8, 19.7, 6.0, 19.7)
-        labelCtx.lineTo(18.0, 19.7)
-        labelCtx.quadraticCurveTo(19.2, 19.7, 19.2, 18.5)
-        labelCtx.lineTo(19.2, 16.4)
-        labelCtx.stroke()
+        if (typeof Path2D !== 'undefined') {
+          labelCtx.fill(new Path2D(RESUME_DOWNLOAD_PATH), 'evenodd')
+        } else {
+          labelCtx.fillRect(5, 3, 14, 18)
+        }
       } else if (typeof Path2D !== 'undefined') {
         labelCtx.fill(new Path2D(PLAY_TRIANGLE_PATH))
       } else {

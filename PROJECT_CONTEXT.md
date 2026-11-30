@@ -236,3 +236,20 @@ Reworked hero composition around `heroref.png` with `astroutgif.gif`, split pear
   - Headless Chrome Playwright across `1440×900`, `768×1024`, and `390×844` verified `overflow=False` (`scrollW === innerW` on all three), `ERRORS: NONE`, and visual confirmation of Hero white `Download Resume` Mohair button, Selected Work coding astronaut + glassmorphic centered play button without scrubber/sound controls, and footer `MoodSpire` `thank / you / ♥ / :)` 3D keycaps.
 - **Remaining Work**:
   - Add final `Prakash-A-Resume.pdf` under `public/assets/resume/` (or set `VITE_RESUME_URL`), wire `VITE_COSMIC_AE_CHANNEL_URL`, real `#contact` links, upcoming before/after section, and obtain owner approval before publishing.
+
+### 2026-11-30 — Antigravity · Astronaut Boot Purple `Download Resume` CTA, Solid White/Blue Optically Centered Play Button, `TextRepel` on Section Headings & Coding Astronaut Placement Polish
+
+- **Decisions & Changes**:
+  - **Hero `Download Resume` Mohair CTA (`src/components/hero/Hero.tsx`, `src/components/hero/MohairButton.tsx`, `src/components/shared/Icons.tsx`)**:
+    - Sampled the Hero astronaut's boot purple palette directly from `public/assets/astronaut/astronaut-static.webp` (`#7154B6` base fur, `#E4D8FF` lavender tips, `#FFFFFF` ink) and updated `DownloadIcon` + `RESUME_DOWNLOAD_PATH` in `MohairButton` to a solid even-odd resume page with downward download arrow cutout so it stays crisp inside mohair fur strands.
+  - **Kinetic `TextRepel` across major headings (`src/components/about/WhatIDoSection.tsx`, `src/components/projects/SelectedWorkSection.tsx`)**:
+    - Applied `TextRepel` (matching `Making every frame count.`) to `What I Do?` (`highlightWord="Do"`) and `Selected work.` (`highlightWord="work"`).
+  - **Coding astronaut sizing & placement (`src/styles/projects.css`)**:
+    - Enlarged `.projects-astronaut-stage` (`clamp(146px, 15.5vw, 196px)` on desktop, `112px` on mobile) and lowered it slightly (`margin-bottom: -24px`, bottom-aligned in `.projects-header-aside`) while keeping `Selected work.` clearly dominant.
+  - **Solid white + blue optically centered play button (`src/components/projects/WorkVideoCard.tsx`, `src/styles/projects.css`)**:
+    - Removed translucent glassmorphism from `.work-play-btn`, restored a solid white `#ffffff` `54px` circle with bright `#1477f5` blue play triangle, and replaced the off-center transform with balanced optical path geometry (`M8.05 5.95 ... l9.15 5.26`, zero `translateX`).
+- **Verification**:
+  - `npx tsc --noEmit`: `0` errors; `npx vite build`: `✓ built in 3.58s` (`483` modules; `dist/assets/index-CnvQvTA9.css` `66.31 kB`, `dist/assets/index--VzXelyl.js` `1,099.03 kB`).
+  - Headless Chrome Playwright across `1440×900`, `768×1024`, and `390×844` verified `overflow=False` (`scrollW === innerW`), `ERRORS: NONE`, boot-purple `Download Resume` button with solid resume-download icon, `TextRepel` headings on `What I Do?` and `Selected work.`, enlarged/lowered coding astronaut, and zoomed crop verification of the centered blue-on-white `.work-play-btn`.
+- **Remaining Work**:
+  - Add final `Prakash-A-Resume.pdf` under `public/assets/resume/` (or set `VITE_RESUME_URL`), wire `VITE_COSMIC_AE_CHANNEL_URL`, real `#contact` links, upcoming before/after section, and obtain owner approval before publishing.

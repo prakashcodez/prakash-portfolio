@@ -3,6 +3,7 @@ import { AnimatePresence, LayoutGroup, motion, useReducedMotion } from 'motion/r
 import { DEFAULT_VIDEO_CATALOG, WORK_FILTERS } from '../../data/selectedWork'
 import { loadVideoCatalog } from '../../lib/videoCatalog'
 import type { EditingWorkItem, VideoCatalogPayload, WorkCategory } from '../../types/video'
+import { TextRepel } from '../about/TextRepel'
 import { WorkTheaterModal } from './WorkTheaterModal'
 import { WorkVideoCard } from './WorkVideoCard'
 import { MoreEditsCard } from './MoreEditsCard'
@@ -55,51 +56,17 @@ export function SelectedWorkSection({ onNavigateContact }: SelectedWorkSectionPr
         <motion.div className="projects-header-row" {...revealProps}>
           <div className="projects-heading-group">
             <span className="projects-kicker-dash" aria-hidden="true" />
-            <h2 id="projects-heading" className="projects-heading">
-              Selected{' '}
-              <span className="projects-heading-accent">
-                work.
-                <svg
-                  className="projects-heading-underline"
-                  viewBox="0 0 128 14"
-                  fill="none"
-                  aria-hidden="true"
-                >
-                  <path
-                    d="M3 9.4C36 4.2 84 2.8 124 5.8"
-                    stroke="url(#projects-underline-grad)"
-                    strokeWidth="4"
-                    strokeLinecap="round"
-                  />
-                  <defs>
-                    <linearGradient
-                      id="projects-underline-grad"
-                      x1="3"
-                      y1="8"
-                      x2="124"
-                      y2="5"
-                      gradientUnits="userSpaceOnUse"
-                    >
-                      <stop stopColor="#60A5FA" />
-                      <stop offset="1" stopColor="#2563EB" />
-                    </linearGradient>
-                  </defs>
-                </svg>
-                <svg
-                  className="projects-heading-sparks"
-                  viewBox="0 0 28 24"
-                  fill="none"
-                  aria-hidden="true"
-                >
-                  <path
-                    d="M6 12 9 4M14 14l7-6M16 20l9-1"
-                    stroke="#93C5FD"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                  />
-                </svg>
-              </span>
-            </h2>
+            <TextRepel
+              id="projects-heading"
+              className="projects-heading"
+              text="Selected work."
+              highlightWord="work"
+              stiffness={260}
+              damping={22}
+              mass={0.45}
+              strength={15}
+              demo={false}
+            />
             <p className="projects-subtitle">
               A selection of my edits and motion design work.
             </p>

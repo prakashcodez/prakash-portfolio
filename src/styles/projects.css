@@ -74,15 +74,16 @@
 
 .projects-header-aside {
   display: inline-flex;
-  align-items: center;
-  gap: clamp(12px, 2.2vw, 26px);
+  align-items: flex-end;
+  gap: clamp(16px, 2.6vw, 32px);
   flex: 0 0 auto;
 }
 
 .projects-astronaut-stage {
   position: relative;
-  width: clamp(104px, 11vw, 144px);
+  width: clamp(146px, 15.5vw, 196px);
   aspect-ratio: 1;
+  margin-bottom: -24px;
   pointer-events: none;
   user-select: none;
   animation: projects-island-float 5.4s ease-in-out infinite;
@@ -392,49 +393,29 @@
   position: absolute;
   inset: 0;
   margin: auto;
-  width: 56px;
-  height: 56px;
+  width: 54px;
+  height: 54px;
   border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.54);
-  background: linear-gradient(
-    145deg,
-    rgba(255, 255, 255, 0.36) 0%,
-    rgba(219, 234, 254, 0.16) 100%
-  );
-  backdrop-filter: blur(14px) saturate(160%);
-  -webkit-backdrop-filter: blur(14px) saturate(160%);
-  color: #ffffff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.96);
+  background: #ffffff;
+  color: #1477f5;
+  display: grid;
+  place-items: center;
   cursor: pointer;
-  box-shadow:
-    inset 0 1.5px 1.5px rgba(255, 255, 255, 0.72),
-    inset 0 -2px 4px rgba(15, 23, 42, 0.16),
-    0 12px 28px rgba(10, 18, 38, 0.32);
-  transition: transform 180ms ease, background 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.28);
+  transition: transform 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
 }
 
 .work-play-btn svg {
   width: 24px;
   height: 24px;
   display: block;
-  transform: translateX(1px);
-  filter: drop-shadow(0 2px 5px rgba(12, 18, 36, 0.28));
 }
 
 .work-card:hover .work-play-btn {
   transform: scale(1.06);
-  border-color: rgba(255, 255, 255, 0.78);
-  background: linear-gradient(
-    145deg,
-    rgba(255, 255, 255, 0.48) 0%,
-    rgba(219, 234, 254, 0.24) 100%
-  );
-  box-shadow:
-    inset 0 1.5px 1.5px rgba(255, 255, 255, 0.85),
-    inset 0 -2px 4px rgba(15, 23, 42, 0.14),
-    0 16px 32px rgba(20, 119, 245, 0.28);
+  background: #ffffff;
+  box-shadow: 0 14px 32px rgba(20, 119, 245, 0.28);
 }
 
 .work-controls-bar {
@@ -1060,11 +1041,13 @@
 
   .projects-header-aside {
     width: 100%;
+    align-items: flex-end;
     justify-content: space-between;
   }
 
   .projects-astronaut-stage {
-    width: 88px;
+    width: 112px;
+    margin-bottom: -10px;
   }
 
   .projects-filter-bar {

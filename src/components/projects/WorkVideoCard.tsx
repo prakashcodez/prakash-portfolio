@@ -241,7 +241,7 @@ export function WorkVideoCard({
           >
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <path
-                d="M8.6 6.15c0-.77.84-1.25 1.5-.86l9.15 5.36a.98.98 0 0 1 0 1.7l-9.15 5.36c-.66.39-1.5-.09-1.5-.86V6.15Z"
+                d="M8.05 5.95c0-.76.82-1.24 1.48-.86l9.15 5.26a1.02 1.02 0 0 1 0 1.76l-9.15 5.26c-.66.38-1.48-.1-1.48-.86V5.95Z"
                 fill="currentColor"
               />
             </svg>

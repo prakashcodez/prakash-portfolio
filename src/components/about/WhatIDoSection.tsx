@@ -8,6 +8,7 @@ import {
   useTransform,
 } from 'motion/react'
 import { WHAT_I_DO_ITEMS, WHAT_I_DO_SCENE, type WhatIDoItem } from '../../data/whatIDo'
+import { TextRepel } from './TextRepel'
 
 interface WhatIDoSectionProps {
   pointerInteractive: boolean
@@ -260,31 +261,17 @@ export function WhatIDoSection({ pointerInteractive }: WhatIDoSectionProps) {
             <span className="what-i-do-bar what-i-do-bar--sky" />
           </div>
 
-          <h2 id="what-i-do-heading" className="what-i-do-headline">
-            What I{' '}
-            <span className="what-i-do-accent-word">
-              Do?
-              <svg
-                className="what-i-do-underline"
-                viewBox="0 0 116 14"
-                fill="none"
-                aria-hidden="true"
-              >
-                <path
-                  d="M3 9.8C32 4.1 76 2.6 113 5.2"
-                  stroke="url(#wid-underline-grad)"
-                  strokeWidth="4.2"
-                  strokeLinecap="round"
-                />
-                <defs>
-                  <linearGradient id="wid-underline-grad" x1="3" y1="8" x2="113" y2="5" gradientUnits="userSpaceOnUse">
-                    <stop stopColor="#1477F5" />
-                    <stop offset="1" stopColor="#22D3EE" />
-                  </linearGradient>
-                </defs>
-              </svg>
-            </span>
-          </h2>
+          <TextRepel
+            id="what-i-do-heading"
+            className="what-i-do-headline"
+            text="What I Do?"
+            highlightWord="Do"
+            stiffness={260}
+            damping={22}
+            mass={0.45}
+            strength={15}
+            demo={false}
+          />
 
           <p className="what-i-do-subtitle">
             A mix of editing, design, and creative tech, to bring ideas to life through engaging

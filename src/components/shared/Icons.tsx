@@ -53,22 +53,20 @@ export function PlayTriangle({ className }: { className?: string }) {
   )
 }
 
-/** Crisp download icon for secondary hero Mohair CTA */
+/** Crisp solid resume document with downward arrow cutout for Mohair CTA */
 export function DownloadIcon({ className }: { className?: string }) {
   return (
     <svg
       className={className}
       viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2.4"
-      strokeLinecap="round"
-      strokeLinejoin="round"
+      fill="currentColor"
       aria-hidden="true"
     >
-      <path d="M12 4.2v10.4" />
-      <path d="m7.6 10.8 4.4 4.5 4.4-4.5" />
-      <path d="M4.8 16.4v2.1a1.2 1.2 0 0 0 1.2 1.2h12a1.2 1.2 0 0 0 1.2-1.2v-2.1" />
+      <path
+        fillRule="evenodd"
+        clipRule="evenodd"
+        d="M6.4 2.6h7.4l4.8 4.8v12.2a2 2 0 0 1-2 2H6.4a2 2 0 0 1-2-2V4.6a2 2 0 0 1 2-2Zm4.1 6.7a.8.8 0 0 0-.8.8v3.7H7.8a.6.6 0 0 0-.45 1l3.65 4.05a.7.7 0 0 0 1 0l3.65-4.05a.6.6 0 0 0-.45-1h-1.9v-3.7a.8.8 0 0 0-.8-.8h-2Z"
+      />
     </svg>
   )
 }
