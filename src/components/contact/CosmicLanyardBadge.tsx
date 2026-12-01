@@ -150,6 +150,7 @@ export function CosmicLanyardBadge() {
 
   const stageRef = useRef<HTMLDivElement>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
+  const frontCanvasRef = useRef<HTMLCanvasElement>(null)
   const holderWrapRef = useRef<HTMLDivElement>(null)
   const card3dRef = useRef<HTMLDivElement>(null)
   const sheenFrontRef = useRef<HTMLDivElement>(null)
@@ -167,9 +168,11 @@ export function CosmicLanyardBadge() {
   useEffect(() => {
     const stage = stageRef.current
     const canvas = canvasRef.current
-    if (!stage || !canvas) return
+    const frontCanvas = frontCanvasRef.current
+    if (!stage || !canvas || !frontCanvas) return
     const ctx = canvas.getContext('2d')
-    if (!ctx) return
+    const fctx = frontCanvas.getContext('2d')
+    if (!ctx || !fctx) return
 
     let W = stage.offsetWidth || 460
     let H = stage.offsetHeight || 480
@@ -221,8 +224,8 @@ export function CosmicLanyardBadge() {
     const computeGeom = () => {
       const hW = Math.round(Math.min(224, W * 0.58, H * 0.44))
       const hH = Math.round(hW * (364 / 260))
-      const s = hW / 248
-      const slotY = 26 * s
+      const s = hW / 260
+      const slotY = 18 * s
       const stick = hH - slotY
       const clipLen = 46 * s
       const cx = W / 2
@@ -532,93 +535,110 @@ export function CosmicLanyardBadge() {
       const light = mixColor(cobalt, '#FFFFFF', 0.65)
       const dark = mixColor(cobalt, '#0B1230', 0.48)
 
-      const T = { x: J.x + ux * 0.28 * L, y: J.y + uy * 0.28 * L }
+      // Split ring threads cleanly FROM the jump ring (T) DOWN OVER the card's top border INTO the slot center (Bt = P + down * 3*s)
+      const T = { x: J.x + ux * 0.24 * L, y: J.y + uy * 0.24 * L }
       const cs = Math.cos(ang)
       const sn = Math.sin(ang)
-      const Bt = { x: P.x - sn * 2 * s, y: P.y + cs * 2 * s }
-      const ry = Math.max(4 * s, Math.hypot(Bt.x - T.x, Bt.y - T.y) / 2)
-      const rx = ry * 0.56
-      const ringW = 4.2 * s
+      const Bt = { x: P.x - sn * 3 * s, y: P.y + cs * 3 * s }
+      const ry = Math.max(6 * s, Math.hypot(Bt.x - T.x, Bt.y - T.y) / 2)
+      const rx = Math.max(5.5 * s, ry * 0.48)
+      const ringW = Math.max(3.2, 4.4 * s)
       const ringAng = Math.atan2(Bt.y - T.y, Bt.x - T.x) - Math.PI / 2
 
-      const wire = (a0: number, a1: number) => {
-        ctx.lineCap = 'round'
-        ctx.beginPath()
-        ctx.ellipse(0, 0, rx, ry, 0, a0, a1)
-        ctx.strokeStyle = dark
-        ctx.lineWidth = ringW
-        ctx.stroke()
+      const wire = (target: CanvasRenderingContext2D, a0: number, a1: number, shade: number) => {
+        target.lineCap = 'round'
+        target.beginPath()
+        target.ellipse(0, 0, rx, ry, 0, a0, a1)
+        target.strokeStyle = mixColor(dark, '#0B1230', shade)
+        target.lineWidth = ringW
+        target.stroke()
 
-        ctx.beginPath()
-        ctx.ellipse(0, 0, rx, ry, 0, a0, a1)
-        ctx.strokeStyle = cobalt
-        ctx.lineWidth = ringW * 0.62
-        ctx.stroke()
+        target.beginPath()
+        target.ellipse(0, 0, rx, ry, 0, a0, a1)
+        target.strokeStyle = mixColor(cobalt, '#0B1230', shade * 0.85)
+        target.lineWidth = ringW * 0.62
+        target.stroke()
 
-        ctx.beginPath()
-        ctx.ellipse(0, 0, rx, ry, 0, a0 + 0.14, a1 - 0.14)
-        ctx.strokeStyle = 'rgba(255,255,255,0.75)'
-        ctx.lineWidth = ringW * 0.2
-        ctx.stroke()
+        target.beginPath()
+        target.ellipse(0, 0, rx, ry, 0, a0 + 0.14, a1 - 0.14)
+        target.strokeStyle = `rgba(255,255,255,${(0.78 * (1 - shade)).toFixed(2)})`
+        target.lineWidth = ringW * 0.22
+        target.stroke()
       }
 
+      // Rear shaded right half goes behind the card top edge (on ctx)
       ctx.save()
       ctx.translate((T.x + Bt.x) / 2, (T.y + Bt.y) / 2)
       ctx.rotate(ringAng)
-      wire(-Math.PI / 2, Math.PI / 2)
-      wire(Math.PI / 2, Math.PI * 1.5)
+      wire(ctx, -Math.PI / 2, Math.PI / 2, 0.32)
       ctx.restore()
 
-      ctx.save()
-      ctx.translate(J.x, J.y)
-      ctx.rotate(clipAng)
+      // Front bright left arc + cast shadow sits IN FRONT of card top rim, diving right INTO the recessed slot at Bt (on fctx)
+      fctx.save()
+      fctx.translate((T.x + Bt.x) / 2, (T.y + Bt.y) / 2)
+      fctx.rotate(ringAng)
+      fctx.save()
+      fctx.shadowColor = 'rgba(15, 28, 66, 0.32)'
+      fctx.shadowBlur = 3.2 * s * dpr
+      fctx.shadowOffsetX = 1.6 * s * dpr
+      fctx.shadowOffsetY = 2 * s * dpr
+      wire(fctx, Math.PI / 2, Math.PI * 1.5, 0)
+      fctx.restore()
+      fctx.restore()
+
+      // Draw crimp & jump ring on foreground canvas so clasp sits seamlessly atop strap + split ring
+      fctx.save()
+      fctx.translate(J.x, J.y)
+      fctx.rotate(clipAng)
       const strapW = G.strapW
       const sx = (Sl.x + Sr.x) / 2 - J.x
       const sy = (Sl.y + Sr.y) / 2 - J.y
       const stemLen = Math.hypot(sx, sy) || 1
       const tabLen = Math.min(stemLen, strapW * 0.25)
 
-      ctx.save()
-      ctx.rotate(-clipAng)
-      ctx.rotate(Math.atan2(sy, sx) + Math.PI / 2)
-      ctx.fillStyle = '#232E4B'
-      roundedRect(ctx, -strapW / 2, -tabLen, strapW, tabLen + 0.05 * L, strapW * 0.15)
-      ctx.fill()
-      ctx.restore()
+      fctx.save()
+      fctx.rotate(-clipAng)
+      fctx.rotate(Math.atan2(sy, sx) + Math.PI / 2)
+      fctx.fillStyle = '#232E4B'
+      roundedRect(fctx, -strapW / 2, -tabLen, strapW, tabLen + 0.05 * L, strapW * 0.15)
+      fctx.fill()
+      fctx.restore()
 
-      // Jump ring
-      ctx.lineWidth = 0.036 * L
-      ctx.strokeStyle = dark
-      ctx.beginPath()
-      ctx.ellipse(0, 0.24 * L, 0.055 * L, 0.07 * L, 0, 0, Math.PI * 2)
-      ctx.stroke()
-      ctx.lineWidth = 0.018 * L
-      ctx.strokeStyle = light
-      ctx.beginPath()
-      ctx.ellipse(0, 0.24 * L, 0.055 * L, 0.07 * L, 0, Math.PI * 0.9, Math.PI * 1.65)
-      ctx.stroke()
+      // Jump ring linking crimp cap to split ring
+      fctx.lineWidth = Math.max(2, 0.04 * L)
+      fctx.strokeStyle = dark
+      fctx.beginPath()
+      fctx.ellipse(0, 0.23 * L, 0.062 * L, 0.075 * L, 0, 0, Math.PI * 2)
+      fctx.stroke()
+      fctx.lineWidth = Math.max(1.2, 0.02 * L)
+      fctx.strokeStyle = light
+      fctx.beginPath()
+      fctx.ellipse(0, 0.23 * L, 0.062 * L, 0.075 * L, 0, Math.PI * 0.85, Math.PI * 1.65)
+      fctx.stroke()
 
       // Metal crimp cap
       const cw = strapW * 1.58
-      const ch = 0.24 * L
-      const metal = ctx.createLinearGradient(-cw / 2, 0, cw / 2, 0)
+      const ch = 0.23 * L
+      const metal = fctx.createLinearGradient(-cw / 2, 0, cw / 2, 0)
       metal.addColorStop(0, light)
       metal.addColorStop(0.35, cobalt)
       metal.addColorStop(0.75, '#2550B5')
       metal.addColorStop(1, dark)
-      ctx.fillStyle = metal
-      roundedRect(ctx, -cw / 2, -0.03 * L, cw, ch, 0.06 * L)
-      ctx.fill()
-      ctx.strokeStyle = 'rgba(255,255,255,0.45)'
-      ctx.lineWidth = 0.014 * L
-      roundedRect(ctx, -cw / 2 + 0.03 * L, -0.03 * L + 0.03 * L, cw - 0.06 * L, ch - 0.06 * L, 0.04 * L)
-      ctx.stroke()
-      ctx.restore()
+      fctx.fillStyle = metal
+      roundedRect(fctx, -cw / 2, -0.03 * L, cw, ch, 0.06 * L)
+      fctx.fill()
+      fctx.strokeStyle = 'rgba(255,255,255,0.48)'
+      fctx.lineWidth = Math.max(1, 0.015 * L)
+      roundedRect(fctx, -cw / 2 + 0.03 * L, -0.03 * L + 0.03 * L, cw - 0.06 * L, ch - 0.06 * L, 0.04 * L)
+      fctx.stroke()
+      fctx.restore()
     }
 
     const drawCanvas = (ang: number) => {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
       ctx.clearRect(0, 0, W, H)
+      fctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+      fctx.clearRect(0, 0, W, H)
 
       const left = leftIdx.map((i) => pts[i])
       const right = rightIdx.map((i) => pts[i])
@@ -761,6 +781,8 @@ export function CosmicLanyardBadge() {
       dpr = Math.min(2, window.devicePixelRatio || 1)
       canvas.width = Math.round(W * dpr)
       canvas.height = Math.round(H * dpr)
+      frontCanvas.width = Math.round(W * dpr)
+      frontCanvas.height = Math.round(H * dpr)
       G = computeGeom()
       setSizeBox((prev) => (prev.w === G.hW && prev.h === G.hH ? prev : { w: G.hW, h: G.hH }))
       settle()
@@ -927,7 +949,7 @@ export function CosmicLanyardBadge() {
   const cardH = sizeBox.h
   const scale = cardW / 260
   const px = (v: number) => `${(v * scale).toFixed(2)}px`
-  const slotOffset = 26 * (cardW / 248)
+  const slotOffset = 18 * scale
 
   return (
     <div className="lanyard-badge-root">
@@ -936,6 +958,7 @@ export function CosmicLanyardBadge() {
         className={`lanyard-badge-stage${isDragging ? ' is-dragging' : ''}`}
       >
         <canvas ref={canvasRef} className="lanyard-rope-canvas" aria-hidden="true" />
+        <canvas ref={frontCanvasRef} className="lanyard-front-canvas" aria-hidden="true" />
 
         {/* Hanging DOM 3D Card attached precisely at rope joint P */}
         <div
@@ -955,14 +978,18 @@ export function CosmicLanyardBadge() {
             <div ref={card3dRef} className="lanyard-card-3d">
               {/* FRONT FACE — HoloFlipBadge Design + Waving Astronaut GIF + Punched Frosted Sleeve */}
               <div className="lanyard-face lanyard-face--front" style={{ borderRadius: px(16) }}>
-                <div className="lanyard-sleeve-holes" aria-hidden="true">
-                  <span className="lanyard-hole" />
-                  <span className="lanyard-slot" />
-                  <span className="lanyard-hole" />
+                <div
+                  className="lanyard-sleeve-holes"
+                  style={{ top: px(14), left: px(14), right: px(14), height: px(8) }}
+                  aria-hidden="true"
+                >
+                  <span className="lanyard-hole" style={{ width: px(8), height: px(8) }} />
+                  <span className="lanyard-slot" style={{ width: px(40), height: px(8) }} />
+                  <span className="lanyard-hole" style={{ width: px(8), height: px(8) }} />
                 </div>
                 <div className="lanyard-keyline" style={{ inset: px(6), borderRadius: px(11) }} />
 
-                <div className="lanyard-front-head" style={{ top: px(28), left: px(16), right: px(16) }}>
+                <div className="lanyard-front-head" style={{ top: px(32), left: px(16), right: px(16) }}>
                   <span className="lanyard-card-name" style={{ fontSize: px(15) }}>
                     PRAKASH A
                   </span>
@@ -983,9 +1010,9 @@ export function CosmicLanyardBadge() {
                   className="lanyard-art-window"
                   style={{
                     left: px(14),
-                    top: px(50),
+                    top: px(54),
                     width: px(232),
-                    height: px(168),
+                    height: px(164),
                     borderRadius: px(9),
                   }}
                 >
@@ -1053,14 +1080,18 @@ export function CosmicLanyardBadge() {
               {/* BACK FACE — Merged ID 2 Full-Portrait Card + Holographic Studio Pass (Zero Phone Number) */}
               <div className="lanyard-face lanyard-face--back" style={{ borderRadius: px(16) }}>
                 <div ref={holoBackRef} className="lanyard-holo-foil" aria-hidden="true" />
-                <div className="lanyard-sleeve-holes" aria-hidden="true">
-                  <span className="lanyard-hole" />
-                  <span className="lanyard-slot" />
-                  <span className="lanyard-hole" />
+                <div
+                  className="lanyard-sleeve-holes"
+                  style={{ top: px(14), left: px(14), right: px(14), height: px(8) }}
+                  aria-hidden="true"
+                >
+                  <span className="lanyard-hole" style={{ width: px(8), height: px(8) }} />
+                  <span className="lanyard-slot" style={{ width: px(40), height: px(8) }} />
+                  <span className="lanyard-hole" style={{ width: px(8), height: px(8) }} />
                 </div>
                 <div className="lanyard-keyline" style={{ inset: px(6), borderRadius: px(11) }} />
 
-                <div className="lanyard-back-head" style={{ top: px(28), left: px(16), right: px(16) }}>
+                <div className="lanyard-back-head" style={{ top: px(32), left: px(16), right: px(16) }}>
                   <span className="lanyard-caps-text" style={{ fontSize: px(7.2) }}>
                     CREATOR PASS
                   </span>
@@ -1074,9 +1105,9 @@ export function CosmicLanyardBadge() {
                   className="lanyard-portrait-card"
                   style={{
                     left: px(14),
-                    top: px(50),
+                    top: px(54),
                     width: px(232),
-                    height: px(262),
+                    height: px(258),
                     borderRadius: px(10),
                   }}
                 >
@@ -1103,22 +1134,6 @@ export function CosmicLanyardBadge() {
 
                 <div ref={glareBackRef} className="lanyard-glare" aria-hidden="true" />
                 <div className="lanyard-sleeve-gloss" aria-hidden="true" />
-              </div>
-
-              {/* Dual-face metal lanyard clip gripping top edge at pivot P */}
-              <div
-                className="lanyard-clip-tab"
-                style={{ left: cardW / 2 - (9 * cardW) / 260, top: (-9 * cardW) / 260, width: (18 * cardW) / 260, height: (14 * cardW) / 260 }}
-                aria-hidden="true"
-              >
-                <span className="lanyard-clip-rivet" />
-              </div>
-              <div
-                className="lanyard-clip-tab lanyard-clip-tab--back"
-                style={{ left: cardW / 2 - (9 * cardW) / 260, top: (-9 * cardW) / 260, width: (18 * cardW) / 260, height: (14 * cardW) / 260 }}
-                aria-hidden="true"
-              >
-                <span className="lanyard-clip-rivet" />
               </div>
             </div>
           </div>

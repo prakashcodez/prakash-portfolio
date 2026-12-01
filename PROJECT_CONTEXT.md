@@ -408,3 +408,16 @@ Reworked hero composition around `heroref.png` with `astroutgif.gif`, split pear
   - Playwright `verify_site.py`: `overflow_desktop: False`, `overflow_tablet: False`, `overflow_mobile: False`, `broken_imgs: []`, `phone_leak_count: 0`, empty `console_errs`/`page_errs`/`req_fails`; visually inspected `what_i_do_desktop.png`, `toolkit_desktop.png`, `contact_desktop_front.png`, `contact_desktop_back.png`, and `contact_mobile.png`.
 - **Remaining Work**:
   - Deploy updated `dist/` build to Cloudflare Pages with owner approval; optionally add scroll-driven X/Y parallax cross-drift across upper sections (`#home`, `#projects`, `#cosmic-cutz`) for mobile parity.
+
+### 2026-12-01 — Antigravity · Connected Lanyard Split-Ring Clasp & Contact Mohair Download Resume Button
+- **Changes**:
+  - **Physical hook-to-slot connection (`src/components/contact/CosmicLanyardBadge.tsx`, `src/styles/contact.css`)**:
+    - Unified `slotY` geometry (`18 * (hW / 260)`) directly with `.lanyard-sleeve-holes` (`top: px(14)`, height `px(8)`) so physics pivot `P` sits dead-center inside the recessed oval `.lanyard-slot`.
+    - Removed the detached `.lanyard-clip-tab` overlay and added a synchronized foreground `<canvas className="lanyard-front-canvas">` (`z-index: 6`) that renders the crimp cap, jump ring, and bright front split-ring arc + drop shadow passing over the card top rim directly into the slot while `lanyard-rope-canvas` (`z-index: 1`) renders the rear shaded loop behind the card.
+  - **Fur/Mohair `Download Resume` CTA (`src/components/contact/ContactSection.tsx`, `src/styles/contact.css`)**:
+    - Replaced the flat `.contact-resume-pill` link in `#contact` with `<MohairButton>` (`.contact-resume-mohair`, Cobalt `#3B78F2` fur + `#DCEBFF` tips, `icon="download"`, `download="Prakash-A-Resume.pdf"`) matching Hero and Cosmic Cutz, with `14px 16px` action-row spacing.
+- **Verification**:
+  - `npx tsc --noEmit`: 0 errors; `npx vite build`: `✓ built in 4.32s` (`491` modules; `dist/index.html` `1.50 kB`, `dist/assets/index-DPZ51cw1.css` `90.61 kB`, `dist/assets/index-Dy3q-BjS.js` `1,165.19 kB`).
+  - Playwright `verify_site.py`: `hero_resume_dl: 'Prakash-A-Resume.pdf'`, `pdf_ok` (`200`, `application/pdf`, `958059` bytes), `contact_links.resume_dl: 'Prakash-A-Resume.pdf'`, `overflow_desktop: False`, `overflow_tablet: False`, `overflow_mobile: False`, `broken_imgs: []`, `phone_leak_count: 0`, empty `console_errs`/`page_errs`/`req_fails`; visually inspected `contact_hook_zoom.png`, `contact_cta_zoom.png`, `contact_desktop_front.png`, `contact_desktop_back.png`, and `contact_mobile.png`.
+- **Remaining Work**:
+  - Deploy updated `dist/` build to Cloudflare Pages with owner approval; optionally add scroll-driven X/Y parallax cross-drift across upper sections (`#home`, `#projects`, `#cosmic-cutz`) for mobile parity.

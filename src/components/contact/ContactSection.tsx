@@ -6,11 +6,11 @@ import {
   ArrowUpIcon,
   CheckIcon,
   CopyIcon,
-  DownloadIcon,
   LinkedInIcon,
   MailOutline,
   YouTubeIcon,
 } from '../shared/Icons'
+import { MohairButton } from '../hero/MohairButton'
 import { MoodSpire } from '../footer/MoodSpire'
 import { CosmicLanyardBadge } from './CosmicLanyardBadge'
 
@@ -149,16 +149,21 @@ export function ContactSection({
                   <span>YouTube</span>
                 </a>
 
-                <a
+                <MohairButton
+                  label="Download Resume"
+                  icon="download"
+                  variant="primary"
                   href={RESUME_URL}
                   download="Prakash-A-Resume.pdf"
                   target={isExternalResume ? '_blank' : undefined}
                   rel={isExternalResume ? 'noopener noreferrer' : undefined}
-                  className="contact-resume-pill"
-                >
-                  <DownloadIcon className="contact-resume-icon" />
-                  <span>Download Resume</span>
-                </a>
+                  className="contact-resume-mohair"
+                  furColor="#3B78F2"
+                  tipColor="#DCEBFF"
+                  shadow={22}
+                  glow={14}
+                  ambient={0.48}
+                />
               </div>
             </motion.div>
 
