@@ -279,7 +279,7 @@
 .lanyard-badge-stage {
   position: relative;
   width: 100%;
-  height: clamp(410px, 44vw, 470px);
+  height: clamp(465px, 49vw, 535px);
   overflow: visible;
   user-select: none;
   touch-action: pan-y;
@@ -799,7 +799,7 @@
   }
 
   .lanyard-badge-stage {
-    height: clamp(355px, 90vw, 405px);
+    height: clamp(410px, 104vw, 465px);
   }
 
   .lanyard-controls-bar {

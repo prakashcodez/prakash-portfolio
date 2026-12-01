@@ -219,16 +219,16 @@ export function CosmicLanyardBadge() {
     }
 
     const computeGeom = () => {
-      const hW = Math.round(Math.min(238, W * 0.62, H * 0.56))
+      const hW = Math.round(Math.min(224, W * 0.58, H * 0.44))
       const hH = Math.round(hW * (364 / 260))
       const s = hW / 248
       const slotY = 26 * s
       const stick = hH - slotY
-      const clipLen = 48 * s
+      const clipLen = 46 * s
       const cx = W / 2
       const ay = Math.max(-18, -H * 0.04)
-      const jy = Math.max(48, Math.round(H * 0.14))
-      const spread = 62 * s
+      const jy = Math.max(84, Math.round(H * 0.24))
+      const spread = 68 * s
       const segL = Math.hypot(spread, jy - ay) / N
       const strapW = 11 * s
       const minJB = Math.sqrt(
@@ -322,9 +322,10 @@ export function CosmicLanyardBadge() {
     const keepIn = () => {
       const P = pts[iP]
       const B = pts[iB]
-      const pad = 10
+      const padX = 10
+      const padBottom = 6
       const hw = G.hW / 2
-      if (W <= G.hW + pad * 2 || H <= G.hH + pad * 2) return
+      if (W <= G.hW + padX * 2 || H <= G.hH + padBottom * 2) return
       for (const t of [-G.slotY / G.stick, 1]) {
         for (const side of [-1, 1]) {
           const len = Math.hypot(B.x - P.x, B.y - P.y) || 1
@@ -332,8 +333,8 @@ export function CosmicLanyardBadge() {
           const uy = (B.y - P.y) / len
           const cxp = P.x + ux * t * len + uy * side * hw
           const cyp = P.y + uy * t * len - ux * side * hw
-          const dx = Math.max(0, pad - cxp) + Math.min(0, W - pad - cxp)
-          const dy = Math.max(0, pad - cyp) + Math.min(0, H - pad - cyp)
+          const dx = Math.max(0, padX - cxp) + Math.min(0, W - padX - cxp)
+          const dy = Math.max(0, padX - cyp) + Math.min(0, H - padBottom - cyp)
           if (!dx && !dy) continue
           const den = (1 - t) * (1 - t) + t * t
           P.x += (dx * (1 - t)) / den
@@ -358,8 +359,8 @@ export function CosmicLanyardBadge() {
       RA.x = RA.px = G.cx + G.spread
       RA.y = RA.py = G.ay
 
-      const g = 10.5 * H
-      const c = settling ? 12 : 3.8
+      const g = 11.5 * H
+      const c = settling ? 12 : 3.4
       const keep = Math.exp(-c * h)
       const maxStep = H * 0.04
       for (const p of pts) {
@@ -397,8 +398,8 @@ export function CosmicLanyardBadge() {
       }
 
       const iters = 12
-      const kIter = 1 - Math.pow(0.94, 1 / iters)
-      const reach = 1.25
+      const kIter = 1 - Math.pow(0.88, 1 / iters)
+      const reach = 1.28
       for (let it = 0; it < iters; it++) {
         for (let k = 0; k < N; k++) {
           soft(pts[leftIdx[k]], pts[leftIdx[k + 1]], G.segL, kIter)

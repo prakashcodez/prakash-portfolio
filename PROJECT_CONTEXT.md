@@ -397,3 +397,14 @@ Reworked hero composition around `heroref.png` with `astroutgif.gif`, split pear
   - Audit & Playwright `verify_site.py`: `PUBLIC COUNT: 49 ORPHANS: []`, `PHONE LEAKS IN CODE: []`, `phone_leak_count: 0`, `pdf_ok: {'ok': True, 'status': 200, 'ct': 'application/pdf', 'size': 958059}`, `cosmic_ae_href: 'https://youtube.com/@cosmic-ae?si=PkzXZJF1S3MSuxAd'`, `copied_label: 'Copied'`, `order_ok: {'contact_above_back': True, 'back_above_thankyou': True}`, `overflow_desktop: False`, `overflow_tablet: False`, `overflow_mobile: False`, `broken_imgs: []`, empty `console_errs`/`page_errs`/`req_fails`, plus visual inspection across desktop, zoomed, tablet, and mobile captures.
 - **Remaining Work**:
   - Deploy updated `dist/` build to Cloudflare Pages with owner approval; optionally add scroll-driven X/Y parallax cross-drift across upper sections (`#home`, `#projects`, `#cosmic-cutz`) for mobile parity.
+
+### 2026-12-01 — Antigravity · `cloud-05.webp` Replacement, Longer Hanging Lanyard Strap Physics & Dev Server
+- **Changes**:
+  - Converted and tight-cropped the newly supplied pastel cumulus cloud PNG into `public/assets/clouds/cloud-05.webp` (`995x525` RGBA WebP, `84,982` bytes), automatically updating all 3 live placements (`src/data/whatIDo.ts`, `src/components/tools/CreativeToolkitSection.tsx`, `src/components/contact/ContactSection.tsx`).
+  - Lengthened the hanging lanyard strap and expanded free vertical physics travel in `src/components/contact/CosmicLanyardBadge.tsx` and `src/styles/contact.css`: updated `computeGeom()` (`hW` max `224` / `H * 0.44`, `jy = Math.max(84, Math.round(H * 0.24))`, `spread = 68 * s`), increased `.lanyard-badge-stage` height (`clamp(465px, 49vw, 535px)` desktop, `clamp(410px, 104vw, 465px)` mobile), and adjusted `stepPhysics`/`keepIn` (`g = 11.5 * H`, `reach = 1.28`, `padBottom = 6`) so the card hangs on a visibly longer strap and drops/bounces cleanly without hitting the lower physics boundary prematurely.
+  - Started local Vite dev server (`npx vite --port 5173`, `http://localhost:5173/`).
+- **Verification**:
+  - `npx tsc --noEmit`: 0 errors; `npx vite build`: `✓ built in 5.07s` (`491` modules; `dist/index.html` `1.50 kB`, `dist/assets/index-56p4r3iU.css` `91.47 kB`, `dist/assets/index-BnZZflqZ.js` `1,164.61 kB`).
+  - Playwright `verify_site.py`: `overflow_desktop: False`, `overflow_tablet: False`, `overflow_mobile: False`, `broken_imgs: []`, `phone_leak_count: 0`, empty `console_errs`/`page_errs`/`req_fails`; visually inspected `what_i_do_desktop.png`, `toolkit_desktop.png`, `contact_desktop_front.png`, `contact_desktop_back.png`, and `contact_mobile.png`.
+- **Remaining Work**:
+  - Deploy updated `dist/` build to Cloudflare Pages with owner approval; optionally add scroll-driven X/Y parallax cross-drift across upper sections (`#home`, `#projects`, `#cosmic-cutz`) for mobile parity.
