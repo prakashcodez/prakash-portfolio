@@ -404,9 +404,6 @@ export function WhatIDoSection({ pointerInteractive }: WhatIDoSectionProps) {
               decoding="async"
             />
           </motion.div>
-
-          {/* Stationary perimeter seal so moving clouds dissolve 100% cleanly into #f6f8fc */}
-          <div className="wid-edge-seal" aria-hidden="true" />
         </div>
       </div>
     </div>

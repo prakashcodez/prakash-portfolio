@@ -9,6 +9,7 @@ export interface WorkFilterOption {
 
 export const WORK_FILTERS: readonly WorkFilterOption[] = [
   { id: 'all', label: 'All' },
+  { id: 'motion-graphics', label: 'Motion graphics' },
   { id: 'reels', label: 'Reels' },
   { id: 'talking-head', label: 'Talking-head' },
 ] as const
@@ -113,6 +114,30 @@ export const DEFAULT_SELECTED_WORK: readonly EditingWorkItem[] = [
       youtubeUrl: 'https://youtu.be/xwLSudoPwKc',
       orientation: 'landscape',
       posterUrl: `${ASSETS}projects/needless-poster.webp`,
+    },
+  },
+  {
+    id: 'muse-ai',
+    slug: 'muse-ai',
+    title: 'MUSE AI',
+    category: 'motion-graphics',
+    categoryLabel: 'Motion graphics',
+    accent: 'cyan',
+    durationSeconds: 32,
+    aspectRatio: '9:16',
+    software: ['After Effects', 'Illustrator'],
+    summary:
+      'Clean UI-driven motion graphics Short for MUSE AI highlighting dynamic kinetic typography, 3D productivity icon animation, and crisp modern transitions.',
+    deliverables: ['UI Motion Graphics', 'Kinetic Typography', '9:16 Vertical Cut'],
+    featured: true,
+    published: true,
+    sortOrder: 5,
+    updatedAt: '2026-12-04',
+    media: {
+      provider: 'youtube',
+      youtubeUrl: 'https://youtube.com/shorts/wVisawUVUYo',
+      orientation: 'portrait',
+      posterUrl: `${ASSETS}projects/muse-ai-poster.webp`,
     },
   },
 ] as const

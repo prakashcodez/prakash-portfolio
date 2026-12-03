@@ -80,8 +80,12 @@ export function MoreEditsCard({
             </defs>
           </svg>
         </span>
-        <span className="work-card-title">Upcoming reels &amp; motion cuts</span>
-        <span className="work-more-hint">Hover sphere to reveal · drag to spin</span>
+        <span className="work-card-title">
+          {layoutVariant === 'span1' ? 'Upcoming cuts' : 'Upcoming reels & motion cuts'}
+        </span>
+        <span className="work-more-hint">
+          {layoutVariant === 'span1' ? 'Hover · drag' : 'Hover sphere to reveal · drag to spin'}
+        </span>
       </div>
     </motion.div>
   )

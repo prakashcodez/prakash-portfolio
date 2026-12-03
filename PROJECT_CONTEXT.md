@@ -421,3 +421,22 @@ Reworked hero composition around `heroref.png` with `astroutgif.gif`, split pear
   - Playwright `verify_site.py`: `hero_resume_dl: 'Prakash-A-Resume.pdf'`, `pdf_ok` (`200`, `application/pdf`, `958059` bytes), `contact_links.resume_dl: 'Prakash-A-Resume.pdf'`, `overflow_desktop: False`, `overflow_tablet: False`, `overflow_mobile: False`, `broken_imgs: []`, `phone_leak_count: 0`, empty `console_errs`/`page_errs`/`req_fails`; visually inspected `contact_hook_zoom.png`, `contact_cta_zoom.png`, `contact_desktop_front.png`, `contact_desktop_back.png`, and `contact_mobile.png`.
 - **Remaining Work**:
   - Deploy updated `dist/` build to Cloudflare Pages with owner approval; optionally add scroll-driven X/Y parallax cross-drift across upper sections (`#home`, `#projects`, `#cosmic-cutz`) for mobile parity.
+
+### 2026-12-04 — Antigravity · Motion Graphics (`MUSE AI`) Addition, What I Do Cloud Edge Feathering & Local Server Restart
+- **Changes**:
+  - **Motion graphics filter & `MUSE AI` Short (`src/data/selectedWork.ts`, `public/assets/projects/muse-ai-poster.webp`)**:
+    - Added `{ id: 'motion-graphics', label: 'Motion graphics' }` to `WORK_FILTERS` (`All`, `Motion graphics`, `Reels`, `Talking-head`).
+    - Added `MUSE AI` (`id: 'muse-ai'`, `durationSeconds: 32`, `aspectRatio: '9:16'`, `category: 'motion-graphics'`, `youtubeUrl: 'https://youtube.com/shorts/wVisawUVUYo'`) backed by custom clean `16:9` poster `public/assets/projects/muse-ai-poster.webp` (`960x540`, `22,464` bytes).
+  - **Upcoming card 1-column copy fit (`src/components/projects/MoreEditsCard.tsx`)**:
+    - Adjusted `layoutVariant === 'span1'` subcopy in the 6-slot `All` grid so the compact footer displays `Upcoming cuts` / `Hover · drag` without ellipsis truncation.
+  - **What I Do cloud stage 4-edge alpha feathering (`src/components/about/WhatIDoSection.tsx`, `src/styles/about.css`)**:
+    - Removed `.wid-edge-seal` and stale `.contact-section` CSS rule, and applied 4-edge + radial alpha composited masking (`mask-composite: intersect`) directly to `.what-i-do-cloud-stage` and `.wid-sky-layer` / `.wid-sky-haze-img` (`opacity: 0.34`) so the cloud backdrop melts seamlessly into `#f8fafc` with zero straight border cutoffs or semicircular halo rim.
+  - **Dev server restart**: Restarted Vite local dev server (`npx vite --port 5173`, serving `http://localhost:5173/`).
+- **Decisions**:
+  - Clarified Cloudflare deployment state for the owner: edits live locally and on GitHub `origin/master` until Cloudflare rebuilds/publishes the updated commit or `dist/` bundle.
+- **Verification**:
+  - `npx tsc --noEmit`: 0 errors; `npx vite build`: `✓ built in 3.69s` (`491` modules; `dist/index.html` `1.50 kB`, `dist/assets/index-dII2psGo.css` `90.91 kB`, `dist/assets/index-BmX-fvpY.js` `1,165.88 kB`).
+  - Privacy scan across `src/` & `index.html`: `phone_leaks_src: []`.
+  - Playwright `verify_site.py`: `all_cards_count: 5`, `motion_cards_count: 1`, `overflow_desktop: False`, `overflow_tablet: False`, `overflow_mobile: False`, `hero_resume_dl: 'Prakash-A-Resume.pdf'`, `pdf_ok` (`200`, `application/pdf`, `958059` bytes), `cosmic_ae_href: 'https://youtube.com/@cosmic-ae?si=PkzXZJF1S3MSuxAd'`, `explore_href: 'https://github.com/prakashcodez/COSMIC-CUTZ'`, `summary_open: True`, `summary_closed: True`, `copied_label: 'Copied'`, `order_ok: {'contact_above_back': True, 'back_above_thankyou': True}`, `phone_leak_count: 0`, `broken_imgs: []`, empty `console_errs`/`page_errs`/`req_fails`; visually inspected `what_i_do_stage_zoom.png`, `what_i_do_desktop.png`, `selected_work_top.png`, `selected_work_grid.png`, and `selected_work_astro_zoom.png`.
+- **Remaining Work**:
+  - Publish/redeploy the new `master` commit (`dist/`) to Cloudflare (via owner-triggered deploy or Git integration); optionally add scroll-driven X/Y parallax cross-drift on mobile or interactive `DeviceOrientationEvent` tilt permission prompt if desired.
