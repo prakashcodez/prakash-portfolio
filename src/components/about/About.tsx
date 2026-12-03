@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react'
+import React, { useEffect, useRef } from 'react'
 import {
   motion,
   useMotionTemplate,
@@ -7,6 +7,7 @@ import {
   useSpring,
   useTransform,
 } from 'motion/react'
+import { useIsFinePointer, useMobileParallax } from '../../lib/useMobileParallax'
 import { MarkerHighlight } from './MarkerHighlight'
 import { TextRepel } from './TextRepel'
 import { WhatIDoSection } from './WhatIDoSection'
@@ -44,8 +45,9 @@ export function About() {
   const lastClientRef = useRef<{ x: number; y: number } | null>(null)
 
   const prefersReducedMotion = useReducedMotion()
-  const [isFinePointer, setIsFinePointer] = useState(false)
+  const isFinePointer = useIsFinePointer()
   const pointerInteractive = isFinePointer && !prefersReducedMotion
+  const sceneParallaxActive = !prefersReducedMotion
 
   // Subtle hover drafting lens over the light editorial studio background
   const rawX = useMotionValue(0)
@@ -76,13 +78,15 @@ export function About() {
   const vineX = useTransform(sceneX, [-1, 1], [-32, 32])
   const vineY = useTransform(sceneY, [-1, 1], [-12, 12])
 
-  useEffect(() => {
-    const mq = window.matchMedia('(pointer: fine) and (hover: hover)')
-    const syncPointerMode = () => setIsFinePointer(mq.matches)
-    syncPointerMode()
-    mq.addEventListener('change', syncPointerMode)
-    return () => mq.removeEventListener('change', syncPointerMode)
-  }, [])
+  useMobileParallax({
+    targetRef: sceneStageRef,
+    rawX: sceneRawX,
+    rawY: sceneRawY,
+    enabled: !isFinePointer && sceneParallaxActive,
+    scrollRangeX: [-0.55, 0.55],
+    scrollRangeY: [-0.45, 0.45],
+    gyroWeight: 0.72,
+  })
 
   useEffect(() => {
     if (!pointerInteractive) {
@@ -248,7 +252,7 @@ export function About() {
                 src={`${ASSETS}about-scene/wall-and-lighting.webp`}
                 alt=""
                 className="about-scene-layer about-scene-bg"
-                style={pointerInteractive ? { x: bgX, y: bgY } : undefined}
+                style={sceneParallaxActive ? { x: bgX, y: bgY } : undefined}
                 loading="eager"
                 decoding="async"
               />
@@ -256,7 +260,7 @@ export function About() {
                 src={`${ASSETS}about-scene/editing-desk.webp`}
                 alt=""
                 className="about-scene-layer about-scene-mid"
-                style={pointerInteractive ? { x: midX, y: midY } : undefined}
+                style={sceneParallaxActive ? { x: midX, y: midY } : undefined}
                 loading="eager"
                 decoding="async"
               />
@@ -266,7 +270,7 @@ export function About() {
             {/* Full, enlarged, unfaded astronaut GIF shifted subtly left so waving Hi! leads the stage */}
             <motion.div
               className="about-scene-character"
-              style={pointerInteractive ? { x: charX, y: charY } : undefined}
+              style={sceneParallaxActive ? { x: charX, y: charY } : undefined}
             >
               <picture className="about-mascot-picture">
                 <source
@@ -287,7 +291,7 @@ export function About() {
               <div className="about-scene-fg-bottom-mask">
                 <motion.div
                   className="about-scene-fg-wrap"
-                  style={pointerInteractive ? { x: fgX, y: fgY } : undefined}
+                  style={sceneParallaxActive ? { x: fgX, y: fgY } : undefined}
                 >
                   <img
                     src={`${ASSETS}about-scene/foreground-leaves.webp`}
@@ -306,7 +310,7 @@ export function About() {
             <div className="about-scene-vine-portal" aria-hidden="true">
               <motion.div
                 className="about-scene-vine-wrap"
-                style={pointerInteractive ? { x: vineX, y: vineY } : undefined}
+                style={sceneParallaxActive ? { x: vineX, y: vineY } : undefined}
               >
                 <img
                   src={`${ASSETS}about-scene/vine-border.webp`}

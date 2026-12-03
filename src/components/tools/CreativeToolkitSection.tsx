@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import {
   AnimatePresence,
   motion,
@@ -9,6 +10,7 @@ import {
   useTransform,
 } from 'motion/react'
 import { CloseIcon } from '../shared/Icons'
+import { useIsFinePointer, useMobileParallax } from '../../lib/useMobileParallax'
 import { TextRepel } from '../about/TextRepel'
 import { AppIconPaddleWheel, type PaddleWheelImageInput } from './AppIconPaddleWheel'
 
@@ -123,6 +125,7 @@ const WHEEL_ICONS: PaddleWheelImageInput[] = TOOLKIT_ITEMS.map((t) => ({
 
 export function CreativeToolkitSection() {
   const prefersReducedMotion = Boolean(useReducedMotion())
+  const isFinePointer = useIsFinePointer()
   const sectionRef = useRef<HTMLElement>(null)
   const stageRef = useRef<HTMLDivElement>(null)
   const [selectedTool, setSelectedTool] = useState<ToolItem | null>(null)
@@ -135,6 +138,16 @@ export function CreativeToolkitSection() {
   const { scrollYProgress } = useScroll({
     target: stageRef,
     offset: ['start end', 'end start'],
+  })
+
+  useMobileParallax({
+    targetRef: stageRef,
+    rawX,
+    rawY,
+    enabled: !isFinePointer && !prefersReducedMotion,
+    scrollRangeX: [-0.44, 0.44],
+    scrollRangeY: [0, 0],
+    gyroWeight: 0.68,
   })
 
   // Parallax Plane 0: Distant sky clouds behind everything (pointer + scroll depth & drift)
@@ -224,11 +237,39 @@ export function CreativeToolkitSection() {
 
   useEffect(() => {
     if (!selectedTool) return
+
+    const htmlEl = document.documentElement
+    const bodyEl = document.body
+    const prevHtmlOverflow = htmlEl.style.overflow
+    const prevBodyOverflow = bodyEl.style.overflow
+    const prevBodyPaddingRight = bodyEl.style.paddingRight
+    const scrollbarWidth = window.innerWidth - htmlEl.clientWidth
+    const openedScrollY = window.scrollY
+
+    htmlEl.style.overflow = 'hidden'
+    bodyEl.style.overflow = 'hidden'
+    if (scrollbarWidth > 0) {
+      bodyEl.style.paddingRight = `${scrollbarWidth}px`
+    }
+
     const handleKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setSelectedTool(null)
     }
+    const handleScroll = () => {
+      if (Math.abs(window.scrollY - openedScrollY) > 24) {
+        setSelectedTool(null)
+      }
+    }
+
     window.addEventListener('keydown', handleKey)
-    return () => window.removeEventListener('keydown', handleKey)
+    window.addEventListener('scroll', handleScroll, { passive: true })
+    return () => {
+      htmlEl.style.overflow = prevHtmlOverflow
+      bodyEl.style.overflow = prevBodyOverflow
+      bodyEl.style.paddingRight = prevBodyPaddingRight
+      window.removeEventListener('keydown', handleKey)
+      window.removeEventListener('scroll', handleScroll)
+    }
   }, [selectedTool])
 
   function handlePointerMove(e: React.PointerEvent<HTMLElement>) {
@@ -544,68 +585,77 @@ export function CreativeToolkitSection() {
         </div>
       </div>
 
-      {/* Software Summary Modal / Popover Window */}
-      <AnimatePresence>
-        {selectedTool && (
-          <motion.div
-            className="toolkit-summary-backdrop"
-            role="presentation"
-            initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0 }}
-            transition={{ duration: 0.18 }}
-            onClick={() => setSelectedTool(null)}
-          >
-            <motion.div
-              className={`toolkit-summary-window toolkit-summary-window--${selectedTool.accent}`}
-              role="dialog"
-              aria-modal="true"
-              aria-labelledby="toolkit-summary-title"
-              initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, scale: 0.94, y: 12 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.95, y: 8 }}
-              transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-              onClick={(e) => e.stopPropagation()}
-            >
-              <div className="toolkit-summary-head">
-                <div className="toolkit-summary-brand">
-                  <img
-                    src={selectedTool.icon}
-                    alt=""
-                    className="toolkit-summary-icon"
-                    width={56}
-                    height={56}
-                  />
-                  <div>
-                    <span className="toolkit-summary-role">{selectedTool.role}</span>
-                    <h3 id="toolkit-summary-title" className="toolkit-summary-title">
-                      {selectedTool.name}
-                    </h3>
-                  </div>
-                </div>
-                <button
-                  type="button"
-                  className="toolkit-summary-close"
-                  aria-label={`Close ${selectedTool.name} summary`}
-                  onClick={() => setSelectedTool(null)}
+      {/* Software Summary Modal / Popover Window (portaled above nav & lower sections) */}
+      {typeof document !== 'undefined' &&
+        createPortal(
+          <AnimatePresence>
+            {selectedTool && (
+              <motion.div
+                className="toolkit-summary-backdrop"
+                role="presentation"
+                initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0 }}
+                transition={{ duration: 0.18 }}
+                onClick={() => setSelectedTool(null)}
+              >
+                <motion.div
+                  className={`toolkit-summary-window toolkit-summary-window--${selectedTool.accent}`}
+                  role="dialog"
+                  aria-modal="true"
+                  aria-labelledby="toolkit-summary-title"
+                  initial={
+                    prefersReducedMotion ? { opacity: 1 } : { opacity: 0, scale: 0.94, y: 12 }
+                  }
+                  animate={{ opacity: 1, scale: 1, y: 0 }}
+                  exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.95, y: 8 }}
+                  transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+                  onClick={(e) => e.stopPropagation()}
                 >
-                  <CloseIcon className="toolkit-summary-close-svg" />
-                </button>
-              </div>
+                  <div className="toolkit-summary-head">
+                    <div className="toolkit-summary-brand">
+                      <img
+                        src={selectedTool.icon}
+                        alt=""
+                        className="toolkit-summary-icon"
+                        width={56}
+                        height={56}
+                      />
+                      <div>
+                        <span className="toolkit-summary-role">{selectedTool.role}</span>
+                        <h3 id="toolkit-summary-title" className="toolkit-summary-title">
+                          {selectedTool.name}
+                        </h3>
+                      </div>
+                    </div>
+                    <button
+                      type="button"
+                      className="toolkit-summary-close"
+                      aria-label={`Close ${selectedTool.name} summary`}
+                      onClick={() => setSelectedTool(null)}
+                    >
+                      <CloseIcon className="toolkit-summary-close-svg" />
+                    </button>
+                  </div>
 
-              <p className="toolkit-summary-body">{selectedTool.summary}</p>
+                  <p className="toolkit-summary-body">{selectedTool.summary}</p>
 
-              <ul className="toolkit-summary-tags" aria-label={`${selectedTool.name} specialties`}>
-                {selectedTool.highlights.map((tag) => (
-                  <li key={tag} className="toolkit-summary-tag">
-                    {tag}
-                  </li>
-                ))}
-              </ul>
-            </motion.div>
-          </motion.div>
+                  <ul
+                    className="toolkit-summary-tags"
+                    aria-label={`${selectedTool.name} specialties`}
+                  >
+                    {selectedTool.highlights.map((tag) => (
+                      <li key={tag} className="toolkit-summary-tag">
+                        {tag}
+                      </li>
+                    ))}
+                  </ul>
+                </motion.div>
+              </motion.div>
+            )}
+          </AnimatePresence>,
+          document.body,
         )}
-      </AnimatePresence>
     </section>
   )
 }

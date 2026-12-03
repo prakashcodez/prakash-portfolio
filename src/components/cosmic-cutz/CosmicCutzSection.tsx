@@ -8,6 +8,7 @@ import {
   useTransform,
 } from 'motion/react'
 import { TextRepel } from '../about/TextRepel'
+import { useIsFinePointer, useMobileParallax } from '../../lib/useMobileParallax'
 import { MohairButton } from '../hero/MohairButton'
 
 const CC_ASSETS = `${import.meta.env.BASE_URL}assets/cosmic-cutz/`
@@ -103,6 +104,7 @@ function FeatureBadgeIcon({ id }: { id: CosmicFeature['id'] }) {
 
 export function CosmicCutzSection() {
   const prefersReducedMotion = Boolean(useReducedMotion())
+  const isFinePointer = useIsFinePointer()
   const sectionRef = useRef<HTMLElement>(null)
   const stageRef = useRef<HTMLDivElement>(null)
 
@@ -114,6 +116,16 @@ export function CosmicCutzSection() {
   const { scrollYProgress } = useScroll({
     target: stageRef,
     offset: ['start end', 'end start'],
+  })
+
+  useMobileParallax({
+    targetRef: stageRef,
+    rawX,
+    rawY,
+    enabled: !isFinePointer && !prefersReducedMotion,
+    scrollRangeX: [-0.42, 0.42],
+    scrollRangeY: [0, 0],
+    gyroWeight: 0.65,
   })
 
   // Layer 1 (Dashboard frame): tilted naturally toward the left with pointer + scroll 3D parallax

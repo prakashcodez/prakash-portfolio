@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from 'motion/react'
+import { useIsFinePointer, useMobileParallax } from '../../lib/useMobileParallax'
 import {
   ClapperboardIcon,
   CreatorSparkIcon,
@@ -26,7 +27,7 @@ export function Hero() {
   const stageRef = useRef<HTMLDivElement>(null)
   const stageAspectRef = useRef(1.78)
 
-  const [isFinePointer, setIsFinePointer] = useState(false)
+  const isFinePointer = useIsFinePointer()
   const [isVisible, setIsVisible] = useState(true)
   const prefersReducedMotion = useReducedMotion()
 
@@ -53,13 +54,19 @@ export function Hero() {
   const cloudsLiftY = useTransform(scrollYProgress, [0, 1], [0, -44])
   const dissolveGlowOpacity = useTransform(scrollYProgress, [0, 0.65], [0.92, 1])
 
-  useEffect(() => {
-    const mq = window.matchMedia('(pointer: fine) and (hover: hover)')
-    const syncPointerMode = () => setIsFinePointer(mq.matches)
-    syncPointerMode()
-    mq.addEventListener('change', syncPointerMode)
-    return () => mq.removeEventListener('change', syncPointerMode)
-  }, [])
+  useMobileParallax({
+    targetRef: heroRef,
+    rawX,
+    rawY,
+    enabled: !isFinePointer && !prefersReducedMotion,
+    isActive: isVisible,
+    scrollMode: 'hero',
+    scrollRangeX: [0, 0.72],
+    scrollRangeY: [0, -0.82],
+    gyroWeight: 0.78,
+    stageX: rawStageX,
+    stageY: rawStageY,
+  })
 
   useEffect(() => {
     const stageEl = stageRef.current
@@ -121,7 +128,7 @@ export function Hero() {
 
   const isExternalResume = /^https?:\/\//i.test(RESUME_URL)
 
-  const pointerInteractive = isFinePointer && isVisible && !prefersReducedMotion
+  const parallaxInteractive = isVisible && !prefersReducedMotion
   const ambientActive = isVisible && !prefersReducedMotion
 
   return (
@@ -139,7 +146,7 @@ export function Hero() {
         pointerY={springY}
         depthX={5}
         depthY={4}
-        interactive={pointerInteractive}
+        interactive={parallaxInteractive}
         isActive={ambientActive}
       >
         <picture className="sky-picture">
@@ -161,7 +168,7 @@ export function Hero() {
         pointerY={springY}
         depthX={9}
         depthY={7}
-        interactive={pointerInteractive}
+        interactive={parallaxInteractive}
         isActive={ambientActive}
       >
         <div className="sun-bloom" aria-hidden="true" />
@@ -182,7 +189,7 @@ export function Hero() {
           pointerY={springY}
           depthX={9}
           depthY={8}
-          interactive={pointerInteractive}
+          interactive={parallaxInteractive}
           isActive={ambientActive}
         >
           <img src={`${ASSETS}mountains/mountain-right.webp`} alt="" aria-hidden="true" />
@@ -195,7 +202,7 @@ export function Hero() {
           pointerY={springY}
           depthX={13}
           depthY={9}
-          interactive={pointerInteractive}
+          interactive={parallaxInteractive}
           isActive={ambientActive}
           floatX={4}
           floatDuration={11}
@@ -209,7 +216,7 @@ export function Hero() {
           pointerY={springY}
           depthX={13}
           depthY={8}
-          interactive={pointerInteractive}
+          interactive={parallaxInteractive}
           isActive={ambientActive}
           floatX={-4}
           floatDuration={12}
@@ -224,7 +231,7 @@ export function Hero() {
           pointerY={springY}
           depthX={16}
           depthY={11}
-          interactive={pointerInteractive}
+          interactive={parallaxInteractive}
           isActive={ambientActive}
         >
           <img src={`${ASSETS}clouds/cloud-06.webp`} alt="" aria-hidden="true" />
@@ -237,7 +244,7 @@ export function Hero() {
           pointerY={springY}
           depthX={24}
           depthY={17}
-          interactive={pointerInteractive}
+          interactive={parallaxInteractive}
           isActive={ambientActive}
           floatY={5}
           floatDuration={8.5}
@@ -252,7 +259,7 @@ export function Hero() {
           pointerY={springY}
           depthX={22}
           depthY={16}
-          interactive={pointerInteractive}
+          interactive={parallaxInteractive}
           isActive={ambientActive}
           floatY={4}
           floatDuration={9.5}
@@ -268,7 +275,7 @@ export function Hero() {
           pointerY={springY}
           depthX={22}
           depthY={15}
-          interactive={pointerInteractive}
+          interactive={parallaxInteractive}
           isActive={ambientActive}
           floatX={5}
           floatDuration={10}
@@ -283,7 +290,7 @@ export function Hero() {
           pointerY={springY}
           depthX={12}
           depthY={8}
-          interactive={pointerInteractive}
+          interactive={parallaxInteractive}
           isActive={ambientActive}
         >
           <h1 className="hero-title" aria-label={OWNER_NAME}>
@@ -312,7 +319,7 @@ export function Hero() {
           pointerY={springY}
           depthX={18}
           depthY={13}
-          interactive={pointerInteractive}
+          interactive={parallaxInteractive}
           isActive={ambientActive}
           floatRotate={0.8}
           floatDuration={8}
@@ -327,7 +334,7 @@ export function Hero() {
           stageTrailX={stageTrailX}
           stageTrailY={stageTrailY}
           stageAspectRef={stageAspectRef}
-          interactive={pointerInteractive}
+          interactive={parallaxInteractive}
           isActive={ambientActive}
         />
 
@@ -338,7 +345,7 @@ export function Hero() {
           pointerY={springY}
           depthX={23}
           depthY={18}
-          interactive={pointerInteractive}
+          interactive={parallaxInteractive}
           isActive={ambientActive}
           floatX={3.5}
           floatRotate={1.35}
@@ -364,7 +371,7 @@ export function Hero() {
           pointerY={springY}
           depthX={31}
           depthY={24}
-          interactive={pointerInteractive}
+          interactive={parallaxInteractive}
           isActive={ambientActive}
           floatY={7}
           floatRotate={2.2}
@@ -381,7 +388,7 @@ export function Hero() {
           pointerY={springY}
           depthX={28}
           depthY={20}
-          interactive={pointerInteractive}
+          interactive={parallaxInteractive}
           isActive={ambientActive}
           floatY={5}
           floatDuration={7.6}
@@ -406,7 +413,7 @@ export function Hero() {
           pointerY={springY}
           depthX={25}
           depthY={18}
-          interactive={pointerInteractive}
+          interactive={parallaxInteractive}
           isActive={ambientActive}
           floatY={4.5}
           floatDuration={8.2}
@@ -436,7 +443,7 @@ export function Hero() {
           pointerY={springY}
           depthX={42}
           depthY={28}
-          interactive={pointerInteractive}
+          interactive={parallaxInteractive}
           isActive={ambientActive}
           floatX={6}
           floatDuration={10.5}
@@ -450,7 +457,7 @@ export function Hero() {
           pointerY={springY}
           depthX={44}
           depthY={30}
-          interactive={pointerInteractive}
+          interactive={parallaxInteractive}
           isActive={ambientActive}
           floatX={-6}
           floatDuration={11.5}
@@ -465,7 +472,7 @@ export function Hero() {
           pointerY={springY}
           depthX={36}
           depthY={24}
-          interactive={pointerInteractive}
+          interactive={parallaxInteractive}
           isActive={ambientActive}
         >
           <img src={`${ASSETS}clouds/cloud-06.webp`} alt="" aria-hidden="true" />

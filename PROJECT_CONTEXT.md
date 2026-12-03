@@ -440,3 +440,22 @@ Reworked hero composition around `heroref.png` with `astroutgif.gif`, split pear
   - Playwright `verify_site.py`: `all_cards_count: 5`, `motion_cards_count: 1`, `overflow_desktop: False`, `overflow_tablet: False`, `overflow_mobile: False`, `hero_resume_dl: 'Prakash-A-Resume.pdf'`, `pdf_ok` (`200`, `application/pdf`, `958059` bytes), `cosmic_ae_href: 'https://youtube.com/@cosmic-ae?si=PkzXZJF1S3MSuxAd'`, `explore_href: 'https://github.com/prakashcodez/COSMIC-CUTZ'`, `summary_open: True`, `summary_closed: True`, `copied_label: 'Copied'`, `order_ok: {'contact_above_back': True, 'back_above_thankyou': True}`, `phone_leak_count: 0`, `broken_imgs: []`, empty `console_errs`/`page_errs`/`req_fails`; visually inspected `what_i_do_stage_zoom.png`, `what_i_do_desktop.png`, `selected_work_top.png`, `selected_work_grid.png`, and `selected_work_astro_zoom.png`.
 - **Remaining Work**:
   - Publish/redeploy the new `master` commit (`dist/`) to Cloudflare (via owner-triggered deploy or Git integration); optionally add scroll-driven X/Y parallax cross-drift on mobile or interactive `DeviceOrientationEvent` tilt permission prompt if desired.
+
+### 2026-12-04 — Antigravity · Portaled Toolkit Summary Modal Scroll-Lock & Mobile Scroll + Gyro Parallax
+- **Changes**:
+  - **Fixed Toolkit Summary Modal scroll stacking bleed (`src/components/tools/CreativeToolkitSection.tsx`, `src/styles/toolkit.css`)**:
+    - Portaled `.toolkit-summary-backdrop` and `.toolkit-summary-window` to `document.body` via `createPortal` (escaped `#toolkit`'s `z-index: 2` stacking context) and set `.toolkit-summary-backdrop` `z-index: 120` (matching `.work-modal-backdrop`, safely above `--z-nav` and `#contact`).
+    - Added background scroll lock (`overflow = 'hidden'` on `html` & `body` with scrollbar-width compensation) while a tool dialog is open plus a defensive `scroll` auto-dismiss (>24px delta) and clean style restoration on close/Escape.
+  - **Modular Mobile Scroll + Gyroscope Parallax (`src/lib/useMobileParallax.ts`, `Hero.tsx`, `About.tsx`, `WhatIDoSection.tsx`, `SelectedWorkSection.tsx`, `CosmicCutzSection.tsx`, `CreativeToolkitSection.tsx`)**:
+    - Added isolated `useIsFinePointer()` and `useMobileParallax()` utilities driving smooth multi-depth scroll progress (`hero` neutral-at-top + `viewport` entry-to-exit X/Y drift) paired with calibrated passive `DeviceOrientationEvent` tilt (`beta`/`gamma` baseline tracking + gentle drift recentering, paused offscreen via `IntersectionObserver`, zero iOS permission errors).
+    - Wired cleanly across `#home` (13+ Hero layers + `SpaceParticles`), `#about` (5-layer studio diorama), `#what-i-do` (5-layer cloud cross-drift), `#projects` (coding astronaut clouds), `#cosmic-cutz` (tilted 3D dashboard + pills), and `#toolkit` (diorama).
+- **Decisions**:
+  - Attached passive `deviceorientation` listeners directly on secure contexts rather than gating on `requestPermission` absence (since Chromium exposes `requestPermission()` natively while already permitting events), and avoided popping disruptive iOS permission modals automatically—iOS falls back gracefully to full scroll parallax across all sections.
+- **Verification**:
+  - `npx tsc --noEmit`: 0 errors; `npx vite build`: `✓ built in 4.17s` (`492` modules; `dist/index.html` `1.50 kB`, `dist/assets/index-CPKeInnr.css` `90.91 kB`, `dist/assets/index-C_SBqD65.js` `1,168.77 kB`).
+  - Targeted Playwright verification (`verify_fixes.py`):
+    - Desktop modal: `parentTag: 'BODY'`, `zIndex: '120'`, `topNavBlockedByBackdrop: True`, wheel scroll locked at `scrollY: 3278`, cleanly unlocked (`''`) on Escape, zero desktop errors.
+    - Mobile touch emulation (`has_touch=True, is_mobile=True`, `is_fine_pointer: False`): `hero_at_0: 'none'` -> scroll `hero_at_260: matrix(..., 6.8772, -6.12968)` -> synthetic gyro `hero_after_gyro: matrix(..., 21.9733, 5.53404)`; non-zero scroll deltas verified across About, What I Do, and Cosmic Cutz; `mob_overflow: False`, zero mobile errors.
+  - Full `verify_site.py`: `overflow_desktop: False`, `overflow_tablet: False`, `overflow_mobile: False`, `astro_moved: 'matrix(1, 0, 0, 1, -8.89404, -5.56844)'`, `summary_open: True`, `summary_closed: True`, `all_cards_count: 5`, `motion_cards_count: 1`, `phone_leak_count: 0`, `broken_imgs: []`, empty `console_errs`/`page_errs`/`req_fails`.
+- **Remaining Work**:
+  - Publish/redeploy the updated `master` commit (`dist/`) to Cloudflare with owner approval (or click Retry/Deploy in Cloudflare Dashboard if auto-connected to GitHub `master`).

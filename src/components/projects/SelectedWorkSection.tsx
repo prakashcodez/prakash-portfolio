@@ -10,6 +10,7 @@ import {
   useTransform,
 } from 'motion/react'
 import { DEFAULT_VIDEO_CATALOG, WORK_FILTERS } from '../../data/selectedWork'
+import { useIsFinePointer, useMobileParallax } from '../../lib/useMobileParallax'
 import { loadVideoCatalog } from '../../lib/videoCatalog'
 import type { EditingWorkItem, VideoCatalogPayload, WorkCategory } from '../../types/video'
 import { TextRepel } from '../about/TextRepel'
@@ -25,6 +26,7 @@ interface SelectedWorkSectionProps {
 
 export function SelectedWorkSection({ onNavigateContact }: SelectedWorkSectionProps) {
   const prefersReducedMotion = Boolean(useReducedMotion())
+  const isFinePointer = useIsFinePointer()
   const sectionRef = useRef<HTMLElement>(null)
   const astroRef = useRef<HTMLDivElement>(null)
   const [catalog, setCatalog] = useState<VideoCatalogPayload>(DEFAULT_VIDEO_CATALOG)
@@ -40,6 +42,16 @@ export function SelectedWorkSection({ onNavigateContact }: SelectedWorkSectionPr
   const { scrollYProgress } = useScroll({
     target: astroRef,
     offset: ['start end', 'end start'],
+  })
+
+  useMobileParallax({
+    targetRef: astroRef,
+    rawX,
+    rawY,
+    enabled: !isFinePointer && !prefersReducedMotion,
+    scrollRangeX: [-0.42, 0.42],
+    scrollRangeY: [0, 0],
+    gyroWeight: 0.68,
   })
 
   const cloudBackX = useTransform(springX, [-1, 1], [-9, 9])

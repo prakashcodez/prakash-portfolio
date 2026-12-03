@@ -8,6 +8,7 @@ import {
   useTransform,
 } from 'motion/react'
 import { WHAT_I_DO_ITEMS, WHAT_I_DO_SCENE, type WhatIDoItem } from '../../data/whatIDo'
+import { useMobileParallax } from '../../lib/useMobileParallax'
 import { TextRepel } from './TextRepel'
 
 interface WhatIDoSectionProps {
@@ -182,6 +183,16 @@ export function WhatIDoSection({ pointerInteractive }: WhatIDoSectionProps) {
   const { scrollYProgress } = useScroll({
     target: stageRef,
     offset: ['start end', 'end start'],
+  })
+
+  useMobileParallax({
+    targetRef: stageRef,
+    rawX,
+    rawY,
+    enabled: !pointerInteractive && !prefersReducedMotion,
+    scrollRangeX: [-0.46, 0.46],
+    scrollRangeY: [0, 0],
+    gyroWeight: 0.72,
   })
 
   // Prominent 5-layer depth travel
